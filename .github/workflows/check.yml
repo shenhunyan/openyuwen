@@ -1,6 +1,7 @@
 name: 构建与校验
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
