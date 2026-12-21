@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语文知识库 · 规则、依赖与掌握度</title>
+<style>
+  :root{
+    --bg:#faf9f6; --ink:#1c1b19; --muted:#8a8578; --line:#e4e0d6;
+    --accent:#b3541e; --blue:#2b4f81; --card:#fff; --soft:#f6f3ea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+  a{color:inherit}
+
+  .page{max-width:1260px;margin:0 auto;padding:34px 24px 70px}
+  .hrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 10px}
+  h1{font-size:31px;letter-spacing:.06em;margin:0 0 8px;font-weight:600}
+  h1 small{font-size:12px;color:#c4bdac;letter-spacing:.1em;margin-left:10px;font-weight:400}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 6px;line-height:1.75;max-width:1000px}
+  .sub b{color:var(--accent);font-weight:600}
+  .hint{color:#a89c84;font-size:12.5px;margin:14px 0 0;line-height:1.8;max-width:1000px}
+
+  .sbox{position:relative;flex:1 1 260px;max-width:380px;min-width:200px}
+  .sbox input{width:100%;padding:7px 12px;border:1px solid var(--line);border-radius:8px;
+    font-family:inherit;font-size:13px;background:#fff;color:var(--ink);-webkit-appearance:none}
+  .sbox input::placeholder{color:#b8ae99}
+  .sbox input:focus{outline:none;border-color:var(--accent)}
+  .sres{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:340px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(60,45,20,.12);
+    max-height:440px;overflow:auto;z-index:80;display:none}
+  .sres.on{display:block}
+  .sres .g{padding:8px 12px 4px;font-size:10px;letter-spacing:.12em;color:#b8ae99;
+    background:#fdfcf7;border-bottom:1px solid #f4f1e8}
+  .sres button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;border-bottom:1px solid #f7f4ec;
+    background:#fff;font-family:inherit;font-size:12.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+  .sres button:last-child{border-bottom:0}
+  .sres button:hover,.sres button:focus{background:#fdf9ee;outline:none}
+  .sres .nm{font-weight:600;display:block}
+  .sres .sn{display:block;color:var(--muted);font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sres .bdg{display:inline-block;font-size:9.5px;padding:0 5px;border-radius:3px;background:#f2f0e8;
+    color:#7d7668;margin-right:6px;vertical-align:1px;font-weight:400}
+  .sres .emp{padding:16px 12px;font-size:12px;color:var(--muted);line-height:1.7}
+
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 22px;flex-wrap:wrap;align-items:flex-end}
+  .tabs::before{content:'视图';font-size:11px;color:#c4bdac;letter-spacing:.14em;margin-right:4px;align-self:center;flex:0 0 auto}
+  .tab{background:none;border:none;padding:9px 11px;font:inherit;font-size:13px;color:var(--muted);
+    cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+  .tab:hover{color:var(--ink)}
+  .vnote{font-size:12.5px;color:var(--muted);margin:0 0 16px;line-height:1.8;max-width:960px}
+  .vnote b{color:var(--ink);font-weight:600}
+
+  /* 字表 */
+  .zl{font-size:11px;letter-spacing:.14em;color:#b8a98c;margin:14px 0 6px;font-weight:600}
+  .zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+  .zitem{position:relative;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 2px 4px;text-align:center;cursor:pointer}
+  .zitem:hover{border-color:#d9c3a8;background:#fffdf6}
+  .zitem b{display:block;font-size:19px;line-height:1.35;font-weight:500}
+  .zitem i{display:block;font-style:normal;font-size:10px;color:#c0b8a6;line-height:1.3}
+  .zitem.m b{color:var(--accent)}
+  .zitem.m span{position:absolute;top:2px;right:4px;font-size:9px;color:var(--accent);opacity:.7}
+  .zitem.f::after{content:'';position:absolute;top:4px;left:4px;width:5px;height:5px;border-radius:50%;background:#2b4f81;opacity:.6}
+  .zbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:#5f5a50;margin:0 0 12px}
+  .zbar select,.zbar input{font-family:inherit;font-size:12.5px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;margin-left:4px;background:#fff;color:var(--ink)}
+  .zstat{font-size:11px;color:#a8a091}
+  .zreset{margin-left:auto;font-size:11px;color:#8a7f6c;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff;cursor:pointer}
+  .zreset:hover{border-color:#c3bba8;color:var(--accent)}
+  .zbar1{padding:8px 10px;background:#fffdf6;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+  .zbar2,.zbar3{margin-bottom:6px}
+  .zbar select{max-width:300px}
+  .zbar .zchk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .zbar .zchk input{margin:0}
+  .zl{display:flex;align-items:baseline;gap:8px}
+  .zl .zlc{font-size:9.5px;color:#c4bdac;letter-spacing:0;font-weight:400}
+  .zradhint{font-size:12px;color:#5f5a50;line-height:1.8;background:#fbf8f0;border-left:2px solid #d9c3a8;padding:6px 10px;border-radius:0 6px 6px 0;margin:0 0 6px}
+  .cov{display:inline-block;padding:0 5px;border-radius:3px;font-size:10px;line-height:1.6;white-space:nowrap}
+  .cov.full{background:#eaf3ec;color:#3f7a52}
+  .cov.part{background:#fdf3e0;color:#8a6a1e}
+  .cov.none{background:#f1efe8;color:#8a8578}
+  .qmode{display:flex;gap:6px;align-items:center;font-size:12px;color:#8a7f6c;margin:0 0 10px}
+  .qmode button{padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12px;color:#5f5a50}
+  .qmode button.on{border-color:var(--accent);color:var(--accent);background:#fdf7ef}
+
+  .exth{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+  .exth:first-child{margin-top:4px}
+  .lbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;color:#5f5a50;margin:0 0 8px;padding:8px 10px;background:#fffdf6;border:1px solid var(--line);border-radius:8px}
+  .lbar select,.lbar input{font-family:inherit;font-size:12.5px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;margin-left:4px;background:#fff;color:var(--ink)}
+  .lim{display:flex;align-items:baseline;gap:10px;padding:6px 9px;border-bottom:1px solid #f4efe4;font-size:12.5px;line-height:1.7}
+  .lim .ln{flex:none;min-width:24px;font-size:11px;color:#b8ae99;text-align:right;font-variant-numeric:tabular-nums}
+  .lim b{font-weight:600;color:#3a3733}
+  .lim .la{color:#5f5a50;margin-left:auto;flex:none}
+  .lim .lt{flex:none;min-width:88px;text-align:right;font-size:11px;color:#9a5b3c;background:#faf3e9;border-radius:99px;padding:0 7px}
+  .exth b{font-size:14px;font-weight:600;letter-spacing:.02em}
+  .exth i{font-style:normal;font-size:11px;color:#b8ae99}
+  .extn{font-size:11.5px;color:#a8a091;line-height:1.75;margin:6px 0 2px}
+  .drill{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .dq{font-size:13px;line-height:1.8;margin-bottom:6px;color:#1c1b19}
+  .do button{display:inline-block;margin:3px 5px 0 0;padding:3px 9px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:12px;color:#5f5a50;cursor:pointer}
+  .do button:hover{border-color:#c3bba8;background:#fffdf6}
+  .do button.r{border-color:#3f7a52;background:#eef6f0;color:#2f5f3e}
+  .do button.w{border-color:#a35a5a;background:#f9eeee;color:#8a3e3e}
+  .df{font-size:12px;color:#5f5a50;line-height:1.7;margin-top:6px;min-height:18px}
+  .wybar{font-size:12px;color:#8a8578;line-height:1.7;margin:0 0 8px}
+  .wyw{border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 9px 4px;margin-bottom:8px}
+  .wyw > b{font-size:18px;margin-right:6px;color:#b3541e}
+  .wyw > span{font-size:11px;color:#b0a897}
+  .wyy{font-size:12px;line-height:1.7;color:#3a3733;margin-top:3px;border-top:1px dashed #f0ece1;padding-top:3px}
+  .wyy i{font-style:normal;color:#2b4f81;font-weight:600}
+  .wyy em{font-style:normal;color:#8a6a1e;font-size:11px;margin-left:4px}
+
+  /* 课标学段卡 */
+  .bandrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 10px}
+  .bandcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .bname{font-size:14px;font-weight:600}
+  .bsub{font-size:11.5px;color:#8a8578;line-height:1.7;margin:3px 0}
+  .bnum{font-size:12px;color:#5f5a50}
+  .bnum b{color:var(--accent)}
+  .bitems{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;font-size:11px;color:#8a7f6c}
+  .bitems span{background:#f6f3ea;border-radius:99px;padding:1px 7px}
+  .bitems b{color:#5f5a50}
+  .bandnote{font-size:11.5px;color:#a8a091;line-height:1.75;margin:0 0 4px}
+
+  /* 组卷台 */
+  .pbox{max-width:900px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;font-size:12.5px;color:#5f5a50}
+  .pgrid select,.pgrid input[type=number]{font-family:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:100%;margin-top:4px}
+  .pchk{display:flex;gap:12px;font-size:12px;margin-top:8px;flex-wrap:wrap;align-items:center}
+  .pchk label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .pbar{display:flex;gap:10px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+  .pq{border-bottom:1px solid #f6f2e9;padding:9px 0}
+  .pq b{font-size:13.5px;font-weight:600;display:block;line-height:1.7}
+  .popt{font-size:12.5px;color:#5f5a50;margin:3px 0}
+  .pans{font-size:11px;color:#b0a897}
+
+  /* 通用表格 */
+  .tbx{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .tbrow{display:grid;border-bottom:1px solid #f0ece1;font-size:12.5px;line-height:1.65}
+  .tbrow:last-child{border-bottom:0}
+  .tbrow.head{background:var(--soft);font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .tbrow>div{padding:8px 11px;word-break:break-word}
+  .tbrow.head>div{padding:7px 11px}
+
+  /* 关系分组 */
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start}
+  .rcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px 10px;min-width:0}
+  .rhead{display:flex;align-items:baseline;gap:8px;margin:0 0 2px}
+  .rhead b{font-size:14.5px;font-weight:600}
+  .rhead i{font-style:normal;font-size:10.5px;color:#b8ae99;letter-spacing:.06em}
+  .rhead .cnt{margin-left:auto;font-size:10.5px;color:#c0b8a6;font-variant-numeric:tabular-nums}
+  .rdef{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0 0 2px}
+  .rtip{font-size:10.5px;color:#b8a98c;line-height:1.6;margin:0 0 8px}
+
+  .ci{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:6px;cursor:pointer;border-bottom:1px solid #f6f2e9}
+  .ci:hover{background:#fffdf6}
+  .ci:last-child{border-bottom:0}
+  .ci .w{font-size:13.5px;font-weight:600;white-space:nowrap}
+  .ci .py{font-size:10.5px;color:#b0a897;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .ci .tg{font-size:9.5px;padding:1px 5px;border-radius:3px;background:#f3efe6;color:#8a7f6c;white-space:nowrap;flex:none}
+  .ci .me{margin-left:auto;font-size:10px;color:#c9c1b0;flex:none}
+
+  /* 详情面板 */
+  .det{position:fixed;inset:0;background:rgba(28,27,25,.40);z-index:60;display:none;padding:44px 18px;overflow:auto}
+  .det.on{display:block}
+  .dbox{max-width:680px;margin:0 auto;background:var(--card);border-radius:12px;padding:26px 30px 28px;
+    box-shadow:0 20px 60px rgba(0,0,0,.16);position:relative}
+  .dbox .x{position:absolute;top:12px;right:14px;font-size:20px;color:#b8ae99;padding:4px 8px}
+  .dbox .x:hover{color:var(--accent)}
+  .dw{font-size:26px;font-weight:600;letter-spacing:.02em}
+  .dpy{font-size:12.5px;color:#b0a897;margin:2px 0 8px}
+  .drel{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;color:#fff;margin-right:6px}
+  .drow{margin:12px 0 0;font-size:13px;line-height:1.85;color:#3a3733}
+  .drow .k{display:inline-block;font-size:10px;color:#b8ae99;letter-spacing:.12em;margin-right:8px;vertical-align:2px}
+  .dex{background:#fbf8f0;border-left:2px solid #d9c3a8;padding:8px 12px;border-radius:0 6px 6px 0;font-size:14px}
+  .dnote{font-size:12px;color:#8a8578;line-height:1.75;margin-top:8px}
+  .chipw{display:inline-block;font-size:11.5px;padding:2px 8px;margin:2px 4px 2px 0;border-radius:99px;
+    background:#f4f1e8;color:#5f5a50;border:1px solid #e9e4d6;cursor:pointer}
+  .chipw:hover{background:#fdf3e7;border-color:#e3c8b4;color:var(--accent)}
+
+  /* 知识地图 */
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
+  .kn{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+  .kn .kt{font-size:13.5px;font-weight:600;display:flex;align-items:baseline;gap:7px}
+  .kn .kt .lv{font-size:9.5px;background:#f3efe6;color:#8a7f6c;padding:1px 5px;border-radius:3px}
+  .kn .kd{font-size:11.5px;color:var(--muted);line-height:1.65;margin:4px 0 6px}
+  .kn .kp{font-size:10.5px;color:#b8a98c;line-height:1.5}
+  .st{margin-left:auto;font-size:10px;padding:1px 7px;border-radius:99px;white-space:nowrap}
+  .st.lock{background:#f6ecec;color:#a35a5a}
+  .st.un{background:#f4f1e8;color:#9a917e}
+  .st.ok{background:#eaf3ec;color:#3f7a52}
+  .st.mas{background:#e8eef7;color:#2b4f81}
+
+  /* 自测 */
+  .qbox{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .qhint{font-size:11.5px;color:#8a6a1e;background:#fdf8ea;border:1px solid #f0e4c4;border-radius:6px;
+    padding:5px 9px;margin:0 0 8px;line-height:1.6}
+  .qtype{font-size:10.5px;color:#b8ae99;margin:0 0 8px;letter-spacing:.06em}
+  .qsent{font-size:17px;line-height:2.1;margin-bottom:14px}
+  .qsent .blank{display:inline-block;min-width:74px;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center;font-weight:600}
+  .qopt{display:block;width:100%;padding:9px 13px;margin:6px 0;border:1px solid var(--line);border-radius:8px;
+    background:#fff;font-size:14px;cursor:pointer;transition:all .12s}
+  .qopt:hover{border-color:#c3bba8;background:#fffdf6}
+  .qopt.right{border-color:#3f7a52;background:#eef6f0;color:#2f5f3e}
+  .qopt.wrong{border-color:#a35a5a;background:#f9eeee;color:#8a3e3e}
+  .qopt:disabled{cursor:default;opacity:.85}
+  .qfb{font-size:12.5px;margin-top:10px;color:var(--muted);line-height:1.7;min-height:20px}
+  .qbar{display:flex;gap:10px;align-items:center;margin-top:14px}
+  .qbtn{padding:7px 16px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+  .qbtn:hover{background:#333}
+  .qbtn.gh{background:none;color:var(--muted);border:1px solid var(--line)}
+  .qstat{margin-left:auto;font-size:11.5px;color:#b0a897;font-variant-numeric:tabular-nums}
+
+  /* 原子库 */
+  .atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .atab{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:12px;background:#fff;color:var(--muted)}
+  .atab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .atom{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;text-align:center}
+  .atom b{display:block;font-size:17px;line-height:1.4}
+  .atom i{display:block;font-style:normal;font-size:10px;color:#b0a897;line-height:1.4}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 0}
+  .legend span b{font-weight:600}
+  @media(max-width:820px){
+    .page{padding:24px 14px 60px}
+    .sres{min-width:0;left:0;right:0}
+    .qstat{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hrow">
+    <h1>语文知识库<small id="ver"></small></h1>
+    <div class="sbox">
+      <input id="sq" placeholder="搜连词、过渡语、知识点…" autocomplete="off">
+      <div class="sres" id="sres"></div>
+    </div>
+  </div>
+  <p class="sub">这不是一篇文章，是<b>一套规则库</b>：连词与复句关系、篇章连接成分、关联副词、介词、助词、语气词、词类与构词、底层原子（声母、韵母、声调、部首），
+    外加一张带前置依赖的知识地图。<b>掌握度由规则判定</b>：前置未过 → 锁定；答对率与连续正确达标 → 掌握。不经过大模型。</p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-v="conn">连词 × 关系</button>
+    <button class="tab" data-v="pian">篇章连接</button>
+    <button class="tab" data-v="adv">关联副词</button>
+    <button class="tab" data-v="prep">介词</button>
+    <button class="tab" data-v="zhu">助词</button>
+    <button class="tab" data-v="yuqi">语气词</button>
+    <button class="tab" data-v="lianjie">连·介辨析</button>
+    <button class="tab" data-v="wordclass">词类 · 构词</button>
+    <button class="tab" data-v="zi">字表 8105</button>
+    <button class="tab" data-v="liangci">量词</button>
+    <button class="tab" data-v="phrase">短语</button>
+    <button class="tab" data-v="comp">句子成分</button>
+    <button class="tab" data-v="clause">复句</button>
+    <button class="tab" data-v="senttype">句型</button>
+    <button class="tab" data-v="rhetoric">修辞</button>
+    <button class="tab" data-v="errors">病句</button>
+    <button class="tab" data-v="punct">标点</button>
+    <button class="tab" data-v="wyan">文言文</button>
+    <button class="tab" data-v="lit">文学名著</button>
+    <button class="tab" data-v="writing">写作章法</button>
+    <button class="tab" data-v="phon">语音词语</button>
+    <button class="tab" data-v="trans">过渡语</button>
+    <button class="tab" data-v="atom">原子库</button>
+    <button class="tab" data-v="kg">知识地图</button>
+    <button class="tab" data-v="grade">年级映射 · 课标</button>
+    <button class="tab" data-v="book">教材册次 · 课标条目</button>
+    <button class="tab" data-v="quiz">自测 · 判定掌握</button>
+    <button class="tab" data-v="paper">组卷台 · 老师</button>
+  </div>
+  <div class="vnote" id="vnote"></div>
+  <div id="view"></div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="det" id="det"><div class="dbox" id="dbox"></div></div>
+
+<script>
+/*__DATA__*/
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const REL = {};
+DATA.rels.forEach(r => REL[r.k] = r);
+
+/* ---------- 掌握度（纯逻辑状态机） ---------- */
+const STORE_KEY = 'yuwen_mastery_v1';
+let ST = {};
+try { ST = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ ST = {}; }
+function saveST(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(ST)); }catch(e){} }
+
+/* 判定：前置未掌握 → locked；无作答 → untested；答对率≥0.8 且作答≥3 → mastered；≥0.6 → partial；否则 weak */
+function masteryOf(id){
+  return ST[id] || {n:0, ok:0, streak:0};
+}
+/* 前置未过 → 锁定（只对「已测过」的前置生效，没测过的前置不阻断）；
+   无作答 → 未测；答对率 ≥0.8 且作答 ≥3 → 已掌握；≥0.6 → 生疏；否则薄弱。 */
+function nodeState(id, depth){
+  const node = DATA.nodes.find(n => n.id === id);
+  if(!node) return 'untested';
+  depth = depth || 0;
+  if(depth < 8){
+    for(const p of node.pre){
+      if(!ST[p]) continue;                       /* 前置没测过：不阻断 */
+      if(nodeState(p, depth + 1) !== 'mastered') return 'locked';
+    }
+  }
+  const m = masteryOf(id);
+  if(m.n === 0) return 'untested';
+  const rate = m.ok / m.n;
+  if(rate >= 0.8 && m.n >= 3) return 'mastered';
+  if(rate >= 0.6) return 'partial';
+  return 'weak';
+}
+const ST_LABEL = {locked:'🔒 前置未过', untested:'未测', partial:'生疏', mastered:'已掌握', weak:'薄弱'};
+function recordAnswer(relKey, ok){
+  const id = 'rel_' + relKey;
+  const m = masteryOf(id);
+  m.n = (m.n||0) + 1;
+  if(ok){ m.ok = (m.ok||0) + 1; m.streak = (m.streak||0) + 1; }
+  else { m.streak = 0; }
+  ST[id] = m; saveST();
+}
+/* ---------- 答题记录（可导出） ---------- */
+const LOG_KEY = 'yuwen_log_v1';
+let LOGS = [];
+try { LOGS = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch(e){ LOGS = []; }
+if(!Array.isArray(LOGS)) LOGS = [];
+function saveLog(){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(LOGS.slice(-500))); }catch(e){} }
+function logAnswer(item, picked, ok){
+  LOGS.push({t: Date.now(), type: item.type, word: item.word || '', rel: item.rel ? item.rel.k : '',
+             ans: item.ans || '', picked: picked, ok: !!ok});
+  saveLog();
+}
+function exportLogs(){
+  const rows = LOGS.map(x => [new Date(x.t).toLocaleString('zh-CN'), x.type, x.word, x.rel, x.ans, x.ok ? '对' : '错']);
+  const head = ['时间', '题型', '词', '关系', '答案', '结果'];
+  const csv = '\ufeff' + [head].concat(rows).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '答题记录.csv'; a.click();
+}
+
+let curV = 'conn';
+const VIEWS = {};
+let curRel = 'all';
+
+function render(){
+  $('#vnote').innerHTML = VNOTE[curV] ? VNOTE[curV]() : '';
+  $('#legend').innerHTML = LEGEND[curV] ? LEGEND[curV]() : '';
+  try { $('#view').innerHTML = VIEWS[curV](); }
+  catch(e){
+    $('#view').innerHTML = '<div style="padding:26px;color:#a32d2d;font-size:13px">视图渲染失败：' + esc(e.message) + '</div>';
+    console.error(e);
+  }
+  bindView();
+}
+
+/* ---------- 字表 8105（通用规范汉字表 2013）多维度编排 ---------- */
+const ZI_LV = {1:'一级（常用字 3500）', 2:'二级（次常用字 3000）', 3:'三级（专门领域用字 1605）'};
+const ZI_G = {1:'基本字表 300（第一学段）', 2:'字表一 2500（第二、三学段）', 3:'字表二 1000（第四学段）', 0:'3500 以外（二、三级通用字）'};
+function baseLetter(py){ return (py || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')[0] || ''; }
+function stripTone(py){ return (py || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function ziSyl(py){ return stripTone((py || '').replace(/ü/g, 'v')).toLowerCase(); }
+function ziTone(py){
+  const n = (py || '').normalize('NFD');
+  for(const ch of n){
+    if(ch === '\u0304') return 1;
+    if(ch === '\u0301') return 2;
+    if(ch === '\u030c') return 3;
+    if(ch === '\u0300') return 4;
+  }
+  return 5;
+}
+let ZI_RAD = {};       /* id -> {r, s, a} */
+function ziRadMeta(){
+  if(Object.keys(ZI_RAD).length) return ZI_RAD;
+  (DATA.zi_rad || []).forEach(r => { ZI_RAD[r.i] = r; });
+  return ZI_RAD;
+}
+function ziStructName(j){ return (DATA.zi_struct || [])[j] || '独体结构'; }
+function ziBookName(n){
+  const b = (DATA.zi_books || [])[n - 1];
+  return b ? b[1] : '';
+}
+function ziFirstBook(z){
+  const a = z.R || 99, b = z.X || 99;
+  return Math.min(a, b) <= 12 ? Math.min(a, b) : 0;
+}
+/* 排序与分组 */
+const ZI_MODES = [
+  ['pinyin', '音序（字典式：音节→声调）'],
+  ['sm', '声母（21 辅音 + 零声母）'],
+  ['ym', '韵母（39 韵母：单/复/鼻）'],
+  ['radical', '部首（201 部：部首笔画→部外笔画）'],
+  ['stroke', '总笔画（由少到多）'],
+  ['struct', '字形结构（IDS 13 型）'],
+  ['struct2', '字形结构二级（单层/多层/品字）'],
+  ['grade', '课标字表（基本 300 / 表一 / 表二）'],
+  ['book', '统编小学册次（最早出现）'],
+  ['std', '规范序号（《通用规范汉字表》原序）']
+];
+let ZI_FILTER = {
+  mode: 'pinyin', sort2: 's', lv: 'all', struct: 'all', struct2: 'all', grade: 'all', rad: 'all',
+  sm: 'all', ym: 'all',
+  book: 'all', bookType: 'any', multiOnly: false, fanOnly: false,
+  wmin: '', wmax: '', q: ''
+};
+const ZI_S2 = {1: '单层（两块/三块直接并列）', 2: '多层（含嵌套次结构）', 3: '品字（三叠同形）'};
+const SM_NAMES = {b:'b 玻',p:'p 坡',m:'m 摸',f:'f 佛',d:'d 得',t:'t 特',n:'n 讷',l:'l 勒',g:'g 哥',k:'k 科',h:'h 喝',j:'j 基',q:'q 欺',x:'x 希',zh:'zh 知',ch:'ch 蚩',sh:'sh 诗',r:'r 日',z:'z 资',c:'c 雌',s:'s 思','零':'零声母（y / w / ∅）'};
+const YM_GROUPS = {'a':'单','o':'单','e':'单','ê':'单','i':'单','u':'单','ü':'单','-i（前）':'单','-i（后）':'单','er':'单','ai':'复','ei':'复','ao':'复','ou':'复','ia':'复','ie':'复','iao':'复','iou':'复','ua':'复','uo':'复','uai':'复','uei':'复','üe':'复','an':'鼻','en':'鼻','in':'鼻','ün':'鼻','ang':'鼻','eng':'鼻','ing':'鼻','ong':'鼻','ian':'鼻','iang':'鼻','iong':'鼻','uan':'鼻','uen':'鼻','uang':'鼻','ueng':'鼻','üan':'鼻'};
+function ziMatch(z, f){
+  if(f.lv !== 'all' && z.lv !== +f.lv) return false;
+  if(f.struct !== 'all' && z.j !== +f.struct) return false;
+  if(f.struct2 !== 'all' && z.s2 !== +f.struct2) return false;
+  if(f.sm !== 'all' && z.sm !== f.sm) return false;
+  if(f.ym !== 'all' && z.ym !== f.ym) return false;
+  if(f.grade !== 'all' && z.g !== +f.grade) return false;
+  if(f.rad !== 'all' && z.r !== +f.rad) return false;
+  if(f.multiOnly && !(z.p.length > 1)) return false;
+  if(f.fanOnly && !((z.t && z.t.length) || (z.v && z.v.length))) return false;
+  if(f.wmin !== '' && z.w < +f.wmin) return false;
+  if(f.wmax !== '' && z.w > +f.wmax) return false;
+  if(f.book !== 'all'){
+    const bi = +f.book;
+    const hit = f.bookType === 'R' ? z.R === bi : (f.bookType === 'X' ? z.X === bi : (z.R === bi || z.X === bi));
+    if(!hit) return false;
+  }
+  if(f.q){
+    const q = f.q.toLowerCase();
+    if(z.c === f.q) return true;
+    if(z.p.some(py => stripTone(py).toLowerCase().includes(q))) return true;
+    if(z.f && z.f.startsWith(q)) return true;
+    return false;
+  }
+  return true;
+}
+function ziItems(f){
+  const arr = [];
+  DATA.zi.forEach((z, i) => { if(ziMatch(z, f)) arr.push(z); });
+  return arr;
+}
+const ZI_SORT2 = [
+  ['s', '规范序号'], ['stroke', '总笔画'], ['rad', '部首序号'], ['py', '音序'], ['struct', '结构'], ['none', '保持稳定']
+];
+function ziCmp(key){
+  return (a, b) => {
+    if(key === 's') return a.s - b.s;
+    if(key === 'stroke') return (a.w - b.w) || (a.b - b.b) || (a.s - b.s);
+    if(key === 'rad') return (a.r - b.r) || (a.b - b.b) || (a.s - b.s);
+    if(key === 'struct') return (a.j - b.j) || (a.w - b.w) || (a.s - b.s);
+    if(key === 'py'){
+      const sa = ziSyl(a.p[0] || ''), sb = ziSyl(b.p[0] || '');
+      if(sa !== sb) return sa < sb ? -1 : 1;
+      return (ziTone(a.p[0] || '') - ziTone(b.p[0] || '')) || (a.s - b.s);
+    }
+    return 0;
+  };
+}
+function ziSortCompare(mode, sort2){
+  if(mode === 'std') return (a, b) => a.s - b.s;
+  let base;
+  if(mode === 'radical') base = (a, b) => (a.r - b.r) || (a.b - b.b) || (a.s - b.s);
+  else if(mode === 'stroke') base = (a, b) => (a.w - b.w) || (a.b - b.b) || (a.s - b.s);
+  else if(mode === 'struct') base = (a, b) => (a.j - b.j) || (a.w - b.w) || (a.s - b.s);
+  else if(mode === 'struct2') base = (a, b) => (a.s2 - b.s2) || (a.j - b.j) || (a.w - b.w) || (a.s - b.s);
+  else if(mode === 'sm'){
+    const smOrd = x => { const i = (DATA.zi_sm_order || []).indexOf(x); return i < 0 ? 98 : i; };
+    base = (a, b) => (smOrd(a.sm) - smOrd(b.sm)) || (ziSyl(a.p[0] || '') < ziSyl(b.p[0] || '') ? -1 : ziSyl(a.p[0] || '') > ziSyl(b.p[0] || '') ? 1 : 0) || (ziTone(a.p[0] || '') - ziTone(b.p[0] || '')) || (a.s - b.s);
+  }
+  else if(mode === 'ym'){
+    const ymOrd = x => { const i = (DATA.zi_ym_order || []).indexOf(x); return i < 0 ? (x === 'ng' ? 97 : 99) : i; };
+    base = (a, b) => (ymOrd(a.ym) - ymOrd(b.ym)) || (ziSyl(a.p[0] || '') < ziSyl(b.p[0] || '') ? -1 : ziSyl(a.p[0] || '') > ziSyl(b.p[0] || '') ? 1 : 0) || (ziTone(a.p[0] || '') - ziTone(b.p[0] || '')) || (a.s - b.s);
+  }
+  else if(mode === 'grade') base = (a, b) => ((a.g || 0) - (b.g || 0)) || (a.s - b.s);
+  else if(mode === 'book') base = (a, b) => ((ziFirstBook(a) || 99) - (ziFirstBook(b) || 99)) || (a.s - b.s);
+  else base = (a, b) => {
+    const pa = a.p[0] || '', pb = b.p[0] || '';
+    const sa = ziSyl(pa), sb = ziSyl(pb);
+    if(sa !== sb) return sa < sb ? -1 : 1;
+    const ta = ziTone(pa), tb = ziTone(pb);
+    if(ta !== tb) return ta - tb;
+    return a.s - b.s;
+  };
+  const sec = sort2 && sort2 !== mode && sort2 !== 'none' ? ziCmp(sort2) : null;
+  if(sec) return (a, b) => base(a, b) || sec(a, b);
+  return base;
+}
+function ziGroupKey(z, mode){
+  if(mode === 'pinyin') return baseLetter(z.p[0] || '').toUpperCase() || '#';
+  if(mode === 'sm') return (z.sm === '零') ? '零声母（y / w / ∅）' : (SM_NAMES[z.sm] || z.sm) + ' 组';
+  if(mode === 'ym'){
+    const g = YM_GROUPS[z.ym] || '特殊';
+    return g + '韵母 · ' + z.ym;
+  }
+  if(mode === 'struct2'){
+    if(z.s2 === 3) return '品字（三叠同形）';
+    if(z.s2 === 0) return '独体（已在 13 型「独体结构」）';
+    return (ziStructName(z.j) || '') + ' · ' + (z.s2 === 1 ? '单层' : '多层');
+  }
+  if(mode === 'radical'){
+    const m = ziRadMeta()[z.r];
+    return '#' + z.r + ' ' + (m ? m.r : '?') + '部';
+  }
+  if(mode === 'stroke') return z.w + ' 画';
+  if(mode === 'struct') return (DATA.zi_struct || [])[z.j] || '独体结构';
+  if(mode === 'grade') return ZI_G[z.g] || ZI_G[0];
+  if(mode === 'book'){
+    const b = ziFirstBook(z);
+    return b ? '第 ' + b + ' 册 · ' + ziBookName(b) : '未入统编小学 12 册';
+  }
+  return ZI_LV[z.lv] || '';
+}
+VIEWS.zi = function(){
+  const f = ZI_FILTER;
+  const modes = ZI_MODES;
+  const rads = DATA.zi_rad || [];
+  const structs = DATA.zi_struct || [];
+  const books = DATA.zi_books || [];
+  const total = DATA.zi.length;
+  const len = ziItems(f).length;
+  const cntLv = lv => DATA.zi.filter(z => z.lv === lv).length;
+  const cntRad = rid => DATA.zi.filter(z => z.r === rid).length;
+  let h = '';
+  /* 第一行：排序方式 + 查字 */
+  h += '<div class="zbar zbar1">' +
+    '<label>一级编排<select id="zi-mode">' +
+      modes.map(([k, n]) => '<option value="' + k + '"' + (f.mode === k ? ' selected' : '') + '>' + n + '</option>').join('') +
+    '</select></label>' +
+    '<label>二级编排<select id="zi-sort2">' +
+      ZI_SORT2.map(([k, n]) => '<option value="' + k + '"' + (f.sort2 === k ? ' selected' : '') + '>' + n + '</option>').join('') +
+    '</select></label>' +
+    '<label>查字 / 拼音 / 四角号码<input id="zi-q" placeholder="如 好、hao、4744" value="' + esc(f.q) + '" style="width:150px"></label>' +
+    '<span class="zstat">命中 <b>' + len + '</b> / ' + total + ' 字</span>' +
+    '<button id="zi-reset" class="zreset">重置筛选</button>' +
+    '</div>';
+  /* 第二行：多维筛选 */
+  h += '<div class="zbar zbar2">' +
+    '<label>字级<select id="zi-lv"><option value="all">全部 ' + total + '</option>' +
+      [1, 2, 3].map(k => '<option value="' + k + '"' + (f.lv === +k ? ' selected' : '') + '>' + ZI_LV[k] + ' · ' + cntLv(k) + '</option>').join('') +
+    '</select></label>' +
+    '<label>结构<select id="zi-struct"><option value="all">全部结构</option>' +
+      structs.map((n, i) => '<option value="' + i + '"' + (f.struct === '' + i ? ' selected' : '') + '>' + esc(n) + ' · ' + DATA.zi.filter(z => z.j === i).length + '</option>').join('') +
+    '</select></label>' +
+    '<label>结构细分<select id="zi-struct2"><option value="all">全部</option>' +
+      [1, 2, 3].map(k => '<option value="' + k + '"' + (f.struct2 === '' + k ? ' selected' : '') + '>' + ZI_S2[k] + ' · ' + DATA.zi.filter(z => z.s2 === k).length + '</option>').join('') +
+    '</select></label>' +
+    '<label>声母<select id="zi-sm"><option value="all">全部</option>' +
+      (DATA.zi_sm_order || []).map(k => '<option value="' + k + '"' + (f.sm === k ? ' selected' : '') + '>' + SM_NAMES[k] + ' · ' + DATA.zi.filter(z => z.sm === k).length + '</option>').join('') +
+      '<option value="零"' + (f.sm === '零' ? ' selected' : '') + '>零声母 · ' + DATA.zi.filter(z => z.sm === '零').length + '</option></select></label>' +
+    '<label>韵母<select id="zi-ym"><option value="all">全部</option>' +
+      (DATA.zi_ym_order || []).map(k => '<option value="' + k + '"' + (f.ym === k ? ' selected' : '') + '>' + k + ' · ' + DATA.zi.filter(z => z.ym === k).length + '</option>').join('') +
+      '</select></label>' +
+    '<label>部首<select id="zi-rad"><option value="all">全部部首（201）</option>' +
+      rads.map(r => '<option value="' + r.i + '"' + (f.rad === '' + r.i ? ' selected' : '') + '>' + r.i + '. ' + esc(r.r) + '部（' + r.s + '画）· ' + cntRad(r.i) + '</option>').join('') +
+    '</select></label>' +
+    '</div>';
+  h += '<div class="zbar zbar3">' +
+    '<label>笔画<input id="zi-wmin" type="number" min="1" max="36" placeholder="最少" value="' + esc(f.wmin) + '" style="width:66px"> – ' +
+      '<input id="zi-wmax" type="number" min="1" max="36" placeholder="最多" value="' + esc(f.wmax) + '" style="width:66px"></label>' +
+    '<label>课标<select id="zi-grade"><option value="all">全部课标层</option>' +
+      [1, 2, 3, 0].map(g => '<option value="' + g + '"' + (f.grade === '' + g ? ' selected' : '') + '>' + esc(ZI_G[g]) + ' · ' + DATA.zi.filter(z => z.g === g).length + '</option>').join('') +
+    '</select></label>' +
+    '<label>教材册次<select id="zi-book"><option value="all">不限册次</option>' +
+      books.map((b, i) => '<option value="' + (i + 1) + '"' + (f.book === '' + (i + 1) ? ' selected' : '') + '>' + b[1] + '（会认 ' + b[4] + ' / 会写 ' + b[5] + '）</option>').join('') +
+    '</select></label>' +
+    '<label><select id="zi-booktype"><option value="any"' + (f.bookType === 'any' ? ' selected' : '') + '>会认或会写</option><option value="R"' + (f.bookType === 'R' ? ' selected' : '') + '>会认</option><option value="X"' + (f.bookType === 'X' ? ' selected' : '') + '>会写</option></select></label>' +
+    '<label class="zchk"><input type="checkbox" id="zi-multi"' + (f.multiOnly ? ' checked' : '') + '>仅多音字</label>' +
+    '<label class="zchk"><input type="checkbox" id="zi-fan"' + (f.fanOnly ? ' checked' : '') + '>仅有繁体/异体</label>' +
+    '</div>';
+  if(f.mode === 'radical' && f.rad !== 'all'){
+    const m = ziRadMeta()[+f.rad];
+    h += '<div class="zradhint">部首：<b>#' + m.i + ' ' + esc(m.r) + '部</b>　' + esc(m.d || '') + '　部首笔画 ' + m.s + ' 画' +
+      (m.a.length ? '　附形：' + m.a.map(esc).join('、') : '') + '　本表收 ' + cntRad(m.i) + ' 字</div>';
+  }
+  if(f.mode === 'struct2'){
+    h += '<div class="zradhint"><b>结构二级</b>：在 13 型（IDS 顶层算子）之上再分层——<b>单层</b> = 顶层两块或三块直接并列（好 = 女+子、湖 = 氵+古+月）；<b>多层</b> = 有一侧本身是次结构（树 = 木+(又+寸)）；<b>品字</b> = 三个相同部件叠成（三、品、森、晶、众、矗…共 16 字）。独体 153 字不拆。</div>';
+  }
+  if(f.mode === 'sm' || f.mode === 'ym'){
+    h += '<div class="zradhint">' + (f.mode === 'sm'
+      ? '<b>声母</b>：21 个辅音（b p m f d t n l g k h j q x zh ch sh r z c s）+ 零声母（以 a/o/e 开头，及 y/w 拼写改写）：y 归齐齿呼、w 归合口呼，∅ 归 a/o/e 开头。'
+      : '<b>韵母</b>：按黄廖本 39 韵母口径（单韵母 10 个、复韵母 13 个、鼻韵母 16 个），按教材顺序排：单 → 复 → 鼻；-i（前/后）分开列，ê 仅见于「诶」等叹词。') + '</div>';
+  }
+  const list = ziItems(f).sort(ziSortCompare(f.mode, f.sort2));
+  /* 渲染分段网格 */
+  const segs = [];
+  let curKey = null, seg = null;
+  list.forEach(z => {
+    const k = ziGroupKey(z, f.mode);
+    if(k !== curKey){ curKey = k; seg = {k, items: []}; segs.push(seg); }
+    seg.items.push(z);
+  });
+  segs.forEach(sg => {
+    h += '<div class="zl">' + esc(sg.k) + '<span class="zlc">' + sg.items.length + '</span></div>';
+    h += '<div class="zgrid">';
+    sg.items.forEach(z => {
+      const idx = DATA.zi.indexOf(z);
+      const multi = z.p.length > 1;
+      const hasFan = (z.t && z.t.length) || (z.v && z.v.length);
+      let tip = '';
+      if(f.mode === 'radical') tip = '部外' + z.b + '画 · ' + z.w + '画';
+      else if(f.mode === 'stroke') tip = (ziRadMeta()[z.r] || {}).r + '部+外' + z.b;
+      else if(f.mode === 'struct') tip = z.w + '画 · ' + ((ziRadMeta()[z.r] || {}).r || '') + '部';
+      else if(f.mode === 'sm') tip = '声母 ' + z.sm + ' · 韵母 ' + z.ym;
+      else if(f.mode === 'ym') tip = '韵母 ' + z.ym + ' · 声母 ' + z.sm;
+      else if(f.mode === 'struct2') tip = ZI_S2[z.s2] + ' · 嵌套 ' + z.d + ' 层';
+      else tip = z.w + '画';
+      h += '<div class="zitem' + (multi ? ' m' : '') + (hasFan ? ' f' : '') + '" data-zi="' + idx + '" title="' + esc(tip) + '">' +
+        '<b>' + esc(z.c) + '</b><i>' + esc(z.p[0] || '') + '</i>' +
+        (multi ? '<span>' + z.p.length + '</span>' : '') + '</div>';
+    });
+    h += '</div>';
+  });
+  if(!segs.length) h += '<div class="emp">没有符合条件的字，请放宽筛选条件。</div>';
+  return h;
+};
+let ZI_SHOWN = null;
+function openZi(i){
+  const z = DATA.zi[i]; if(!z) return;
+  const trad = (z.t || []).join('　');
+  const vari = (z.v || []).join('　');
+  const rm = ziRadMeta()[z.r] || {};
+  const st = (DATA.zi_struct || [])[z.j] || '独体结构';
+  const rname = z.R ? ziBookName(z.R) : '', xname = z.X ? ziBookName(z.X) : '';
+  $('#dbox').innerHTML =
+    '<button class="x" onclick="closeDet()">×</button>' +
+    '<div class="dw" style="font-size:44px">' + esc(z.c) + '</div>' +
+    '<div class="dpy">' + z.p.map(p => esc(p)).join('　／　') + '</div>' +
+    '<div class="dnote">' + (z.p.length > 1 ? '多音字：共 ' + z.p.length + ' 个读音，具体读音由词义与语境决定。' : '单音字：只有一个读音。') + '</div>' +
+    '<div class="drow"><span class="k">字级</span>' + esc(ZI_LV[z.lv] || '') + '　<span style="color:#b8ae99;font-size:11px">综合规范字第 ' + z.s + ' 位</span></div>' +
+    '<div class="drow"><span class="k">部首</span>#' + z.r + ' ' + esc(rm.r || '') + '部' + (rm.p ? '（' + esc(rm.p) + '）' : '') + '　部首 ' + (rm.s || '') + ' 画　<i style="color:#8a8578;font-style:normal">部外 ' + z.b + ' 画 · 总笔画 ' + z.w + ' 画</i>' + (rm.d ? '<div style="font-size:11.5px;color:#8a8578;margin-top:2px">' + esc(rm.d) + '</div>' : '') + '</div>' +
+    '<div class="drow"><span class="k">声韵母</span>声母 <b>' + esc(z.sm || '—') + '</b>　韵母 <b>' + esc(z.ym || '—') + '</b>' + (z.sm === '零' ? '　<span style="font-size:11px;color:#b8ae99">零声母：有 y/w 是拼写改写，无辅音声母</span>' : '') + '</div>' +
+    '<div class="drow"><span class="k">结构</span>' + esc(st) + '　<span style="color:#b8ae99;font-size:11px">IDS 顶层结构：' + esc((z.j === 12 ? '独体（无顶层结构符）' : ['左右', '左中右', '上下', '上中下', '全包围', '上三包围', '下三包围', '左三包围', '左上包围', '右上包围', '左下包围', '镶嵌'][z.j] || '')) + '</span></div>' +
+    '<div class="drow"><span class="k">结构二级</span>' + esc(z.s2 === 0 ? '独体' : (ZI_S2[z.s2] || '')) + '　<span style="color:#b8ae99;font-size:11px">IDS 嵌套 ' + z.d + ' 层</span></div>' +
+    '<div class="drow"><span class="k">课标</span>' + esc(ZI_G[z.g] || ZI_G[0]) + '</div>' +
+    '<div class="drow"><span class="k">统编</span>' + (rname || xname
+      ? '小学会认：' + esc(rname || '—') + '　小学会写：' + esc(xname || '—') + '　<span style="font-size:11px;color:#b8ae99">（2016–2019 审定版 12 册最早出现册次）</span>'
+      : '<span style="color:#b8ae99">不在统编小学 12 册识字表 / 写字表内</span>') + '</div>' +
+    '<div class="drow"><span class="k">四角</span>' + esc(z.f || '') + (z.f5 ? '（附号 ' + esc(z.f5) + '）' : '') + '</div>' +
+    (trad ? '<div class="drow"><span class="k">繁体字</span>' + esc(trad) + '</div>' : '') +
+    (vari ? '<div class="drow"><span class="k">异体字</span>' + esc(vari) + '</div>' : '') +
+    ((z.t && z.t.length) || (z.v && z.v.length)
+      ? '<div class="dnote">繁体、异体取自《通用规范汉字表》附件 1（规范字与繁体字、异体字对照表）；「～」表示与规范字相同的传承字。</div>'
+      : '<div class="dnote">该字在对照表中无繁体字、无另列异体字。</div>');
+  $('#det').classList.add('on');
+}
+
+/* ---------- 量词 ---------- */
+VIEWS.liangci = function(){
+  const cats = {};
+  DATA.liangci.forEach(r => { (cats[r[0]] = cats[r[0]] || []).push(r); });
+  let h = '<div class="rgrid">';
+  Object.keys(cats).forEach(cat => {
+    h += '<div class="rcol" style="border-top:3px solid #8a6a1e">' +
+      '<div class="rhead"><b>' + esc(cat) + '</b><i>量词</i><span class="cnt">' + cats[cat].length + ' 条</span></div>';
+    cats[cat].forEach(r => {
+      h += '<div style="display:flex;gap:8px;padding:5px 7px;border-bottom:1px solid #f6f2e9;font-size:12px;line-height:1.65">' +
+        '<span style="flex:none;min-width:34px;font-weight:600">' + esc(r[1]) + '</span>' +
+        '<span style="flex:1;color:#5f5a50">' + esc(r[2]) + '</span>' +
+        '<span style="flex:none;color:#a89c84;max-width:130px;text-align:right">' + esc(r[3]) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* 查字头拼音（复用 8105 字表的读音） */
+function pyOfWord(c){ const z = DATA.zi.find(x => x.c === c); return (z && z.p && z.p[0]) || ''; }
+
+/* ---------- 通用表格视图（短语 / 句子成分 / 复句 / 句型 / 修辞 / 病句） ---------- */
+function renderTable(rows, cols, color){
+  let h = '<div class="tbx"><div class="tbrow head" style="grid-template-columns:repeat(' + cols.length + ',minmax(0,1fr))">';
+  cols.forEach(c => h += '<div>' + esc(c) + '</div>');
+  h += '</div>';
+  rows.forEach(r => {
+    h += '<div class="tbrow" style="grid-template-columns:repeat(' + cols.length + ',minmax(0,1fr))">';
+    r.forEach((v, i) => {
+      h += '<div class="' + (i === 0 ? 'k1' : '') + '" style="' + (i === 0 ? 'color:' + (color || '#2b4f81') + ';font-weight:600' : '') + '">' + esc(v).replace(/&lt;(\/?)b&gt;/g, '<$1b>') + '</div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+VIEWS.phrase = function(){
+  return renderTable(DATA.phrase, ['类型', '结构关系', '例', '判据', '学段'], '#2b4f81');
+};
+VIEWS.comp = function(){
+  return renderTable(DATA.comp, ['成分', '回答什么', '位置', '例', '符号'], '#b3541e');
+};
+VIEWS.clause = function(){
+  let h = renderTable(DATA.clause, ['类型', '关联词', '例', '说明', '学段'], '#3a6f5a');
+  const t = DATA.ext.fuju_cengci;
+  if(t){
+    h += '<div class="exth"><b>' + esc(t.label) + '</b><i>' + t.rows.length + ' 条</i></div>';
+    h += renderTable(t.rows, t.cols, '#3a6f5a');
+    if(t.note) h += '<div class="extn">' + esc(t.note) + '</div>';
+  }
+  /* 变式轴：同义连词的语体 / 强调 / 方向 */
+  const ax = DATA.axis || [];
+  if(ax.length){
+    h += '<div class="exth"><b>变式轴 · 同一关系的表达谱</b><i>' + ax.length + ' 组</i></div>';
+    h += renderTable(ax, ['关系', '变式组（口语 → 书面 → 文言）', '语体轴', '强调轴', '方向轴'], '#2b4f81');
+    const g = DATA.axis_groups || [];
+    if(g.length){
+      h += '<div class="exth"><b>同义组速查 · 语气由弱到强</b><i>' + g.length + ' 组</i></div>';
+      h += renderTable(g, ['组', '由弱到强', '要点'], '#6b5b8a');
+    }
+    h += '<div class="extn">语体轴 = 同一意思从口语到文言的阶梯；强调轴 = 语义重心落在前项还是后项；方向轴 = 前后项能否互换。写作用词时先定轴，再选变式。</div>';
+  }
+  return h;
+};
+VIEWS.senttype = function(){
+  return renderTable(DATA.senttype, ['类型', '结构', '例', '要点', '学段'], '#6b5b8a');
+};
+/* 练习卡：判断题干属于哪一类，点开看答案与依据（行内自测，无大模型） */
+function renderDrill(list, title, color){
+  if(!list || !list.length) return '';
+  const ans = Array.from(new Set(list.map(r => r[2])));
+  const pick4 = (arr, right) => {
+    const opts = [right]; const pool = arr.filter(x => x !== right);
+    while(opts.length < 4 && pool.length) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    opts.sort(() => Math.random() - .5);
+    return opts;
+  };
+  let h = '<div class="exth"><b>' + esc(title) + '</b><i>' + list.length + ' 题</i></div><div class="rgrid">';
+  list.forEach((r, i) => {
+    const opts = pick4(ans, r[2]);
+    h += '<div class="drill" data-di="' + i + '">' +
+      '<div class="dq">' + esc(r[1]) + '</div>' +
+      '<div class="do">' + opts.map((o, j) => '<button data-dj="' + j + '" data-di="' + i + '">' + 'ABCD'[j] + '. ' + esc(o) + '</button>').join('') + '</div>' +
+      '<div class="df" id="df-' + i + '"></div></div>';
+  });
+  h += '</div>';
+  window.__drills = window.__drills || {};
+  window.__drills[title] = {list, ans};
+  return h;
+}
+VIEWS.rhetoric = function(){
+  let h = renderTable(DATA.rhetoric, ['辞格', '判据', '例', '要点', '学段'], '#9a5b3c');
+  h += renderDrill(DATA.rhetoric_q, '修辞辨别练习', '#9a5b3c');
+  return h;
+};
+VIEWS.errors = function(){
+  let h = renderTable(DATA.errors, ['类型', '判据', '例'], '#a35a5a');
+  h += renderDrill(DATA.errors_q, '病句归类练习', '#a35a5a');
+  return h;
+};
+
+/* ---------- 扩展表：文言 / 文学 / 写作 / 语音 ---------- */
+const EXT_GROUPS = {
+  wordclass: ['wordclass_zh', 'morph_zh'],
+  wyan: ['wyan_xuci', 'wyan_shici', 'wyan_jushi', 'wyan_trans'],
+  lit: ['classics', 'imagery', 'four_classics', 'lit_genre'],
+  writing: ['genre', 'applied', 'order5', 'genette', 'devices', 'register', 'idiom', 'idiom_types', 'idiom_dict'],
+  phon: ['neutral', 'word_patterns']
+};
+function renderExtView(group){
+  const ids = EXT_GROUPS[group] || [];
+  let h = '';
+  ids.forEach(id => {
+    const t = DATA.ext[id]; if(!t) return;
+    h += '<div class="exth"><b>' + esc(t.label) + '</b><i>' + t.rows.length + ' 条</i></div>';
+    h += renderTable(t.rows, t.cols, '#b3541e');
+    if(t.note) h += '<div class="extn">' + esc(t.note) + '</div>';
+  });
+  return h;
+}
+VIEWS.wordclass = () => renderExtView('wordclass');
+VIEWS.wyan = function(){
+  let h = renderExtView('wyan');
+  const ws = DATA.wy_words || [];
+  if(ws.length){
+    const groups = {};
+    ws.forEach(r => { (groups[r[0]] = groups[r[0]] || []).push(r); });
+    const chars = Object.keys(groups);
+    const multi = chars.filter(c => groups[c].length > 1).length;
+    h += '<div class="exth"><b>文言实词一百二十 · 一词多义</b><i>' + ws.length + ' 释义 / ' + chars.length + ' 词</i></div>';
+    h += '<div class="wybar">共 ' + chars.length + ' 个词头（' + multi + ' 个多义词），按拼音排序；点词头看全部义项与例句。</div>';
+    let cur = '';
+    chars.forEach(c => {
+      const py = pyOfWord(c);
+      const letter = baseLetter(py);
+      if(letter !== cur){ cur = letter; h += '<div class="zl">' + esc((letter || '#').toUpperCase()) + '</div>'; }
+      h += '<div class="wyw"><b>' + esc(c) + '</b><span>' + esc(py) + '</span>' +
+        groups[c].map(x => '<div class="wyy"><i>' + esc(x[1]) + '</i>　' + esc(x[2]) + '<em>' + esc(x[3]) + '</em></div>').join('') +
+        '</div>';
+    });
+    h += '<div class="extn">词头取课标与统编教材通行的常见文言实词 120 个；每条给最常考的义项与教材例句，例句后「→」是句中义。多义词要有「一句多义」的意识，先按搭配和句法定词性，再定义项。</div>';
+  }
+  return h;
+};
+/* 文学视图：名著 / 背诵篇目全目（可按学段、类别筛，查篇目）/ 古典小说 / 体裁 / 教材版本 */
+let LIT_FILTER = {seg: 'all', type: 'all', q: ''};
+const LIT_TYPES = ['诗歌', '诗词曲', '文言文', '文言文·必修', '文言文·选择性必修', '文言文·选修'];
+VIEWS.lit = function(){
+  let h = '';
+  const cls = DATA.ext.classics;
+  if(cls){
+    h += '<div class="exth"><b>' + esc(cls.label) + '</b><i>' + cls.rows.length + ' 条</i></div>';
+    h += renderTable(cls.rows, cls.cols, '#b3541e');
+    if(cls.note) h += '<div class="extn">' + esc(cls.note) + '</div>';
+  }
+  const im = DATA.ext.imagery;
+  if(im){
+    const f = LIT_FILTER;
+    const all = im.rows;   /* [学段, 序号, 篇目, 作者, 类别] */
+    const segs = ['小学', '初中', '高中'];
+    const segCnt = k => all.filter(r => r[0] === k).length;
+    const typeCnt = k => all.filter(r => r[4] === k).length;
+    const q = f.q.toLowerCase();
+    const list = all.filter(r =>
+      (f.seg === 'all' || r[0] === f.seg) &&
+      (f.type === 'all' || r[4] === f.type) &&
+      (!q || r[2].toLowerCase().includes(q) || r[3].toLowerCase().includes(q) || r[1] === q)
+    );
+    h += '<div class="exth"><b>' + esc(im.label) + '</b><i>' + all.length + ' 篇</i></div>';
+    h += '<div class="lbar">' +
+      '<label>学段<select id="lit-seg"><option value="all">全部 ' + all.length + '</option>' +
+        segs.map(k => '<option value="' + k + '"' + (f.seg === k ? ' selected' : '') + '>' + k + '（' + segCnt(k) + '）</option>').join('') +
+      '</select></label>' +
+      '<label>类别<select id="lit-type"><option value="all">全部类别</option>' +
+        LIT_TYPES.map(t => '<option value="' + esc(t) + '"' + (f.type === t ? ' selected' : '') + '>' + esc(t) + '（' + typeCnt(t) + '）</option>').join('') +
+      '</select></label>' +
+      '<label>查篇目 / 作者<input id="lit-q" placeholder="如 关雎、李白、离骚" value="' + esc(f.q) + '" style="width:150px"></label>' +
+      '<button id="lit-reset" class="zreset">重置</button>' +
+      '<span class="zstat">命中 <b>' + list.length + '</b> / ' + all.length + ' 篇</span></div>';
+    if(list.length){
+      let cur = '';
+      list.forEach(r => {
+        if(r[0] !== cur){
+          cur = r[0];
+          h += '<div class="zl">' + esc(cur) + '<span class="zlc">' + list.filter(x => x[0] === cur).length + ' 篇</span></div>';
+        }
+        h += '<div class="lim"><span class="ln">' + esc(r[1]) + '</span><b>' + esc(r[2]) + '</b>' +
+             '<span class="la">' + esc(r[3]) + '</span><span class="lt">' + esc(r[4]) + '</span></div>';
+      });
+    } else {
+      h += '<div class="emp">没有符合条件的篇目，请放宽筛选。</div>';
+    }
+    if(im.note) h += '<div class="extn">' + esc(im.note) + '</div>';
+  }
+  ['four_classics', 'lit_genre'].forEach(id => {
+    const t = DATA.ext[id]; if(!t) return;
+    h += '<div class="exth"><b>' + esc(t.label) + '</b><i>' + t.rows.length + ' 条</i></div>';
+    h += renderTable(t.rows, t.cols, '#b3541e');
+    if(t.note) h += '<div class="extn">' + esc(t.note) + '</div>';
+  });
+  const ed = DATA.ext.edition;
+  if(ed){
+    h += '<div class="exth"><b>' + esc(ed.label) + '</b><i>' + ed.rows.length + ' 类</i></div>';
+    h += renderTable(ed.rows, ed.cols, '#6b5b8a');
+    if(ed.note) h += '<div class="extn">' + esc(ed.note) + '</div>';
+  }
+  return h;
+};
+VIEWS.writing = () => renderExtView('writing');
+VIEWS.phon = () => renderExtView('phon');
+
+/* ---------- 连词库 ---------- */
+VIEWS.conn = function(){
+  const rels = curRel === 'all' ? DATA.rels : DATA.rels.filter(r => r.k === curRel);
+  let h = '<div class="rgrid">';
+  rels.forEach(r => {
+    const list = DATA.conn.filter(c => c.r === r.k);
+    if(!list.length) return;
+    h += '<div class="rcol" style="border-top:3px solid ' + r.c + '">' +
+      '<div class="rhead"><b>' + r.n + '</b><i>' + r.k + '</i><span class="cnt">' + list.length + ' 条</span></div>' +
+      '<div class="rdef">' + r.d + '</div>' +
+      '<div class="rtip">' + r.tip + '</div>';
+    list.forEach(c => {
+      h += '<div class="ci" data-w="' + esc(c.w) + '">' +
+        '<span class="w">' + esc(c.w) + '</span>' +
+        '<span class="py">' + esc(c.p) + '</span>' +
+        '<span class="tg">' + esc(c.u) + '</span>' +
+        '<span class="met">' + esc(c.g) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------- 篇章连接成分（句子与句子、段落与段落之间，不在句内） ---------- */
+const PIAN_LV = {seq:'序列', pre:'先前', post:'后来', co:'共时', add:'加合', ex:'阐述', sum:'总结', eff:'结果'};
+const PIAN_LVC = {seq:'#2b4f81', pre:'#3a6f5a', post:'#5a7a4a', co:'#6b5b8a', add:'#8a6a1e', ex:'#9a5b3c', sum:'#6a6a5a', eff:'#a35a5a'};
+VIEWS.pian = function(){
+  let h = '<div class="rgrid">';
+  DATA.pian.cats.forEach(cat => {
+    h += '<div class="rcol" style="border-top:3px solid ' + (PIAN_LVC[(cat[2][0] || {}).lv] || '#6a6a5a') + '">' +
+      '<div class="rhead"><b>' + esc(cat[0]) + '</b><i>' + esc(cat[1]) + '</i>' +
+      '<span class="cnt">' + cat[2].length + ' 条</span></div>';
+    cat[2].forEach(it => {
+      h += '<div class="ci" data-pian="' + esc(it.w) + '">' +
+        '<span class="w">' + esc(it.w) + '</span>' +
+        '<span class="py">' + esc(it.p) + '</span>' +
+        '<span class="tg" style="color:' + (PIAN_LVC[it.lv] || '#6a6a5a') + '">' + esc(PIAN_LV[it.lv] || it.lv) + '</span>' +
+        '<span class="met">' + esc(it.g) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+function openPian(w){
+  let it = null, catName = '';
+  DATA.pian.cats.forEach(c => c[2].forEach(x => { if(x.w === w){ it = x; catName = c[0]; } }));
+  if(!it) return;
+  $('#dbox').innerHTML =
+    '<button class="x" onclick="closeDet()">×</button>' +
+    '<div class="dw">' + esc(it.w) + '</div>' +
+    '<div class="dpy">' + esc(it.p) + '</div>' +
+    '<span class="drel" style="background:' + (PIAN_LVC[it.lv] || '#6a6a5a') + '">' + esc(catName) + '</span>' +
+    '<span style="font-size:11px;color:#b8ae99">' + esc(PIAN_LV[it.lv] || it.lv) + '　用法：' + esc(it.u) + '　学段：' + esc(it.g) + '</span>' +
+    '<div class="drow"><span class="k">例句</span></div><div class="dex">' + esc(it.e) + '</div>' +
+    '<div class="drow"><span class="k">注意</span>' + esc(it.n) + '</div>';
+  $('#det').classList.add('on');
+}
+
+/* ---------- 通用虚词视图（介词 / 助词 / 语气词 / 关联副词） ---------- */
+function renderCat(sec, color, tagOf){
+  let h = '';
+  sec.cats.forEach(cat => {
+    h += '<div class="rcol" style="border-top:3px solid ' + (color || '#8a8578') + '">' +
+      '<div class="rhead"><b>' + esc(cat[0]) + '</b><i>' + esc(cat[1]) + '</i>' +
+      '<span class="cnt">' + cat[2].length + ' 条</span></div>';
+    cat[2].forEach(it => {
+      h += '<div class="ci" data-vw="' + esc(sec._key) + ':' + esc(it.w) + '">' +
+        '<span class="w">' + esc(it.w) + '</span>' +
+        '<span class="py">' + esc(it.p) + '</span>' +
+        '<span class="tg">' + esc(typeof tagOf === 'function' ? tagOf(it) : it.k) + '</span>' +
+        '<span class="met">' + esc(it.g) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  return '<div class="rgrid">' + h + '</div>';
+}
+
+VIEWS.adv = function(){
+  DATA.adv._key = 'adv';
+  return renderCat(DATA.adv, '#3a6f5a');
+};
+VIEWS.prep = function(){
+  DATA.prep._key = 'prep';
+  return renderCat(DATA.prep, '#2b4f81');
+};
+VIEWS.zhu = function(){
+  DATA.zhu._key = 'zhu';
+  return renderCat(DATA.zhu, '#8a6a1e');
+};
+VIEWS.yuqi = function(){
+  DATA.yuqi._key = 'yuqi';
+  return renderCat(DATA.yuqi, '#6b5b8a');
+};
+
+/* ---------- 连词与介词同形辨析 ---------- */
+VIEWS.lianjie = function(){
+  let h = '<div class="rgrid">';
+  DATA.lianjie.forEach(row => {
+    h += '<div class="rcol" style="border-top:3px solid #b3541e">' +
+      '<div class="rhead"><b>' + esc(row[0]) + '</b><i>连词 / 介词 同形</i></div>' +
+      '<div style="margin:8px 0 0;font-size:12px;line-height:1.9">' +
+      '<div><span style="display:inline-block;min-width:56px;color:#2b4f81;font-weight:600">连词</span>' + esc(row[1]) + '</div>' +
+      '<div><span style="display:inline-block;min-width:56px;color:#9a5b3c;font-weight:600">介词</span>' + esc(row[2]) + '</div>' +
+      '</div>' +
+      '<div style="margin-top:8px;font-size:11.5px;color:#57534b;line-height:1.75"><b>判别：</b>' + esc(row[3]) + '</div>' +
+      '<div style="margin-top:4px;font-size:11px;color:#8a8578;line-height:1.7">' + esc(row[4]) + '</div></div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------- 过渡语 ---------- */
+VIEWS.trans = function(){
+  const funcs = {};
+  DATA.trans.forEach(t => { (funcs[t.f] = funcs[t.f] || []).push(t); });
+  const order = ['起','承','转','合','层进','例证','因果','对比','时间','让步','排序','总结'];
+  let h = '<div class="rgrid">';
+  order.forEach(f => {
+    const list = funcs[f]; if(!list) return;
+    h += '<div class="rcol"><div class="rhead"><b>' + f + '</b><i>过渡</i><span class="cnt">' + list.length + ' 条</span></div>';
+    list.forEach(t => {
+      h += '<div class="ci" data-t="' + esc(t.w) + '">' +
+        '<span class="w">' + esc(t.w) + '</span>' +
+        '<span class="py">' + esc(t.p) + '</span>' +
+        '<span class="met">' + esc(t.g) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------- 原子库 ---------- */
+let curAtom = 'shengmu';
+VIEWS.atom = function(){
+  const keys = Object.keys(DATA.atoms);
+  let h = '<div class="atabs">';
+  keys.forEach(k => {
+    h += '<button class="atab' + (k===curAtom?' on':'') + '" data-at="' + k + '">' + DATA.atoms[k].n + '（' + DATA.atoms[k].items.length + '）</button>';
+  });
+  const src = (DATA.atom_src || {})[curAtom] || '';
+  h += '<div style="font-size:11px;color:#a8a091;margin:0 0 8px">' + esc(DATA.atoms[curAtom].l || '') + (src ? '　出处：' + esc(src) : '') + '</div>';
+  h += '<div class="agrid">';
+  DATA.atoms[curAtom].items.forEach(it => {
+    h += '<div class="atom"><b>' + esc(it[0]) + '</b><i>' + esc(it[1] || '') + '</i></div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------- 知识地图（前置依赖 + 掌握度） ---------- */
+VIEWS.kg = function(){
+  let h = '<div class="kg">';
+  DATA.nodes.forEach(n => {
+    const st = nodeState(n.id);
+    h += '<div class="kn"><div class="kt">' + esc(n.n) + '<span class="lv">' + esc(n.L0) + '</span>' +
+      '<span class="st ' + st + '">' + ST_LABEL[st] + '</span></div>' +
+      '<div class="kd">' + esc(n.d) + '</div>' +
+      (n.pre.length ? '<div class="kp">前置：' + n.pre.map(p => {
+        const pn = DATA.nodes.find(x => x.id === p);
+        return esc(pn ? pn.n : p);
+      }).join(' → ') + '</div>' : '<div class="kp">起点节点</div>') +
+      (function(){
+        const next = DATA.nodes.filter(x => x.pre.indexOf(n.id) >= 0);
+        return next.length ? '<div class="kp" style="color:#8a8578">可构成：' + next.map(x => esc(x.n)).join('、') + '</div>' : '';
+      })() +
+      '</div>';
+  });
+  h += '</div>';
+  return h;
+};
+
+/* ---------- 标点符号 ---------- */
+VIEWS.punct = function(){
+  let h = renderTable(DATA.punct, ['符号', '名称', '用法', '例', '易错'], '#9a5b3c');
+  h += '<div class="exth"><b>另三种</b><i>' + DATA.punct_extra.length + ' 条</i></div>';
+  h += renderTable(DATA.punct_extra, ['符号', '名称', '用法', '例', '注意'], '#9a5b3c');
+  return h;
+};
+
+/* ---------- 年级映射：课标学段 × 知识点 × 连词 ---------- */
+const GRADE_ORDER = ['小','初','高','大'];
+const GRADE_NAME = {'小':'小学（1–6）','初':'初中（7–9）','高':'高中（10–12）','大':'大学 · 成人'};
+const BAND_MAP = {'小':'ds1', '初':'ds4', '高':'gz', '大':''};
+
+/* 每学段的条目来源：连词/副词/介词/助词/语气词/过渡语/知识点/标点 */
+function gradeItems(g){
+  const items = [];
+  DATA.conn.filter(c => c.g === g).forEach(c => items.push({t:'连词', w:c.w, s:REL[c.r].n, c:REL[c.r].c, g:c.g}));
+  ['adv','prep','zhu','yuqi'].forEach(sec => {
+    const S = DATA[sec]; if(!S) return;
+    S.cats.forEach(cat => cat[2].forEach(it => { if(it.g === g) items.push({t:S.n, w:it.w, s:cat[0], c:'#6a6a5a', g:it.g}); }));
+  });
+  DATA.trans.filter(t => t.g === g).forEach(t => items.push({t:'过渡语', w:t.w, s:t.f, c:'#5a6a4a', g:t.g}));
+  DATA.nodes.filter(n => n.g === g).forEach(n => items.push({t:'知识点', w:n.n, s:n.L0, c:'#2b4f81', g:n.g, id:n.id}));
+  return items;
+}
+
+VIEWS.grade = function(){
+  const B = {}; DATA.bands.forEach(b => B[b[0]] = b);
+  let h = '<div class="bandrow">';
+  // 课标学段卡片（四条义务教育 + 高中）
+  [['ds1','第一学段（1–2 年级）','小'], ['ds2','第二学段（3–4 年级）',''], ['ds3','第三学段（5–6 年级）',''],
+   ['ds4','第四学段（7–9 年级）','初'], ['gz','高中（10–12 年级）','高']].forEach(([k, name, g]) => {
+    const b = B[k]; if(!b) return;
+    const items = g ? gradeItems(g) : [];
+    const cnt = {};
+    items.forEach(x => { cnt[x.t] = (cnt[x.t] || 0) + 1; });
+    const nums = [];
+    if(b[3]) nums.push('认识 <b>' + b[3] + '</b> 字');
+    if(b[4]) nums.push('会写 <b>' + b[4] + '</b> 字');
+    if(b[5] && b[5] !== '—') nums.push('背诵 <b>' + b[5] + '</b> 篇');
+    h += '<div class="bandcard">' +
+      '<div class="bname">' + esc(name) + '</div>' +
+      '<div class="bnum">' + (nums.length ? nums.join(' · ') : '') + '</div>' +
+      '<div class="bsub">' + esc(b[6] || '') + '</div>' +
+      (items.length
+        ? '<div class="bitems">' + Object.keys(cnt).map(k => '<span>' + k + ' <b>' + cnt[k] + '</b></span>').join('') + '</div>'
+        : '<div class="bitems"><span>条目按大类归入小学（1–6 年级）显示</span></div>') +
+      '</div>';
+  });
+  h += '</div>';
+  h += '<div class="bandnote">另：第二学段（3–4 年级）认识 2500 字 / 会写 1600 字；第三学段（5–6 年级）认识 3000 字 / 会写 2500 字；义务教育阶段古诗文背诵 135 篇（段），其中小学 75 篇、初中 60 篇。'
+     + '本库按「学段」给条目打标，可细到年级的条目在「年级」列里。</div>';
+
+  // 四个学段 × 前缀分组（连词/虚词/过渡语/知识点）
+  GRADE_ORDER.forEach(g => {
+    const items = gradeItems(g);
+    if(!items.length) return;
+    const byT = {};
+    items.forEach(x => (byT[x.t] = byT[x.t] || []).push(x));
+    h += '<div class="rcol" style="margin-top:16px;border-top:3px solid #b3541e">' +
+      '<div class="rhead"><b>' + GRADE_NAME[g] + '</b><i>学段</i><span class="cnt">' + items.length + ' 条</span></div>';
+    Object.keys(byT).forEach(t => {
+      h += '<div class="rdef" style="margin-top:8px">' + esc(t) + '（' + byT[t].length + '）</div>';
+      const byS = {};
+      byT[t].forEach(x => (byS[x.s] = byS[x.s] || []).push(x));
+      Object.keys(byS).forEach(sk => {
+        h += '<div style="display:flex;gap:8px;padding:4px 7px;border-bottom:1px solid #f6f2e9;font-size:12px;line-height:1.7">' +
+          '<span style="flex:none;min-width:52px;color:#8a7f6c;font-weight:600">' + esc(sk) + '</span>' +
+          '<span style="color:#5f5a50;word-break:break-word">' + byS[sk].map(x => esc(x.w)).join('　') + '</span></div>';
+      });
+    });
+    h += '</div>';
+  });
+  h += '<div class="bandnote" style="margin-top:14px">下一步：到 <a href="#" id="to-paper" style="color:var(--accent)">组卷台 · 老师</a> 按学段抽题生成练习。</div>';
+  return h;
+};
+
+/* ---------- 自测：从数据生成，纯逻辑判分 ---------- */
+let quiz = {q:null, done:false, picked:-1};
+
+/* ---- 题目生成：先规整词形，再保证答案唯一 ----
+   数据里的词形有些带省略号前后缀（「…因此…」「但凡…」），有些是句式模板（「原因有二：一是…」）。
+   connSpec() 统一拆成两种：成对（两半都在例句里）或 单词（一个词，例句里原样出现）。
+   ① 成对：挖一半、留一半当线索（「______下雨，但是比赛照常」）。
+   ② 单词：句内无线索，题干必须带「语境关系」提示，选项来自其他关系。
+*/
+function connSpec(c){
+  const w = c.w || '';
+  if(/[：，；？！]/.test(w)) return null;                 /* 句式模板，不适合出题 */
+  const parts = w.split('…').map(x => x.trim()).filter(Boolean);
+  const cnt = (s, sub) => { let n = 0, i = 0; while((i = s.indexOf(sub, i)) >= 0){ n++; i += sub.length; } return n; };
+  if(parts.length === 1){
+    const t = parts[0];
+    if(t.length > 4 || !c.e.includes(t) || cnt(c.e, t) !== 1) return null;
+    return {kind: 'single', form: t};
+  }
+  if(parts.length === 2){
+    const [a, b] = parts;
+    if(a.length > 4 || b.length > 4 || a === b) return null;
+    if(cnt(c.e, a) !== 1 || cnt(c.e, b) !== 1) return null;
+    const ia = c.e.indexOf(a), ib = c.e.indexOf(b);
+    if(ia < 0 || ib < 0 || ia >= ib) return null;
+    return {kind: 'pair', a, b, ia, ib};
+  }
+  return null;
+}
+
+function connCloze(c){
+  const rel = REL[c.r]; if(!rel) return null;
+  const sp = connSpec(c); if(!sp) return null;
+  const banned = new Set([c.r].concat(c.also || []));
+  const shortD = (rel.d || '').split(/[，。；—（(]/)[0].trim().slice(0, 22);
+  const hint = '语境关系：' + rel.n + (shortD ? ' —— ' + shortD : '');
+  if(sp.kind === 'pair'){
+    const slot = Math.random() < .5 ? 0 : 1;
+    const ans = slot === 0 ? sp.a : sp.b;
+    const from = slot === 0 ? sp.ia : sp.ib;
+    /* 干扰项：其他关系的「同一位置」半词 */
+    const allPair = DATA.conn.filter(x => !banned.has(x.r)).map(x => ({c:x, sp:connSpec(x)}))
+      .filter(x => x.sp && x.sp.kind === 'pair');
+    const gPair = allPair.filter(x => x.c.g === c.g).map(x => slot === 0 ? x.sp.a : x.sp.b).filter(w => w !== ans);
+    const cand = (gPair.length >= 3 ? gPair : allPair.map(x => slot === 0 ? x.sp.a : x.sp.b).filter(w => w !== ans));
+    const opts = [ans]; const used = new Set([ans]);
+    while(opts.length < 4 && cand.length){
+      const w = cand.splice(Math.floor(Math.random() * cand.length), 1)[0];
+      if(!used.has(w)){ used.add(w); opts.push(w); }
+    }
+    if(opts.length < 4) return null;
+    opts.sort(() => Math.random() - .5);
+    const q = c.e.slice(0, from) + '______' + c.e.slice(from + ans.length);
+    const kept = slot === 0 ? sp.b : sp.a;
+    return {q, opts, a: opts.indexOf(ans), ans, type: '成对填空',
+            hint: '成对连词 · 句内留有另一半「' + kept + '」可作线索', word: c.w, rel};
+  }
+  /* 单词：给关系提示 */
+  const ans = sp.form;
+  const allSingle = DATA.conn.filter(x => !banned.has(x.r)).map(x => ({c:x, sp:connSpec(x)}))
+    .filter(x => x.sp && x.sp.kind === 'single' && x.sp.form !== ans);
+  const sameG = allSingle.filter(x => x.c.g === c.g).map(x => x.sp.form);
+  const cand = (sameG.length >= 3 ? sameG : allSingle.map(x => x.sp.form));
+  const opts = [ans]; const used = new Set([ans]);
+  while(opts.length < 4 && cand.length){
+    const w = cand.splice(Math.floor(Math.random() * cand.length), 1)[0];
+    if(!used.has(w)){ used.add(w); opts.push(w); }
+  }
+  if(opts.length < 4) return null;
+  opts.sort(() => Math.random() - .5);
+  /* 单用题：空白后标出「表X」，让人一眼看出要填的是表关系的功能词，不是实词 */
+  const q = c.e.replace(ans, '______（表' + rel.n + '）');
+  return {q, opts, a: opts.indexOf(ans), ans, type: '选词填空', hint, word: c.w, rel};
+}
+
+/* 合用整组考：把两个半词一起挖掉（______ / ______），干扰项是其他成对关联词的完整形式，
+   同一分句里没有另一半可作线索，必须按句子的逻辑关系选对整组。 */
+function pairFullCloze(c){
+  const rel = REL[c.r]; if(!rel) return null;
+  const sp = connSpec(c); if(!sp || sp.kind !== 'pair') return null;
+  const banned = new Set([c.r].concat(c.also || []));
+  const fmt = w => w.split('…').map(x => x.trim()).filter(Boolean).join(' / ');
+  const full = fmt(c.w);
+  const own = new Set([sp.a, sp.b]);
+  /* 干扰项：别的成对关联词整组；排除关系同源（also）与「共享任一半词」的组，
+     否则两个选项都能填入同一句，答案不唯一。 */
+  const groups = new Map();
+  DATA.conn.filter(x => x.w.indexOf('…') >= 0 && !banned.has(x.r)).forEach(x => {
+    const s = connSpec(x);
+    if(!s || s.kind !== 'pair') return;
+    if(s.a === sp.a || s.a === sp.b || s.b === sp.a || s.b === sp.b) return;
+    groups.set(x.w, {c: x, s});
+  });
+  const pool = Array.from(groups.values()).map(g => ({s: g.s, c: g.c, label: fmt(g.c.w)}));
+  const sameG = pool.filter(g => g.c.g === c.g);
+  const src = sameG.length >= 3 ? sameG : pool;
+  const cand = src.map(g => g.label).filter(w => w !== full);
+  const opts = [full]; const used = new Set([full]);
+  while(opts.length < 4 && cand.length){
+    const w = cand.splice(Math.floor(Math.random() * cand.length), 1)[0];
+    if(!used.has(w)){ used.add(w); opts.push(w); }
+  }
+  if(opts.length < 4) return null;
+  opts.sort(() => Math.random() - .5);
+  const q = c.e.slice(0, sp.ia) + '______' + c.e.slice(sp.ia + sp.a.length, sp.ib) + '______' + c.e.slice(sp.ib + sp.b.length);
+  const shortD = (rel.d || '').split(/[，。；—（(]/)[0].trim().slice(0, 22);
+  return {q, opts, a: opts.indexOf(full), ans: full, type: '合用整组',
+          hint: '语境关系：' + rel.n + (shortD ? ' —— ' + shortD : '') + '　整组挖空，句内无另一半', word: c.w, rel};
+}
+
+let QUIZ_MODE = 'mix';   /* mix 混合 · pair 附带另一半 · full 合用自整组 · single 单用 */
+function buildQuiz(mode){
+  mode = mode || QUIZ_MODE;
+  const pool = DATA.conn.filter(c => c.w);
+  const hasW = c => c.w.indexOf('…') >= 0;
+  /* 按 connSpec 的实际形态分池：词形带省略号但只有一半的（如「…因此…」）算单用 */
+  const isPair = c => { const s = connSpec(c); return !!(s && s.kind === 'pair'); };
+  const pairPool = pool.filter(isPair);
+  const singlePool = pool.filter(c => !isPair(c));
+  let pickPool, gen;
+  if(mode === 'full'){ pickPool = pairPool; gen = pairFullCloze; }
+  else if(mode === 'single'){ pickPool = singlePool; gen = connCloze; }
+  else if(mode === 'pair'){ pickPool = pairPool; gen = connCloze; }
+  else { pickPool = pool; gen = c => (isPair(c) && Math.random() < .45) ? pairFullCloze(c) : connCloze(c); }
+  if(!pickPool.length) return null;
+  let guard = 0, item = null;
+  while(guard++ < 60 && !item){
+    const c = pickPool[Math.floor(Math.random() * pickPool.length)];
+    const it = gen(c);
+    if(it) item = it;
+  }
+  return item;
+}
+
+VIEWS.quiz = function(){
+  if(!quiz.q) quiz.q = buildQuiz(QUIZ_MODE);
+  const q = quiz.q;
+  if(!q) return '<div class="emp">题目库为空。</div>';
+  const modes = [['mix','混合'],['pair','留另一半'],['full','合用整组'],['single','单用']];
+  let h = '<div class="qmode">题型：' + modes.map(([k,n]) =>
+      '<button data-qmode="' + k + '" class="' + (QUIZ_MODE === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>';
+  h += '<div class="qbox">' +
+    '<div class="qhint">' + esc(q.hint) + '</div>' +
+    '<div class="qsent">' + esc(q.q) + '</div>' +
+    '<div class="qtype">' + esc(q.type) + '</div>';
+  q.opts.forEach((o, i) => {
+    let cls = 'qopt';
+    if(quiz.done){
+      if(i === q.a) cls += ' right';
+      else if(i === quiz.picked) cls += ' wrong';
+    }
+    h += '<button class="' + cls + '" data-qi="' + i + '"' + (quiz.done ? ' disabled' : '') + '>' + esc(o) + '</button>';
+  });
+  h += '<div class="qfb">' + (quiz.done
+      ? (quiz.picked === q.a ? '✓ 正确。' : '✗ 应为「' + esc(q.ans) + '」。') +
+        ' 关系：' + q.rel.n + ' —— ' + q.rel.d +
+        '　<a href="#" data-jump="' + esc(q.word) + '" style="color:var(--accent)">看该词条</a>'
+      : (q.type === '合用整组' ? '这个句子有两个空，要选同一组关联词填进去。答对率 ≥ 0.8 且作答 ≥ 3 题才算掌握。'
+                                : '选一个填入横线。答对率 ≥ 0.8 且作答 ≥ 3 题才算掌握。')) + '</div>';
+  h += '<div class="qbar"><button class="qbtn" id="qnext">下一题</button>' +
+    '<button class="qbtn gh" id="qlog">导出答题记录</button>' +
+    '<span class="qstat" id="qstat"></span></div></div>';
+  return h;
+};
+
+/* ---------- 组卷台：老师自定义生成题目集 ---------- */
+const PAPER_KEY = 'yuwen_paper_v1';
+let PAPER_CFG = {g:['初'], n:10, types:{cloze:true, concept:true, correct:false}, seed:''};
+try { const sv = JSON.parse(localStorage.getItem(PAPER_KEY) || 'null'); if(sv) PAPER_CFG = Object.assign(PAPER_CFG, sv); } catch(e){}
+
+/* 题型：cloze 选词填空（连词/副词/介词/助词/语气词/过渡语）、concept 概念单选（哪一类/哪个标记）、correct 改错（病句类） */
+function buildPaper(cfg){
+  const out = [];
+  const gset = new Set(cfg.g);
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  if(cfg.types.cloze){
+    /* 复用 connCloze：合用挖半、单用带关系提示；同一卷里不重复 */
+    const gConn = DATA.conn.filter(c => gset.has(c.g));
+    const gvh = [];
+    ['adv','prep','zhu','yuqi'].forEach(sec => {
+      const S = DATA[sec]; if(!S) return;
+      S.cats.forEach(cat => cat[2].forEach(it => { if(gset.has(it.g) && it.w.length <= 3) gvh.push({w:it.w, e:it.e, kind:S.n, k:cat[0], it}); }));
+    });
+    const seenW = new Set();
+    let guard = 0;
+    while(out.filter(x => x.type === '成对填空' || x.type === '选词填空' || x.type === '合用整组').length < cfg.n && guard++ < cfg.n * 30){
+      const useConn = gConn.length && Math.random() < .7;
+      if(useConn){
+        const c = pick(gConn);
+        if(seenW.has(c.w)) continue;
+        const it = (connSpec(c) && connSpec(c).kind === 'pair' && Math.random() < .28) ? pairFullCloze(c) : connCloze(c);
+        if(!it) continue;
+        seenW.add(c.w);
+        out.push({q: it.q, opts: it.opts, a: it.a, ans: it.ans, type: it.type,
+                  tip: it.rel.n + ' —— ' + it.rel.d, hint: it.hint});
+      } else {
+        if(!gvh.length) break;
+        const it = pick(gvh);
+        if(seenW.has(it.w)) continue;
+        seenW.add(it.w);
+        const sameK = new Set(gvh.filter(x => x.kind === it.kind && x.k === it.k).map(x => x.w));
+        const poss = DATA[it.kind] ? DATA[it.kind].cats.reduce((a, cat) => a.concat(cat[2].filter(x => x.w.length <= 3).map(x => x.w)), []) : [];
+        const diff = poss.filter(w => !sameK.has(w) && w !== it.w);
+        const pool2 = diff.length >= 3 ? diff : poss.filter(w => w !== it.w);
+        if(pool2.length < 3) continue;
+        const opts = [it.w]; const used = new Set([it.w]); let g2 = 0;
+        while(opts.length < 4 && g2++ < 60){
+          const w = pool2[Math.floor(Math.random() * pool2.length)];
+          if(!used.has(w)){ used.add(w); opts.push(w); }
+        }
+        if(opts.length < 4) continue;
+        opts.sort(() => Math.random() - .5);
+        out.push({q: it.e.replace(it.w, '______'), opts, a: opts.indexOf(it.w), ans: it.w,
+                  type: '选词填空', tip: it.kind + ' · ' + it.k});
+      }
+    }
+  }
+  if(cfg.types.concept){
+    const pool = DATA.conn.filter(c => gset.has(c.g));
+    for(let i = 0; i < Math.max(1, Math.round(cfg.n / 3)); i++){
+      if(!pool.length) break;
+      const c = pick(pool);
+      const rels = DATA.rels.filter(r => r.k !== c.r);
+      const opts = [REL[c.r].n];
+      while(opts.length < 4 && rels.length){
+        const r = rels.splice(Math.floor(Math.random() * rels.length), 1)[0];
+        if(!opts.includes(r.n)) opts.push(r.n);
+      }
+      opts.sort(() => Math.random() - .5);
+      out.push({q: '「' + c.w + '」表示什么关系？', opts, a: opts.indexOf(REL[c.r].n), ans: REL[c.r].n, type: '概念单选', tip: c.e});
+    }
+  }
+  if(cfg.types.correct){
+    DATA.errors.forEach((r, i) => { if(i < 4) out.push({q: '下列病句属于哪类？' + r[2], opts: null, ans: r[0], type: '病句归类', tip: r[1]}); });
+  }
+  return out;
+}
+
+function paperToText(items){
+  return items.map((it, i) => (i + 1) + '. ' + it.q + '\n' + (it.opts ? it.opts.map((o, j) => '   ' + 'ABCD'[j] + '. ' + o).join('\n') : '   答：______（病句类型）') + '\n').join('\n');
+}
+
+VIEWS.paper = function(){
+  let h = '<div class="pbox">' +
+    '<div class="pgrid">' +
+    '<div>学段（可多选）<br><span class="pchk">' +
+      [['小','小学'],['初','初中'],['高','高中'],['大','大学']].map(([k,n]) =>
+        '<label><input type="checkbox" class="p-gcb" value="' + k + '"' + (PAPER_CFG.g.includes(k) ? ' checked' : '') + '>' + n + '</label>').join('') +
+    '</span></div>' +
+    '<label>题量<br><input id="p-n" type="number" min="3" max="30" value="' + PAPER_CFG.n + '"></label>' +
+    '<div>题型<br><span class="pchk">' +
+      '<label><input type="checkbox" id="p-t1"' + (PAPER_CFG.types.cloze ? ' checked' : '') + '>选词填空</label>' +
+      '<label><input type="checkbox" id="p-t2"' + (PAPER_CFG.types.concept ? ' checked' : '') + '>概念单选</label>' +
+      '<label><input type="checkbox" id="p-t3"' + (PAPER_CFG.types.correct ? ' checked' : '') + '>病句归类</label>' +
+      '</span></div>' +
+    '</div>' +
+    '<div class="pbar"><button class="qbtn" id="p-gen">生成</button>' +
+      '<button class="qbtn gh" id="p-copy">复制为文本</button>' +
+      '<button class="qbtn gh" id="p-json">导出 JSON</button>' +
+      '<span id="p-msg" style="font-size:11.5px;color:#b0a897"></span></div>' +
+    '<div id="p-out"></div></div>';
+  return h;
+};
+
+/* ---------- 教材册次 · 课标条目 ---------- */
+VIEWS.book = function(){
+  /* 一、知识补白按册次 */
+  const byBook = {};
+  (DATA.bubai || []).forEach(r => { (byBook[r[0]] = byBook[r[0]] || []).push(r); });
+  const order = ['七上','七下','八上','八下','九上'];
+  let h = '<div class="exth"><b>统编版初中语文 · 语言知识补白（按册次）</b><i>' + (DATA.bubai || []).length + ' 条</i></div>';
+  h += '<div class="rgrid">';
+  order.forEach(bk => {
+    const list = byBook[bk] || [];
+    if(!list.length) return;
+    h += '<div class="rcol" style="border-top:3px solid #2b4f81"><div class="rhead"><b>' + esc(bk) + '</b><i>语言知识补白</i><span class="cnt">' + list.length + ' 条</span></div>';
+    list.forEach(r => {
+      h += '<div style="display:flex;gap:8px;padding:5px 7px;border-bottom:1px solid #f6f2e9;font-size:12px;line-height:1.6">' +
+        '<span style="flex:none;min-width:30px;font-weight:600;color:#2b4f81;white-space:nowrap">' + esc(r[2]) + '</span>' +
+        '<span style="flex:1;color:#8a8578">' + esc(r[1]) + '<br><span style="color:#5f5a50">→ ' + esc(r[3]) + '</span></span></div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+  h += '<div class="extn" style="margin-top:6px">依据：教育部对十三届全国人大四次会议第 7453 号建议的答复（2022-01-24）所列统编教材初中语文知识分布。2024 年修订版有局部调整（如七上增「汉语词类概述」活动），以现行教材为准。</div>';
+
+  /* 二、本库模块 → 册次 */
+  let hb = '<div class="exth"><b>本库模块 → 统编教材册次</b><i>' + (DATA.module_book || []).length + ' 条</i></div>';
+  hb += '<div class="tbx"><div class="tbrow head" style="grid-template-columns:1.3fr .9fr 1.5fr"><div>本库模块</div><div>最早册次</div><div>对应数据</div></div>';
+  (DATA.module_book || []).forEach(r => {
+    hb += '<div class="tbrow" style="grid-template-columns:1.3fr .9fr 1.5fr">' +
+      '<div class="k1" style="color:#3a6f5a;font-weight:600">' + esc(r[0]) + '</div><div>' + esc(r[1]) + '</div><div>' + esc(r[2]) + '</div></div>';
+  });
+  hb += '</div>';
+
+  /* 三、课标 52 条 */
+  const cov = {full: '已有系统覆盖', part: '部分覆盖', none: '本库未覆盖'};
+  const cl = {full: 'full', part: 'part', none: 'none'};
+  const stds = DATA.standards || [];
+  const cf = k => stds.filter(x => x[5] === k).length;
+  let hs = '<div class="exth"><b>课标条目 · 逐条对齐</b><i>' + stds.length + ' 条</i></div>';
+  hs += '<div class="bandnote">《义务教育语文课程标准（2022 年版）》第一至第四学段 32 条 + 《普通高中语文课程标准（2017 年版 2020 年修订）》必修与选择性必修 20 条。覆盖：' +
+    '<span class="cov full">' + cov.full + ' ' + cf('full') + '</span>　<span class="cov part">' + cov.part + ' ' + cf('part') + '</span>　<span class="cov none">' + cov.none + ' ' + cf('none') + '</span>' +
+    '。条目为公开转述，来源 cn-math-taxonomy/data/cn-curriculum-standards.json（ccs-2022 / ccs-hs-2017）。</div>';
+  hs += '<div class="rgrid">';
+  const byStage = {};
+  stds.forEach(r => { (byStage[r[1]] = byStage[r[1]] || []).push(r); });
+  Object.keys(byStage).forEach(st => {
+    hs += '<div class="rcol" style="border-top:3px solid #b3541e"><div class="rhead"><b>' + esc(st) + '</b><i>课标条目</i><span class="cnt">' + byStage[st].length + ' 条</span></div>';
+    byStage[st].forEach(r => {
+      hs += '<div style="padding:6px 7px;border-bottom:1px solid #f6f2e9;font-size:12px;line-height:1.65">' +
+        '<div><span class="cov ' + cl[r[5]] + '">' + cov[r[5]] + '</span> <b style="color:#3a3733">' + esc(r[2]) + ' · ' + esc(r[0].split(':')[1]) + '</b></div>' +
+        '<div style="color:#5f5a50;margin:2px 0">' + esc(r[3]) + '</div>' +
+        '<div style="color:#8a6a1e;font-size:11px">本库对应：' + esc(r[4]) + '</div></div>';
+    });
+    hs += '</div>';
+  });
+  hs += '</div>';
+  return h + hb + hs;
+};
+
+/* ---------- 渲染绑定 ---------- */
+let VNOTE = {
+  conn: () => '<b>连词按复句关系分组</b>，' + DATA.rels.length + ' 类关系各一列（句内／分句内；句与句之间的连接已独立为「篇章连接」）。点任意一条看拼音、用法、例句、易错点与同关系变式。共 ' + DATA.conn.length + ' 条。',
+  pian: () => '<b>篇章连接成分</b>：连接句子与句子、段落与段落，<b>不在句子内部</b>。分 ' + DATA.pian.cats.length + ' 组：时间序列（首先/接着/最后）、时间先后（起初/随后/从此）、加合（另外/不仅如此）、阐述（比如/换句话说）、总结（总之/综上所述）、释因与结果（原来/由此可见）、转折与对比（话说回来/相比之下）、重提与引述（如前所述/古人云）、评说与强调（平心而论/说白了）。共 ' +
+        DATA.pian.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。',
+  adv: () => '<b>关联副词</b>：不能单独连接分句，只能放在主语后起关联作用（「也、就、才、却」）。它们与连词配合构成固定格式。共 ' +
+        DATA.adv.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。' +
+        '<b>与连词的区别</b>：连词可放主语前，副词只能在主语后——不能说「也他来了」。',
+  prep: () => '<b>介词</b>：不能单用，必须带宾语构成介词短语，再整体作状语、补语或定语。按介引的语义角色分 ' +
+        DATA.prep.cats.length + ' 类，共 ' + DATA.prep.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。',
+  zhu: () => '<b>助词</b>：附着在词或短语上，表示结构关系、动态或比况，不能单用。分结构助词、动态助词、其他三类。共 ' +
+        DATA.zhu.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。',
+  yuqi: () => '<b>语气词</b>：附着在句末，表示陈述、疑问、祈使、感叹等语气；可叠加但有顺序。共 ' +
+        DATA.yuqi.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。',
+  lianjie: () => '<b>连词与介词同形辨析</b>：「和、跟、同、与、因为、由于」既可作连词也可作介词。口诀：<b>两项能互换位置是连词，不能换是介词</b>。共 ' + DATA.lianjie.length + ' 组。',
+  zi: () => '<b>字表 ' + DATA.zi.length + '</b>：《通用规范汉字表》（2013）全表，一级 3500 / 二级 3000 / 三级 1605。<b>十种一级编排</b>可切：音序（字典式：音节→阴平阳平上声去声轻声）、<b>声母</b>（21 辅音 + 零声母）、<b>韵母</b>（39 韵母：单/复/鼻）、部首（GF 0011-2009 201 部，按部首笔画→部外笔画）、总笔画、字形结构（IDS 13 型）、<b>结构二级</b>（单层 / 多层 / 品字）、课标字表、统编小学册次、规范序号；<b>二级编排</b>决定同组内次序（规范序号 / 总笔画 / 部首 / 音序 / 结构 / 保持稳定）；可再按字级、结构、结构细分、声母、韵母、部首、笔画区间、课标层、册次（会认 / 会写）与多音 / 繁异体筛选。橙色 = 多音字（角标为读音数），左上蓝点 = 有繁体或异体。点字看声韵母、部首、部外笔画、总笔画、结构（含细分）、课标归属、册次与四角号码。',
+  liangci: () => '<b>量词</b>按功能分 5 类：个体、集体、度量、时间、借用。共 ' + DATA.liangci.length + ' 条。',
+  phrase: () => '<b>短语结构</b>：5 种基本短语 + 特殊短语（同位、连谓、兼语）。共 ' + DATA.phrase.length + ' 条。',
+  comp: () => '<b>句子成分</b>八种：主、谓、动、宾、定、状、补、中心语。汉语<b>没有表语</b>——「是」是动词，「是老师」是动宾。',
+  clause: () => '<b>复句九类</b> + 紧缩复句 + 复句与句群的区别，附<b>多重复句层次标记 20 例</b>（| 一重、|| 二重、||| 三重）。关联词可转到「连词 × 关系」查看全表。',
+  senttype: () => '<b>句型</b>：主谓句（动/形/名/主谓谓语句）+ 非主谓句 + 省略句 + 无主句。',
+  rhetoric: () => '<b>修辞格 20 种</b>：每种给判据、例句与辨析要点。',
+  errors: () => '<b>病句八类</b>：语序、搭配、残缺、赘余、结构混乱、表意不明、不合逻辑、关联词误用。',
+  punct: () => '<b>标点符号 12 种</b>（GB/T 15834-2011）：句号、问号、叹号、逗号、顿号、分号、冒号、引号、括号、破折号、省略号、书名号。另列间隔号、连接号、着重号 3 种。',
+  paper: () => '<b>组卷台</b>：老师选学段、题型、题量，自动从库里抽题生成题目集；可复制纯文本或导出 JSON。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷不重复出词。<b>答案与判分均为预置，不调用大模型。</b>',
+  wordclass: () => '<b>词类</b>十四类（名词到语气词，附语法特征与例词）+ <b>汉语构词五式</b>（联合、偏正、动宾、述补、主谓——与短语同构）。共 ' +
+        EXT_GROUPS.wordclass.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
+  wyan: () => '<b>文言文</b>四表：虚词十八（之其而以于为乃则何乎且若所焉也因与者）78 条、实词四类 15 条、特殊句式 16 条、翻译五步 12 条。共 ' +
+        EXT_GROUPS.wyan.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
+  lit: () => '<b>文学</b>：统编初中名著 12 本、优秀诗文背诵推荐篇目全目 207 篇（义教 135 + 高中 72）、古典小说篇目回目 11、文学体裁分型 16、教材版本与课标关系 6 类。共 ' +
+        EXT_GROUPS.lit.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
+  writing: () => '<b>写作章法</b>九表：文体分类、应用文格式、叙述顺序、热奈特叙事时间、表现手法 14 种、语域三维、成语误用、熟语四类、成语本典 53 则。共 ' +
+        EXT_GROUPS.writing.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
+  phon: () => '<b>语音与词语</b>两表：轻声与儿化 13 条、词语重叠格式 8 条。共 ' +
+        EXT_GROUPS.phon.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
+  trans: () => '<b>篇章过渡语</b>按起、承、转、合、层进、例证、因果等十二种功能分组，共 ' + DATA.trans.length + ' 条。',
+  atom: () => '<b>原子库</b>：声母、韵母、声调、部首——一切知识点的最小构成单元。',
+  kg: () => '<b>知识地图</b>：带前置依赖的节点。掌握度完全由规则判定——前置未过即锁定，答对率达标才点亮。' +
+        '「自测」里答过的关系节点才有状态，其余为未测。当前已掌握 ' +
+        DATA.nodes.filter(n => nodeState(n.id)==='mastered').length + ' / ' + DATA.nodes.length + '。',
+  grade: () => '<b>年级映射 · 课标</b>：按《义务教育语文课程标准（2022 年版）》五个学段（1–2 / 3–4 / 5–6 / 7–9 年级 + 高中）对照识字量、会写量与背诵篇数，同一套条目按学段重组。当前本库条目按「小学 / 初中 / 高中」三段打标，所以第二、三学段合并在小学段呈现。',
+  book: () => '<b>教材册次 · 课标条目</b>：三块——统编初中语文语言知识补白按册次（' + (DATA.bubai||[]).length + ' 条）、本库模块对应的最早册次（' + (DATA.module_book||[]).length + ' 条）、课标条目逐条对齐（' + (DATA.standards||[]).length + ' 条：义教 2022 学段 32 + 高中 20）。覆盖度三档：系统覆盖 / 部分覆盖 / 本库未覆盖（阅读、写作过程类条目本库只做知识规则，不做能力训练）。',
+  quiz: () => '<b>自测</b>四种题型可切：<b>留另一半</b>（成对挖一半、另一半留句内作线索）、<b>合用整组</b>（两个空，整组关联词一起考，干扰项是其他合用组）、<b>单用</b>（句内无线索，题干给语境关系）、<b>混合</b>。干扰项来自其他关系，排除兼类关系。判分纯规则，不调用大模型。'
+};
+let LEGEND = {
+  conn: () => '<span><b>合用</b>：成对出现（虽然…但是…）</span><span><b>单用</b>：可单用（然而、却）</span><span>学段：小 / 初 / 高</span>',
+  pian: () => '<span><b>句首</b>：放主语前（首先、另外）</span><span><b>句中</b>：主语后（随即、后来）</span><span>分界看管辖范围：管分句＝连词，管整句/段＝篇章连接成分</span>',
+  adv: () => '<span><b>关联副词</b>：只能放主语后（也、就、才、却）</span><span><b>连词</b>：可放主语前</span>',
+  prep: () => '<span>按介引角色分列，点开看例句与说明</span>',
+  zhu: () => '<span>结构助词 = 的 / 地 / 得</span>',
+  yuqi: () => '<span>句末语气词，可叠加但有顺序</span>',
+  lianjie: () => '<span><b>连词</b>：前后两项可互换</span><span><b>介词</b>：不能互换，且引出对象</span>',
+  zi: () => '<span>橙色 = 多音字（角标是读音数）</span><span>左上蓝点 = 有繁体/异体</span><span>悬停看笔画；查字可输汉字、拼音或四角号码</span>',
+  liangci: () => '',
+  phrase: () => '<span>判据 = 怎么分辨它属于哪类</span>',
+  comp: () => '<span>符号 = 分析句子时用的符号</span>',
+  clause: () => '<span>先看关联词，再看能否换序</span>',
+  senttype: () => '',
+  rhetoric: () => '',
+  errors: () => '<span>病句辨析七类 + 关联词误用</span>',
+  punct: () => '<span>易错 = 最常见的使用错误</span>',
+  paper: () => '<span>填空题 = 选词填空；单选题 = 概念/关系；病句归类 = 类型</span>',
+  wordclass: () => '',
+  wyan: () => '',
+  lit: () => '',
+  writing: () => '',
+  phon: () => '',
+  trans: () => '',
+  atom: () => '',
+  kg: () => '<span><b>锁定</b>：前置未掌握</span><span><b>未测</b>：无作答</span><span><b>生疏</b>：正确率 &lt;0.8</span><span><b>已掌握</b>：正确率 ≥0.8 且作答 ≥3</span>',
+  grade: () => '',
+  book: () => '<span><b>知识补白</b>：散文/说明/议论等课文后的语法修辞知识</span><span><b>覆盖度</b>：系统 / 部分 / 未覆盖</span>',
+  quiz: () => '<span><b>成对填空</b>：挖一半留一半</span><span><b>合用整组</b>：两空整组考</span><span><b>选词填空</b>：单用词</span>'
+};
+
+function bindView(){
+  document.querySelectorAll('[data-w]').forEach(el => {
+    el.onclick = () => openConj(el.dataset.w);
+  });
+  document.querySelectorAll('[data-t]').forEach(el => {
+    el.onclick = () => openTrans(el.dataset.t);
+  });
+  document.querySelectorAll('[data-at]').forEach(el => {
+    el.onclick = () => { curAtom = el.dataset.at; render(); };
+  });
+  document.querySelectorAll('[data-vw]').forEach(el => {
+    el.onclick = () => openVW(el.dataset.vw);
+  });
+  document.querySelectorAll('[data-pian]').forEach(el => {
+    el.onclick = () => openPian(el.dataset.pian);
+  });
+  document.querySelectorAll('[data-zi]').forEach(el => {
+    el.onclick = () => openZi(+el.dataset.zi);
+  });
+  const litSeg = $('#lit-seg'), litType = $('#lit-type'), litQ = $('#lit-q'), litR = $('#lit-reset');
+  if(litSeg) litSeg.onchange = () => { LIT_FILTER.seg = litSeg.value; render(); };
+  if(litType) litType.onchange = () => { LIT_FILTER.type = litType.value; render(); };
+  if(litQ){
+    const q0 = litQ.value;
+    litQ.oninput = () => { LIT_FILTER.q = litQ.value.trim(); const el = litQ; render(); const nx = $('#lit-q'); if(nx){ nx.focus(); try{ nx.setSelectionRange(nx.value.length, nx.value.length); }catch(e){} } };
+  }
+  if(litR) litR.onclick = () => { LIT_FILTER = {seg:'all', type:'all', q:''}; render(); };
+  const bindSel = (id, key, num) => {
+    const el = $(id); if(!el) return;
+    el.onchange = () => { ZI_FILTER[key] = (el.value === 'all') ? 'all' : (num ? +el.value : el.value); render(); };
+  };
+  bindSel('#zi-mode', 'mode');
+  bindSel('#zi-sort2', 'sort2');
+  bindSel('#zi-lv', 'lv', true);
+  bindSel('#zi-struct', 'struct');
+  bindSel('#zi-rad', 'rad');
+  bindSel('#zi-struct2', 'struct2');
+  bindSel('#zi-sm', 'sm');
+  bindSel('#zi-ym', 'ym');
+  bindSel('#zi-grade', 'grade');
+  bindSel('#zi-book', 'book');
+  bindSel('#zi-booktype', 'bookType');
+  const zimulti = $('#zi-multi');
+  if(zimulti) zimulti.onchange = () => { ZI_FILTER.multiOnly = zimulti.checked; render(); };
+  const zifan = $('#zi-fan');
+  if(zifan) zifan.onchange = () => { ZI_FILTER.fanOnly = zifan.checked; render(); };
+  const ziwmin = $('#zi-wmin'), ziwmax = $('#zi-wmax');
+  if(ziwmin) ziwmin.onchange = () => { ZI_FILTER.wmin = ziwmin.value.trim(); render(); };
+  if(ziwmax) ziwmax.onchange = () => { ZI_FILTER.wmax = ziwmax.value.trim(); render(); };
+  const ziq = $('#zi-q');
+  if(ziq){
+    let zt = null;
+    ziq.oninput = () => { clearTimeout(zt); zt = setTimeout(() => { ZI_FILTER.q = ziq.value.trim(); render(); }, 160); };
+  }
+  const zres = $('#zi-reset');
+  if(zres) zres.onclick = () => {
+    ZI_FILTER = {mode:'pinyin', sort2:'s', lv:'all', struct:'all', struct2:'all', grade:'all', rad:'all', sm:'all', ym:'all', book:'all', bookType:'any', multiOnly:false, fanOnly:false, wmin:'', wmax:'', q:''};
+    render();
+  };
+  document.querySelectorAll('[data-qmode]').forEach(el => {
+    el.onclick = () => { QUIZ_MODE = el.dataset.qmode; quiz = {q:null, done:false, picked:-1}; render(); };
+  });
+  const qlog = $('#qlog');
+  if(qlog) qlog.onclick = exportLogs;
+  const qnext = $('#qnext');
+  if(qnext) qnext.onclick = () => { quiz = {q:null, done:false, picked:-1}; render(); };
+  document.querySelectorAll('[data-qi]').forEach(el => {
+    el.onclick = () => {
+      if(quiz.done) return;
+      quiz.picked = +el.dataset.qi;
+      quiz.done = true;
+      const ok = quiz.picked === quiz.q.a;
+      recordAnswer(quiz.q.rel.k, ok);
+      logAnswer(quiz.q, quiz.picked, ok);
+      render();
+    };
+  });
+  /* 练习卡（修辞 / 病句）：点选项即判，显示依据 */
+  document.querySelectorAll('.do button[data-dj]').forEach(btn => {
+    btn.onclick = () => {
+      const box = btn.closest('.drill');
+      const i = +btn.dataset.di, j = +btn.dataset.dj;
+      const all = (window.__drills || {})[Object.keys(window.__drills || {})[0]];
+      /* 找到所属题库：按题干文本匹配 */
+      let rec = null;
+      Object.keys(window.__drills || {}).forEach(k => {
+        const d = window.__drills[k];
+        d.list.forEach((r, ri) => { if(r[1] === box.querySelector('.dq').textContent) rec = {r, ans: d.ans}; });
+      });
+      if(!rec) return;
+      const correct = rec.r[2];
+      const picked = box.querySelectorAll('.do button')[j].textContent.replace(/^[A-D]\. /, '');
+      box.querySelectorAll('.do button').forEach((b, bi) => {
+        b.classList.remove('r', 'w');
+        if(b.textContent.replace(/^[A-D]\. /, '') === correct) b.classList.add('r');
+        else if(bi === j) b.classList.add('w');
+      });
+      $('#df-' + i).innerHTML = (picked === correct ? '✓ 正确。' : '✗ 应为「' + esc(correct) + '」。') + ' ' + esc(rec.r[3]);
+    };
+  });
+  const toPaper = $('#to-paper');
+  if(toPaper) toPaper.onclick = (e) => { e.preventDefault(); curV = 'paper'; setTab(); render(); };
+  const pgen = $('#p-gen');
+  if(pgen){
+    pgen.onclick = () => {
+      PAPER_CFG.g = Array.from(document.querySelectorAll('.p-gcb')).filter(el => el.checked).map(el => el.value);
+      if(!PAPER_CFG.g.length) PAPER_CFG.g = ['初'];
+      PAPER_CFG.n = Math.max(3, Math.min(30, +$('#p-n').value || 10));
+      PAPER_CFG.types = {cloze: $('#p-t1').checked, concept: $('#p-t2').checked, correct: $('#p-t3').checked};
+      try { localStorage.setItem(PAPER_KEY, JSON.stringify(PAPER_CFG)); } catch(e){}
+      const items = buildPaper(PAPER_CFG);
+      const out = $('#p-out');
+      out.innerHTML = items.length ? items.map((it, i) =>
+        '<div class="pq"><b>' + (i + 1) + '. ' + esc(it.q) + '</b>' +
+        (it.opts ? '<div class="popt">' + it.opts.map((o, j) => esc('ABCD'[j]) + '. ' + esc(o)).join('　　') + '</div>' :
+                   '<div class="popt">答：______</div>') +
+        '<span class="pans">' + esc(it.type) + ' · 答案：' + (it.opts ? 'ABCD'[it.a] + ' ' + esc(it.ans) : esc(it.ans)) + '</span></div>'
+      ).join('') : '<div class="emp">没有符合条件的题目，请调整学段或题型。</div>';
+      $('#p-msg').textContent = '共 ' + items.length + ' 题';
+      window.__paper = items;
+    };
+    $('#p-copy').onclick = () => {
+      const t = paperToText(window.__paper || []);
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => $('#p-msg').textContent = '已复制纯文本');
+    };
+    $('#p-json').onclick = () => {
+      const blob = new Blob([JSON.stringify(window.__paper || [], null, 1)], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'paper.json'; a.click();
+    };
+  }
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.onclick = (e) => { e.preventDefault(); curV = 'conn'; setTab(); render(); setTimeout(() => openConj(el.dataset.jump), 50); };
+  });
+  const qstat = $('#qstat');
+  if(qstat){
+    const rels = DATA.rels.filter(r => ST['rel_'+r.k]);
+    qstat.textContent = rels.length
+      ? '已测：' + rels.map(r => {
+          const m = ST['rel_'+r.k]; return r.n + ' ' + m.ok + '/' + m.n;
+        }).join('　')
+      : '';
+  }
+}
+
+/* ---------- 详情弹层 ---------- */
+function openConj(w){
+  const c = DATA.conn.find(x => x.w === w); if(!c) return;
+  const r = REL[c.r];
+  $('#dbox').innerHTML =
+    '<button class="x" onclick="closeDet()">×</button>' +
+    '<div class="dw">' + esc(c.w) + '</div>' +
+    '<div class="dpy">' + esc(c.p) + '</div>' +
+    '<span class="drel" style="background:' + r.c + '">' + r.n + '</span>' +
+    '<span style="font-size:11px;color:#b8ae99">' + esc(c.u) + '　学段：' + esc(c.g) + '</span>' +
+    (c.disc ? '<div class="dnote" style="color:#6a6a5a"><b>兼作篇章连接成分</b>：这个词也能管句与句之间——见「篇章连接」视图。</div>' : '') +
+    '<div class="drow"><span class="k">例句</span></div><div class="dex">' + esc(c.e) + '</div>' +
+    '<div class="drow"><span class="k">注意</span>' + esc(c.n) + '</div>' +
+    '<div class="dnote">关系说明：' + esc(r.d) + '　' + esc(r.tip) + '</div>' +
+    (function(){
+      const lj = (DATA.lianjie || []).find(x => x[0] === c.w);
+      return lj ? '<div class="dnote" style="color:#9a5b3c"><b>连·介同形：</b>连词「' + esc(lj[1]) + '」／介词「' + esc(lj[2]) + '」——' + esc(lj[3]) + '</div>' : '';
+    })() +
+    (function(){
+      const src = (DATA.rels.find(x => x.k === c.r) || {}).src;
+      return src ? '<div class="dnote" style="color:#a8a091">出处：' + esc(src) + '</div>' : '';
+    })() +
+    (function(){
+      const same = DATA.conn.filter(x => x.r === c.r && x.w !== c.w).slice(0, 12);
+      if(!same.length) return '';
+      return '<div class="drow"><span class="k">同关系变式</span>' +
+        same.map(x => '<span class="chipw" data-to="' + esc(x.w) + '">' + esc(x.w) + '</span>').join('') + '</div>';
+    })();
+  $('#det').classList.add('on');
+  document.querySelectorAll('#dbox [data-to]').forEach(el => {
+    el.onclick = () => openConj(el.dataset.to);
+  });
+}
+function openTrans(w){
+  const t = DATA.trans.find(x => x.w === w); if(!t) return;
+  $('#dbox').innerHTML =
+    '<button class="x" onclick="closeDet()">×</button>' +
+    '<div class="dw">' + esc(t.w) + '</div>' +
+    '<div class="dpy">' + esc(t.p) + '</div>' +
+    '<span class="drel" style="background:#6a6a5a">' + esc(t.f) + '</span>' +
+    '<div class="drow"><span class="k">例句</span></div><div class="dex">' + esc(t.e) + '</div>' +
+    '<div class="drow"><span class="k">说明</span>' + esc(t.n) + '</div>';
+  $('#det').classList.add('on');
+}
+function openVW(key){
+  const [sec, w] = key.split(':');
+  const S = DATA[sec]; if(!S) return;
+  let it = null, catName = '';
+  S.cats.forEach(c => { c[2].forEach(x => { if(x.w === w){ it = x; catName = c[0]; } }); });
+  if(!it) return;
+  $('#dbox').innerHTML =
+    '<button class="x" onclick="closeDet()">×</button>' +
+    '<div class="dw">' + esc(it.w) + '</div>' +
+    '<div class="dpy">' + esc(it.p) + '</div>' +
+    '<span class="drel" style="background:#6a6a5a">' + esc(S.n) + ' · ' + esc(catName) + '</span>' +
+    '<span style="font-size:11px;color:#b8ae99">' + esc(it.k) + '　学段：' + esc(it.g) + '</span>' +
+    '<div class="drow"><span class="k">例句</span></div><div class="dex">' + esc(it.e) + '</div>' +
+    '<div class="drow"><span class="k">说明</span>' + esc(it.n) + '</div>';
+  $('#det').classList.add('on');
+}
+function closeDet(){ $('#det').classList.remove('on'); }
+$('#det').addEventListener('click', e => { if(e.target.id === 'det') closeDet(); });
+
+/* ---------- 搜索 ---------- */
+const sbox = $('#sq'), sres = $('#sres');
+let sTimer = null;
+sbox.addEventListener('input', () => {
+  clearTimeout(sTimer);
+  sTimer = setTimeout(doSearch, 120);
+});
+sbox.addEventListener('focus', () => { if(sbox.value.trim()) doSearch(); });
+document.addEventListener('click', e => { if(!e.target.closest('.sbox')) sres.classList.remove('on'); });
+function doSearch(){
+  const q = sbox.value.trim().toLowerCase();
+  if(!q){ sres.classList.remove('on'); sres.innerHTML=''; return; }
+  let h = '', n = 0;
+  const hitC = DATA.conn.filter(c => (c.w+c.p+c.e+c.n).toLowerCase().includes(q));
+  if(hitC.length){
+    h += '<div class="g">连词 · ' + hitC.length + ' 条</div>';
+    hitC.slice(0,12).forEach(c => {
+      const r = REL[c.r];
+      h += '<button data-s="c" data-w="' + esc(c.w) + '"><span class="nm"><span class="bdg">' + r.n + '</span>' + esc(c.w) + '</span>' +
+        '<span class="sn">' + esc(c.e) + '</span></button>';
+    });
+    n += hitC.length;
+  }
+  const hitT = DATA.trans.filter(t => (t.w+t.p+t.e).toLowerCase().includes(q));
+  if(hitT.length){
+    h += '<div class="g">过渡语 · ' + hitT.length + ' 条</div>';
+    hitT.slice(0,8).forEach(t => {
+      h += '<button data-s="t" data-w="' + esc(t.w) + '"><span class="nm"><span class="bdg">' + esc(t.f) + '</span>' + esc(t.w) + '</span>' +
+        '<span class="sn">' + esc(t.e) + '</span></button>';
+    });
+    n += hitT.length;
+  }
+  const vwHits = [];
+  ['adv','prep','zhu','yuqi'].forEach(sec => {
+    const S = DATA[sec]; if(!S) return;
+    S.cats.forEach(cat => cat[2].forEach(it => {
+      if((it.w+it.p+it.e+it.n+it.k).toLowerCase().includes(q)) vwHits.push({sec, cat: cat[0], it});
+    }));
+  });
+  if(DATA.pian){
+    DATA.pian.cats.forEach(cat => cat[2].forEach(it => {
+      if((it.w+it.p+it.e+it.n+it.s).toLowerCase().includes(q)) vwHits.push({sec:'pian', cat: cat[0], it});
+    }));
+  }
+  if(vwHits.length){
+    h += '<div class="g">虚词与篇章连接 · ' + vwHits.length + ' 条</div>';
+    vwHits.slice(0,10).forEach(x => {
+      h += '<button data-s="v" data-key="' + x.sec + ':' + esc(x.it.w) + '"><span class="nm"><span class="bdg">' + esc(DATA[x.sec].n) + '</span>' + esc(x.it.w) + '</span>' +
+        '<span class="sn">' + esc(x.it.e) + '</span></button>';
+    });
+    n += vwHits.length;
+  }
+  let ziHit = [];
+  if(q.length === 1 && /[\u4e00-\u9fff]/.test(q)){
+    const zi = DATA.zi.find(z => z.c === q);
+    if(zi) ziHit.push(zi);
+  }
+  if(ziHit.length){
+    h += '<div class="g">字表 · 1 个</div>';
+    ziHit.forEach(z => {
+      h += '<button data-s="zi" data-key="' + esc(z.c) + '"><span class="nm"><span class="bdg">字</span>' + esc(z.c) + '</span>' +
+        '<span class="sn">' + z.p.map(p => esc(p)).join('　／　') + '</span></button>';
+    });
+    n += ziHit.length;
+  }
+  const hitE = [];
+  Object.keys(DATA.ext || {}).forEach(id => {
+    const t = DATA.ext[id];
+    t.rows.forEach(r => { if(r.join(' ').toLowerCase().includes(q)) hitE.push({id, label:t.label, r}); });
+  });
+  if(hitE.length){
+    h += '<div class="g">表条目 · ' + hitE.length + ' 条</div>';
+    hitE.slice(0,6).forEach(x => {
+      h += '<button data-s="e" data-id="' + esc(x.id) + '"><span class="nm"><span class="bdg">' + esc(x.label) + '</span>' + esc(x.r[0]) + '</span>' +
+        '<span class="sn">' + esc(x.r.slice(1).join(' · ').slice(0, 70)) + '</span></button>';
+    });
+    n += hitE.length;
+  }
+  const hitN = DATA.nodes.filter(nd => (nd.n+nd.d).toLowerCase().includes(q));
+  if(hitN.length){
+    h += '<div class="g">知识点 · ' + hitN.length + ' 个</div>';
+    hitN.slice(0,6).forEach(nd => {
+      h += '<button data-s="n" data-id="' + esc(nd.id) + '"><span class="nm"><span class="bdg">' + esc(nd.L0) + '</span>' + esc(nd.n) + '</span>' +
+        '<span class="sn">' + esc(nd.d) + '</span></button>';
+    });
+    n += hitN.length;
+  }
+  if(!n) h = '<div class="emp">没有匹配「' + esc(sbox.value.trim()) + '」的条目。</div>';
+  sres.innerHTML = h;
+  sres.classList.add('on');
+  sres.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      sres.classList.remove('on');
+      if(b.dataset.s === 'c'){ curV='conn'; setTab(); render(); setTimeout(()=>openConj(b.dataset.w),50); }
+      else if(b.dataset.s === 't'){ curV='trans'; setTab(); render(); setTimeout(()=>openTrans(b.dataset.w),50); }
+      else if(b.dataset.s === 'v'){
+        const sec = b.dataset.key.split(':')[0];
+        curV = sec; setTab(); render();
+        if(sec === 'pian') setTimeout(()=>openPian(b.dataset.key.split(':')[1]),50);
+        else setTimeout(()=>openVW(b.dataset.key),50);
+      }
+      else if(b.dataset.s === 'zi'){
+        const idx = DATA.zi.findIndex(z => z.c === b.dataset.key);
+        curV='zi'; setTab(); render(); setTimeout(()=>openZi(idx),50);
+      }
+      else if(b.dataset.s === 'e'){
+        const id = b.dataset.id;
+        const map = {wyan:'wyan', lit:'lit', writing:'writing', phon:'phon', wordclass:'wordclass'};
+        let grp = (id === 'fuju_cengci') ? 'clause' : (id === 'imagery' || id === 'edition') ? 'lit' : 'writing';
+        Object.keys(EXT_GROUPS).forEach(g => { if(EXT_GROUPS[g].indexOf(id) >= 0) grp = g; });
+        curV = grp; setTab(); render();
+      }
+      else { curV='kg'; setTab(); render(); }
+    };
+  });
+}
+
+/* ---------- Tab ---------- */
+function setTab(){
+  document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('on', t.dataset.v === curV));
+}
+document.querySelectorAll('#tabs .tab').forEach(t => {
+  t.onclick = () => { curV = t.dataset.v; setTab(); render(); };
+});
+
+/* ---------- 对外接口：window.YW ----------
+   老师/外部脚本可直接调用，无需改页面：
+     YW.items({grade:'初', kind:'conn'})   → 扁平条目列表
+     YW.paper({grades:['初'], count:10, types:['cloze','concept']}) → 题目数组
+     YW.text(paper) / YW.json(paper) / YW.download(paper, '试卷.json')
+     YW.search('虽然')                     → {conn:[], trans:[], ziw:[], nodes:[]}
+     YW.stats() / YW.version / YW.schema() → 自检与字段说明
+*/
+const YW = {
+  version: (DATA.meta && DATA.meta.ver) || '',
+  /* 扁平条目：把各类库统一成 {kind, word, pinyin, grade, group, example, note} */
+  items(opt){
+    const o = opt || {};
+    const out = [];
+    const ok = g => !o.grade || o.grade === 'all' || g === o.grade;
+    const push = (kind, word, pinyin, grade, group, example, note, extra) => {
+      if(!ok(grade)) return;
+      if(o.kind && o.kind !== kind) return;
+      out.push(Object.assign({kind, word, pinyin, grade, group, example, note}, extra || {}));
+    };
+    (DATA.conn || []).forEach(c => push('连词', c.w, c.p, c.g, REL[c.r] ? REL[c.r].n : c.r, c.e, c.n, {relation: c.r}));
+    ['adv','prep','zhu','yuqi'].forEach(sec => {
+      const S = DATA[sec]; if(!S) return;
+      S.cats.forEach(cat => cat[2].forEach(it => push(S.n, it.w, it.p, it.g, cat[0], it.e, it.n||it.k)));
+    });
+    (DATA.trans || []).forEach(t => push('过渡语', t.w, t.p, t.g, t.f, t.e, t.n));
+    (DATA.liangci || []).forEach(r => push('量词', r[1], '', '', r[0], r[2], r[3]));
+    (DATA.zi || []).forEach(z => push('字', z.c, z.p[0], '', (z.p.length>1?'多音字':'单音字'), z.p.join(' / '), ''));
+    (DATA.nodes || []).forEach(n => push('知识点', n.n, '', n.g, n.L0, n.d, '', {id: n.id, pre: n.pre}));
+    (DATA.punct || []).forEach(r => push('标点', r[0], '', '', r[1], r[3], r[4]));
+    if(o.q){
+      const q = String(o.q).toLowerCase();
+      return out.filter(x => (x.word + ' ' + x.pinyin + ' ' + (x.example||'') + ' ' + (x.note||'')).toLowerCase().includes(q));
+    }
+    return out;
+  },
+  /* 生成题目集：config → 题目数组（确定性字段齐全，判分不需 LLM） */
+  paper(cfg){
+    const c = Object.assign({grades:['初'], count:10, types:{cloze:true, concept:true, correct:false}}, cfg || {});
+    if(Array.isArray(c.grades)) c.g = c.grades; else if(typeof c.grade === 'string') c.g = [c.grade];
+    if(Array.isArray(c.types)) c.types = {cloze: c.types.includes('cloze'), concept: c.types.includes('concept'), correct: c.types.includes('correct')};
+    (c.n = c.count || c.n || 10);
+    const arr = buildPaper(c);
+    return arr.map((it, i) => Object.assign({id: 'Q' + (i + 1)}, it, {answerIndex: it.a}));
+  },
+  text: paperToText,
+  json: arr => JSON.stringify(arr, null, 1),
+  download(arr, name){
+    const blob = new Blob([JSON.stringify(arr, null, 1)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = name || 'paper.json'; a.click();
+  },
+  search(q){
+    const s = String(q || '').toLowerCase();
+    if(!s) return {conn: [], trans: [], ziw: [], nodes: []};
+    const conn = (DATA.conn || []).filter(c => (c.w+c.p+c.e+c.n).toLowerCase().includes(s));
+    const trans = (DATA.trans || []).filter(t => (t.w+t.p+t.e).toLowerCase().includes(s));
+    const ziw = [];
+    ['adv','prep','zhu','yuqi'].forEach(sec => {
+      const S = DATA[sec]; if(!S) return;
+      S.cats.forEach(cat => cat[2].forEach(it => { if((it.w+it.p+it.e+it.n).toLowerCase().includes(s)) ziw.push({kind:S.n, group:cat[0], w:it.w, p:it.p, e:it.e}); }));
+    });
+    const nodes = (DATA.nodes || []).filter(n => (n.n+n.d).toLowerCase().includes(s));
+    return {conn, trans, ziw, nodes};
+  },
+  log(){ return LOGS.slice(); },
+  exportLog(){ return exportLogs(); },
+  stats(){
+    return {
+      chars: (DATA.zi||[]).length, conn: (DATA.conn||[]).length, trans: (DATA.trans||[]).length,
+      adv: DATA.adv ? DATA.adv.cats.reduce((a,c)=>a+c[2].length,0) : 0,
+      prep: DATA.prep ? DATA.prep.cats.reduce((a,c)=>a+c[2].length,0) : 0,
+      zhu: DATA.zhu ? DATA.zhu.cats.reduce((a,c)=>a+c[2].length,0) : 0,
+      yuqi: DATA.yuqi ? DATA.yuqi.cats.reduce((a,c)=>a+c[2].length,0) : 0,
+      liangci: (DATA.liangci||[]).length, phrase: (DATA.phrase||[]).length,
+      clause: (DATA.clause||[]).length, rhetoric: (DATA.rhetoric||[]).length, errors: (DATA.errors||[]).length,
+      ext: DATA.ext ? Object.keys(DATA.ext).length : 0, punct: (DATA.punct||[]).length + (DATA.punct_extra||[]).length,
+    };
+  },
+  schema(){
+    return {fields: ['kind','word','pinyin','grade','group','example','note'],
+            grades: ['小','初','高','大'],
+            paperFields: ['id','q','opts','a','ans','type','tip'],
+            version: this.version};
+  }
+};
+window.YW = YW;
+
+/* ---------- 启动 ---------- */
+$('#ver').textContent = DATA.meta.ver;
+render();
+</script>
+</body>
+</html>
