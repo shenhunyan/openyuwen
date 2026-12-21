@@ -1,0 +1,36 @@
+name: 构建与校验
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '数据源/**'
+      - '模板.html'
+      - '构建.py'
+      - '检查.py'
+  pull_request:
+    paths:
+      - '数据源/**'
+      - '模板.html'
+      - '构建.py'
+      - '检查.py'
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 构建 index.html
+        run: python 构建.py
+      - name: 数据自检
+        run: python 检查.py
+      - name: 确认构建产物已提交且一致
+        run: |
+          if ! git diff --quiet -- index.html; then
+            echo "index.html 与数据源不一致：请本地运行 python 构建.py 后提交更新后的 index.html"
+            git --no-pager diff --stat -- index.html
+            exit 1
+          fi

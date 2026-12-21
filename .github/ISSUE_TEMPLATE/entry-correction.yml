@@ -1,0 +1,41 @@
+name: 条目纠错
+description: 发现某个字、词、句法条目或练习题有错误、有歧义，欢迎指出
+title: "[纠错] "
+labels: ["条目纠错", "待审校"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢老师！请尽量写清「位置、原文、问题、建议改法、依据」。不确定的地方标「待核」即可，不必一次写完。
+  - type: input
+    id: where
+    attributes:
+      label: 位置
+      description: 哪个标签页、哪一条
+      placeholder: 例如：组卷台 / 修辞 / 病句 / 字表
+    validations:
+      required: true
+  - type: textarea
+    id: item
+    attributes:
+      label: 原条目
+      placeholder: 例如：他大约二十人左右。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题
+      placeholder: 例如：主语「他」与「二十人」不搭配，不适合单独考成分赘余
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 建议改法
+      placeholder: 例如：参加活动的有大约二十人左右。
+  - type: input
+    id: source
+    attributes:
+      label: 依据
+      placeholder: 教材册次 / 课标 / 词典条目 / 教学经验

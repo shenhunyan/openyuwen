@@ -1,0 +1,32 @@
+name: Bug 反馈
+description: 页面打不开、显示错乱、组卷异常等
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: 例如：Windows 10 / Chrome 159 / GitHub Pages 或 本地 index.html
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: 1. 打开…… 2. 点击…… 3. 看到……
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望结果
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+  - type: input
+    id: ver
+    attributes:
+      label: 页面版本号
+      placeholder: 页面左上角标题后的版本号（如 v0.16）

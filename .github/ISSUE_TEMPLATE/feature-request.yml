@@ -1,0 +1,27 @@
+name: 功能建议
+description: 老师或开发者希望增加的功能、改进的使用体验
+title: "[功能] "
+labels: ["功能建议"]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 使用场景
+      description: 你在备课时遇到了什么，现有功能哪里不够用？
+      placeholder: 例如：想给二年级上册出一张字帖，现在只能查字不能导出练习
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 期望的功能
+      placeholder: 例如：选册次 + 结构筛选后，直接生成田字格描红 A4 页
+  - type: dropdown
+    id: role
+    attributes:
+      label: 你的身份
+      options:
+        - 一线语文老师
+        - 教研员 / 师范生
+        - 开发者
+        - 家长 / 其他
