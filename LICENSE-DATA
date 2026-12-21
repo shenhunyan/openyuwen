@@ -1,0 +1,19 @@
+Open Yuwen — Data License (CC BY 4.0)
+=====================================
+
+The original data and teaching content in `数据源/` (the structured entries,
+classifications, examples, notes, practice items and annotations created for
+this project) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, including
+commercially, provided you give appropriate credit to "Open Yuwen
+(开放语文知识库)" and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party material included in or derived from other sources is NOT
+relicensed here. See `SOURCES.md` for the per-dataset provenance and license
+notes (e.g. Unicode Unihan data under the Unicode License v3, CHISE IDS
+under GPL v2+, textbook word lists from third-party repositories, and
+curriculum-standard summaries).

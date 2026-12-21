@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.tmp-smoke/
+*.bak
+.DS_Store
+Thumbs.db

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>语文知识库 · 规则、依赖与掌握度</title>
+<title>开放语文知识库 · Open Yuwen</title>
 <style>
   :root{
     --bg:#faf9f6; --ink:#1c1b19; --muted:#8a8578; --line:#e4e0d6;
@@ -132,10 +132,28 @@
   .pchk{display:flex;gap:12px;font-size:12px;margin-top:8px;flex-wrap:wrap;align-items:center}
   .pchk label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .pbar{display:flex;gap:10px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
-  .pq{border-bottom:1px solid #f6f2e9;padding:9px 0}
-  .pq b{font-size:13.5px;font-weight:600;display:block;line-height:1.7}
-  .popt{font-size:12.5px;color:#5f5a50;margin:3px 0}
-  .pans{font-size:11px;color:#b0a897}
+  .psheet{max-width:840px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 32px;margin-top:14px;box-shadow:0 6px 22px rgba(60,45,20,.06)}
+  .psh{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+  .ps-title{font-size:20px;font-weight:700;letter-spacing:.04em;text-align:center}
+  .ps-meta{font-size:12.5px;color:#5f5a50;margin-top:8px;text-align:center}
+  .ps-sub{font-size:11px;color:#a8a091;text-align:center;margin-top:4px}
+  .psheet .pq{border-bottom:1px dashed #e7e1d2;padding:11px 0}
+  .psheet .pq:last-of-type{border-bottom:0}
+  .psheet .pq-q{font-size:14px;line-height:1.85;color:#1c1b19}
+  .psheet .pq-q b{font-weight:700;margin-right:2px}
+  .psheet .pq-opts{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;color:#3a3733;margin:5px 0 0 18px}
+  .psheet .pq-key{font-size:11.5px;color:#8a6a1e;margin:5px 0 0 18px;line-height:1.7}
+  .psheet .pq-key span{color:#a8a091}
+  .psheet .pq-line{color:#8a8578}
+  .ps-foot{margin-top:16px;padding-top:8px;border-top:1px solid #f0ece1;font-size:10.5px;color:#c0b8a6;text-align:center}
+  @media print{
+    body{background:#fff}
+    .page{max-width:none;padding:0}
+    .hrow,.sub,.tabs,.vnote,#legend,.no-print,.det{display:none !important}
+    .psheet{border:0;box-shadow:none;padding:0;margin:0;max-width:none}
+    .psheet .pq{break-inside:avoid}
+    @page{margin:16mm 14mm}
+  }
 
   /* 通用表格 */
   .tbx{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
@@ -225,6 +243,21 @@
 
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 0}
   .legend span b{font-weight:600}
+  /* 首页（教师任务入口） */
+  .home-hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:8px 0 18px;box-shadow:0 4px 18px rgba(60,45,20,.05)}
+  .home-hero .hh-t{font-size:20px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
+  .home-hero .hh-s{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px}
+  .home-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 0}
+  .home-task{display:block;text-align:left;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .12s}
+  .home-task:hover{border-color:#d9c3a8;background:#fff8ea;transform:translateY(-1px)}
+  .home-task b{display:block;font-size:14px;margin-bottom:2px}
+  .home-task span{font-size:11.5px;color:#8a8578;line-height:1.6}
+  .home-sec{font-size:13px;font-weight:700;letter-spacing:.04em;color:#3a3733;margin:18px 0 8px;display:flex;align-items:baseline;gap:8px}
+  .home-sec i{font-style:normal;font-size:11px;font-weight:400;color:#b0a897}
+  .home-idx{display:flex;flex-wrap:wrap;gap:6px}
+  .home-idx button{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#5f5a50;cursor:pointer}
+  .home-idx button:hover{border-color:var(--accent);color:var(--accent);background:#fdf7ef}
+  .home-idx button b{font-weight:600;color:var(--accent);margin-left:3px}
   @media(max-width:820px){
     .page{padding:24px 14px 60px}
     .sres{min-width:0;left:0;right:0}
@@ -235,17 +268,19 @@
 <body>
 <div class="page">
   <div class="hrow">
-    <h1>语文知识库<small id="ver"></small></h1>
+    <h1>开放语文知识库<small id="ver"></small></h1>
     <div class="sbox">
       <input id="sq" placeholder="搜连词、过渡语、知识点…" autocomplete="off">
       <div class="sres" id="sres"></div>
     </div>
   </div>
-  <p class="sub">这不是一篇文章，是<b>一套规则库</b>：连词与复句关系、篇章连接成分、关联副词、介词、助词、语气词、词类与构词、底层原子（声母、韵母、声调、部首），
-    外加一张带前置依赖的知识地图。<b>掌握度由规则判定</b>：前置未过 → 锁定；答对率与连续正确达标 → 掌握。不经过大模型。</p>
+  <p class="sub">一个<b>开放、离线可用</b>的语文知识工具箱：字、词、句、篇的规则化数据 +
+    知识地图 + 自测 + 组卷台。<b>规则驱动</b>：分类、判分、组卷与掌握度全部由预置数据与规则决定，不调用大模型。
+    老师可直接打开用；研究者可读数据；开发者可调 <code>window.YW</code>。</p>
 
   <div class="tabs" id="tabs">
-    <button class="tab on" data-v="conn">连词 × 关系</button>
+    <button class="tab on" data-v="home">首页</button>
+    <button class="tab" data-v="conn">连词 × 关系</button>
     <button class="tab" data-v="pian">篇章连接</button>
     <button class="tab" data-v="adv">关联副词</button>
     <button class="tab" data-v="prep">介词</button>
@@ -347,7 +382,7 @@ function exportLogs(){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '答题记录.csv'; a.click();
 }
 
-let curV = 'conn';
+let curV = 'home';
 const VIEWS = {};
 let curRel = 'all';
 
@@ -1280,92 +1315,258 @@ VIEWS.quiz = function(){
   return h;
 };
 
+/* ---------- 首页：按老师的工作任务进入 ---------- */
+VIEWS.home = function(){
+  const S = YW.stats();
+  const cntV = k => { const n = (DATA.nodes || []).filter(x => nodeState(x.id) === k).length; return n; };
+  const li = (v, name, sub) => '<button class="home-task" data-go="' + v + '"><b>' + name + '</b><span>' + sub + '</span></button>';
+  let h = '<div class="home-hero">' +
+    '<div class="hh-t">老师，今天要做什么？</div>' +
+    '<div class="hh-s">按任务进入，不用先记住二十多个栏目。全部内容离线可用、规则驱动、不调用大模型；数据可查、可改、可组卷。</div>' +
+    '<div class="home-tasks">' +
+      li('zi', '备课查字', '8105 字表：部首 / 结构 / 声韵母 / 册次 / 繁体异体') +
+      li('paper', '出练习卷', '选学段题型 → 学生卷 / 教师卷 → 打印或存 PDF') +
+      li('quiz', '自测判定', '四种题型 + 前置依赖 + 掌握度（规则判定）') +
+      li('book', '看教材与课标', '课标条目 52 条 / 补白 39 条 / 册次对照') +
+      li('conn', '查复句关联词', '225 条连词 × 10 类关系 + 篇章连接 130 条') +
+      li('wyan', '文言文', '实词 120 / 虚词 18 / 句式与翻译') +
+      li('lit', '背诵与文学', '课标推荐背诵篇目全目 207 篇 + 名著') +
+      li('kg', '知识地图', '带前置依赖；当前已掌握 ' + cntV('mastered') + ' / ' + (DATA.nodes || []).length) +
+    '</div></div>';
+  h += '<div class="home-sec">全部数据 <i>点开即进对应视图</i></div><div class="home-idx">';
+  const idx = [
+    ['zi', '字表', S.chars], ['conn', '连词', S.conn], ['pian', '篇章连接', 130], ['adv', '关联副词', S.adv],
+    ['prep', '介词', S.prep], ['zhu', '助词', S.zhu], ['yuqi', '语气词', S.yuqi], ['trans', '过渡语', S.trans],
+    ['phrase', '短语', S.phrase], ['rhetoric', '修辞', S.rhetoric], ['errors', '病句', S.errors],
+    ['liangci', '量词', S.liangci], ['punct', '标点', S.punct], ['clause', '复句', S.clause],
+    ['grade', '年级映射', ''], ['lit', '文学', ''], ['wyan', '文言', ''], ['ext', '扩展表', S.ext]
+  ];
+  idx.forEach(([v, n, c]) => { h += '<button data-go="' + v + '">' + n + (c !== '' && c != null ? '<b>' + c + '</b>' : '') + '</button>'; });
+  h += '</div>';
+  h += '<div class="home-sec">这个库的边界 <i>不冒充官方</i></div>' +
+    '<div class="exth" style="margin:4px 0 0"><span style="font-size:12px;color:#8a8578;line-height:1.8">' +
+    '它是独立整理的教学知识库，<b>不是</b>教育部或教材的官方产品；课标与教材以官方文本为准。' +
+    '结构分类来自 IDS 顶层算子，属字形分析，不等同于教材教学结构（如「三」是否算品字存在争议）。' +
+    '数据来源逐项写在仓库 SOURCES.md。</span></div>';
+  return h;
+};
+
 /* ---------- 组卷台：老师自定义生成题目集 ---------- */
 const PAPER_KEY = 'yuwen_paper_v1';
-let PAPER_CFG = {g:['初'], n:10, types:{cloze:true, concept:true, correct:false}, seed:''};
+let PAPER_CFG = {g:['初'], n:10, types:{cloze:true, concept:true, correct:false}, seed:'', title:'语文基础知识练习'};
 try { const sv = JSON.parse(localStorage.getItem(PAPER_KEY) || 'null'); if(sv) PAPER_CFG = Object.assign(PAPER_CFG, sv); } catch(e){}
 
-/* 题型：cloze 选词填空（连词/副词/介词/助词/语气词/过渡语）、concept 概念单选（哪一类/哪个标记）、correct 改错（病句类） */
-function buildPaper(cfg){
-  const out = [];
-  const gset = new Set(cfg.g);
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-
-  if(cfg.types.cloze){
-    /* 复用 connCloze：合用挖半、单用带关系提示；同一卷里不重复 */
-    const gConn = DATA.conn.filter(c => gset.has(c.g));
-    const gvh = [];
-    ['adv','prep','zhu','yuqi'].forEach(sec => {
-      const S = DATA[sec]; if(!S) return;
-      S.cats.forEach(cat => cat[2].forEach(it => { if(gset.has(it.g) && it.w.length <= 3) gvh.push({w:it.w, e:it.e, kind:S.n, k:cat[0], it}); }));
-    });
-    const seenW = new Set();
-    let guard = 0;
-    while(out.filter(x => x.type === '成对填空' || x.type === '选词填空' || x.type === '合用整组').length < cfg.n && guard++ < cfg.n * 30){
-      const useConn = gConn.length && Math.random() < .7;
-      if(useConn){
-        const c = pick(gConn);
-        if(seenW.has(c.w)) continue;
-        const it = (connSpec(c) && connSpec(c).kind === 'pair' && Math.random() < .28) ? pairFullCloze(c) : connCloze(c);
-        if(!it) continue;
-        seenW.add(c.w);
-        out.push({q: it.q, opts: it.opts, a: it.a, ans: it.ans, type: it.type,
-                  tip: it.rel.n + ' —— ' + it.rel.d, hint: it.hint});
-      } else {
-        if(!gvh.length) break;
-        const it = pick(gvh);
-        if(seenW.has(it.w)) continue;
-        seenW.add(it.w);
-        const sameK = new Set(gvh.filter(x => x.kind === it.kind && x.k === it.k).map(x => x.w));
-        const poss = DATA[it.kind] ? DATA[it.kind].cats.reduce((a, cat) => a.concat(cat[2].filter(x => x.w.length <= 3).map(x => x.w)), []) : [];
-        const diff = poss.filter(w => !sameK.has(w) && w !== it.w);
-        const pool2 = diff.length >= 3 ? diff : poss.filter(w => w !== it.w);
-        if(pool2.length < 3) continue;
-        const opts = [it.w]; const used = new Set([it.w]); let g2 = 0;
-        while(opts.length < 4 && g2++ < 60){
-          const w = pool2[Math.floor(Math.random() * pool2.length)];
-          if(!used.has(w)){ used.add(w); opts.push(w); }
-        }
-        if(opts.length < 4) continue;
-        opts.sort(() => Math.random() - .5);
-        out.push({q: it.e.replace(it.w, '______'), opts, a: opts.indexOf(it.w), ans: it.w,
-                  type: '选词填空', tip: it.kind + ' · ' + it.k});
-      }
-    }
+/* 可复现随机数（mulberry32）：同一 seed → 同一份卷，方便老师重出或做 A/B 卷 */
+function hashSeed(s){
+  let h = 2166136261 >>> 0;
+  for(const ch of String(s)){ h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return (h || 1) >>> 0;
+}
+function makeRng(seed){
+  let a = (typeof seed === 'number' ? seed : hashSeed(seed)) >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
   }
-  if(cfg.types.concept){
-    const pool = DATA.conn.filter(c => gset.has(c.g));
-    for(let i = 0; i < Math.max(1, Math.round(cfg.n / 3)); i++){
-      if(!pool.length) break;
-      const c = pick(pool);
-      const rels = DATA.rels.filter(r => r.k !== c.r);
-      const opts = [REL[c.r].n];
-      while(opts.length < 4 && rels.length){
-        const r = rels.splice(Math.floor(Math.random() * rels.length), 1)[0];
-        if(!opts.includes(r.n)) opts.push(r.n);
-      }
-      opts.sort(() => Math.random() - .5);
-      out.push({q: '「' + c.w + '」表示什么关系？', opts, a: opts.indexOf(REL[c.r].n), ans: REL[c.r].n, type: '概念单选', tip: c.e});
-    }
-  }
-  if(cfg.types.correct){
-    DATA.errors.forEach((r, i) => { if(i < 4) out.push({q: '下列病句属于哪类？' + r[2], opts: null, ans: r[0], type: '病句归类', tip: r[1]}); });
-  }
-  return out;
+  return a;
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); if(done) done(); } catch(e){}
+  document.body.removeChild(ta);
 }
 
-function paperToText(items){
-  return items.map((it, i) => (i + 1) + '. ' + it.q + '\n' + (it.opts ? it.opts.map((o, j) => '   ' + 'ABCD'[j] + '. ' + o).join('\n') : '   答：______（病句类型）') + '\n').join('\n');
+function buildPaper(cfg){
+  cfg = cfg || {};
+  const gset = new Set((cfg.g && cfg.g.length) ? cfg.g : ['初']);
+  const want = Math.max(1, Math.min(60, +cfg.n || 10));
+  const seed = (cfg.seed == null || cfg.seed === '') ? String(Math.floor(Math.random() * 1e9)) : String(cfg.seed);
+  cfg.seed = seed;
+  const t = cfg.types || {};
+  const enabled = [];
+  if(t.cloze) enabled.push('cloze');
+  if(t.concept) enabled.push('concept');
+  if(t.correct) enabled.push('correct');
+  if(!enabled.length) return [];
+  const savedRandom = Math.random;
+  Math.random = makeRng(seed);
+  try {
+    const seenQ = new Set();
+
+    /* ---- 选词填空：连词池（选词/成对/合用整组）+ 虚词池（介词/助词/语气词/关联副词） ---- */
+    const connCand = shuffleArr(DATA.conn.filter(c => gset.has(c.g) && connSpec(c)));
+    const vhCand = [];
+    [['prep', DATA.prep], ['zhu', DATA.zhu], ['yuqi', DATA.yuqi], ['adv', DATA.adv]].forEach(([key, S]) => {
+      if(!S) return;
+      S.cats.forEach(cat => cat[2].forEach(it => {
+        if(!gset.has(it.g)) return;
+        if(!it.w || it.w.length > 3 || !it.e || it.e.indexOf(it.w) < 0) return;
+        vhCand.push({key, S, cat, it});
+      }));
+    });
+    const vhMixed = shuffleArr(vhCand);
+    const vhAllWords = [];
+    [['prep', DATA.prep], ['zhu', DATA.zhu], ['yuqi', DATA.yuqi], ['adv', DATA.adv]].forEach(([key, S]) => {
+      if(!S) return;
+      S.cats.forEach(cat => cat[2].forEach(it => { if(it.w && it.w.length <= 3) vhAllWords.push(it.w); }));
+    });
+    let ci = 0, vi = 0;
+    function makeVH(x){
+      const it = x.it, S = x.S;
+      const opts = [it.w], seen = new Set([it.w]);
+      const push = list => { for(const w of shuffleArr(list)){ if(opts.length >= 4) break; if(!seen.has(w)){ seen.add(w); opts.push(w); } } };
+      const secWords = [];
+      S.cats.forEach(c => c[2].forEach(o => { if(o.w && o.w.length <= 3) secWords.push(o.w); }));
+      push(secWords); push(vhAllWords);
+      if(opts.length < 4) return null;
+      const shuffled = shuffleArr(opts);
+      return {q: it.e.replace(it.w, '______'), opts: shuffled, a: shuffled.indexOf(it.w), ans: it.w,
+              type: '选词填空', tip: S.n + ' · ' + x.cat[0] + (it.n ? '：' + it.n : ''), word: it.w};
+    }
+    function nextCloze(){
+      let guard = 0;
+      while(guard++ < 500){
+        const canConn = ci < connCand.length;
+        const canVH = vi < vhMixed.length;
+        if(!canConn && !canVH) return null;
+        const useConn = canConn && (!canVH || Math.random() < .72);
+        if(useConn){
+          const c = connCand[ci++];
+          const sp = connSpec(c);
+          const item = (sp && sp.kind === 'pair' && Math.random() < .28) ? pairFullCloze(c) : connCloze(c);
+          if(!item || !item.q || seenQ.has(item.q)) continue;
+          seenQ.add(item.q);
+          return {q: item.q, opts: item.opts, a: item.a, ans: item.ans, type: item.type,
+                  hint: item.hint || '', word: c.w,
+                  tip: item.rel ? (item.rel.n + ' —— ' + item.rel.d + (item.rel.tip ? '；' + item.rel.tip : '')) : ''};
+        } else {
+          const x = vhMixed[vi++];
+          const item = makeVH(x);
+          if(!item || seenQ.has(item.q)) continue;
+          seenQ.add(item.q);
+          return item;
+        }
+      }
+      return null;
+    }
+
+    /* ---- 概念单选：从全量连词里随机抽，干扰项是其他关系名 ---- */
+    const conceptCand = shuffleArr(DATA.conn.filter(c => gset.has(c.g) && REL[c.r]));
+    let cpi = 0;
+    function nextConcept(){
+      while(cpi < conceptCand.length){
+        const c = conceptCand[cpi++];
+        const q = '「' + c.w + '」表示什么关系？';
+        if(seenQ.has(q)) continue;
+        const relName = REL[c.r].n;
+        const others = DATA.rels.filter(r => r.n !== relName);
+        const optN = [relName].concat(shuffleArr(others).slice(0, 3).map(r => r.n));
+        const uniq = optN.filter((v, i, a) => a.indexOf(v) === i);
+        if(uniq.length < 4) continue;
+        const opts = shuffleArr(uniq.slice(0, 4));
+        seenQ.add(q);
+        return {q, opts, a: opts.indexOf(relName), ans: relName, type: '概念单选',
+                tip: c.e + '（' + c.w + '：' + c.n + '）', word: c.w};
+      }
+      return null;
+    }
+
+    /* ---- 病句归类：8 类全池随机，不再固定取前 4 条 ---- */
+    const errorCand = shuffleArr(DATA.errors || []);
+    let eii = 0;
+    function nextCorrect(){
+      while(eii < errorCand.length){
+        const r = errorCand[eii++];
+        const q = '下列病句属于哪类？' + r[2];
+        if(seenQ.has(q)) continue;
+        seenQ.add(q);
+        return {q, opts: null, a: -1, ans: r[0], type: '病句归类', tip: r[1], word: r[0]};
+      }
+      return null;
+    }
+
+    /* ---- 题量分配：按权重切分，严格等于 cfg.n；某类不够时从其他类补 ---- */
+    const gens = {cloze: nextCloze, concept: nextConcept, correct: nextCorrect};
+    const weights = {cloze: 5, concept: 3, correct: 2};
+    const totalW = enabled.reduce((s, k) => s + weights[k], 0);
+    const quota = {};
+    enabled.forEach(k => { quota[k] = Math.floor(want * weights[k] / totalW); });
+    let used = enabled.reduce((s, k) => s + quota[k], 0);
+    let ei = 0;
+    while(used < want){ quota[enabled[ei % enabled.length]]++; used++; ei++; }
+    const got = {cloze: [], concept: [], correct: []};
+    enabled.forEach(k => { for(let i = 0; i < quota[k]; i++){ const it = gens[k](); if(it) got[k].push(it); } });
+    let shortfall = want - enabled.reduce((s, k) => s + got[k].length, 0);
+    let guard = 0;
+    while(shortfall > 0 && guard++ < 200){
+      let progressed = false;
+      for(const k of enabled){
+        if(shortfall <= 0) break;
+        const it = gens[k]();
+        if(it){ got[k].push(it); shortfall--; progressed = true; }
+      }
+      if(!progressed) break;
+    }
+    const out = [];
+    ['cloze', 'concept', 'correct'].forEach(k => got[k].forEach(it => out.push(it)));
+    out.forEach((it, i) => { it.id = 'Q' + (i + 1); it.seed = seed; });
+    return out;
+  } finally {
+    Math.random = savedRandom;
+  }
+}
+
+function paperToText(items, opts){
+  const o = opts || {};
+  const head = o.title ? (o.title + '\n' + '姓名：____________　班级：____________　学号：____________\n') : '';
+  const body = items.map((it, i) => (i + 1) + '. ' + it.q + '\n' + (it.opts ? it.opts.map((v, j) => '   ' + 'ABCD'[j] + '. ' + v).join('\n') : '   答：______（病句类型）') + '\n').join('\n');
+  const key = (o.key && items.length) ? ('\n【参考答案】\n' + items.map((it, i) => (i + 1) + '. ' + (it.opts ? 'ABCD'[it.a] + ' ' + it.ans : it.ans) + (it.tip ? '　（' + it.tip + '）' : '')).join('\n') + '\n') : '';
+  return head + '\n' + body + key;
+}
+
+function paperToHtml(items, cfg, withKey){
+  const title = esc((cfg && cfg.title) || '语文基础知识练习');
+  const st = cfg && cfg.g && cfg.g.length ? '学段：' + cfg.g.map(k => ({'小':'小学','初':'初中','高':'高中','大':'大学'}[k] || k)).join('、') : '';
+  let h = '<div class="psheet' + (withKey ? ' with-key' : '') + '">' +
+    '<div class="psh"><div class="ps-title">' + title + '</div>' +
+    '<div class="ps-meta">姓名：____________　班级：____________　学号：____________　得分：________</div>' +
+    '<div class="ps-sub">' + esc(st) + (cfg && cfg.seed ? '　·　组卷码：' + esc(String(cfg.seed).slice(0, 12)) : '') + (withKey ? '　·　教师用卷（含答案）' : '') + '</div></div>';
+  items.forEach((it, i) => {
+    h += '<div class="pq">' +
+      '<div class="pq-q"><b>' + (i + 1) + '.</b> ' + esc(it.q) + '</div>' +
+      (it.opts
+        ? '<div class="pq-opts">' + it.opts.map((o, j) => '<span>' + 'ABCD'[j] + '. ' + esc(o) + '</span>').join('') + '</div>'
+        : '<div class="pq-opts"><span class="pq-line">答：________________________</span></div>') +
+      (withKey ? '<div class="pq-key">答案：' + (it.opts ? 'ABCD'[it.a] + '. ' + esc(it.ans) : esc(it.ans)) + (it.tip ? '　<span>' + esc(it.tip) + '</span>' : '') + '</div>' : '') +
+      '</div>';
+  });
+  h += '<div class="ps-foot">' + (withKey ? '教师用卷 · ' : '') + '共 ' + items.length + ' 题 · 开放语文知识库（OpenYuwen）生成</div></div>';
+  return h;
 }
 
 VIEWS.paper = function(){
-  let h = '<div class="pbox">' +
+  const n = PAPER_CFG.n || 10;
+  let h = '<div class="pbox no-print">' +
     '<div class="pgrid">' +
+    '<label>卷面标题<input id="p-title" type="text" value="' + esc(PAPER_CFG.title || '语文基础知识练习') + '"></label>' +
+    '<label>组卷码（同码可复现同一份卷）<input id="p-seed" type="text" placeholder="留空则随机" value="' + esc(PAPER_CFG.seed || '') + '"></label>' +
     '<div>学段（可多选）<br><span class="pchk">' +
-      [['小','小学'],['初','初中'],['高','高中'],['大','大学']].map(([k,n]) =>
-        '<label><input type="checkbox" class="p-gcb" value="' + k + '"' + (PAPER_CFG.g.includes(k) ? ' checked' : '') + '>' + n + '</label>').join('') +
+      [['小','小学'],['初','初中'],['高','高中'],['大','大学']].map(([k,nm]) =>
+        '<label><input type="checkbox" class="p-gcb" value="' + k + '"' + (PAPER_CFG.g.includes(k) ? ' checked' : '') + '>' + nm + '</label>').join('') +
     '</span></div>' +
-    '<label>题量<br><input id="p-n" type="number" min="3" max="30" value="' + PAPER_CFG.n + '"></label>' +
+    '<label>题量（最多 60）<br><input id="p-n" type="number" min="1" max="60" value="' + n + '"></label>' +
     '<div>题型<br><span class="pchk">' +
       '<label><input type="checkbox" id="p-t1"' + (PAPER_CFG.types.cloze ? ' checked' : '') + '>选词填空</label>' +
       '<label><input type="checkbox" id="p-t2"' + (PAPER_CFG.types.concept ? ' checked' : '') + '>概念单选</label>' +
@@ -1374,9 +1575,13 @@ VIEWS.paper = function(){
     '</div>' +
     '<div class="pbar"><button class="qbtn" id="p-gen">生成</button>' +
       '<button class="qbtn gh" id="p-copy">复制为文本</button>' +
+      '<button class="qbtn gh" id="p-copy-key">复制含答案</button>' +
       '<button class="qbtn gh" id="p-json">导出 JSON</button>' +
+      '<label class="pchk" style="margin:0 0 0 4px"><input type="checkbox" id="p-key">卷面显示答案（教师用卷）</label>' +
+      '<button class="qbtn gh" id="p-print">打印 / 存为 PDF</button>' +
       '<span id="p-msg" style="font-size:11.5px;color:#b0a897"></span></div>' +
-    '<div id="p-out"></div></div>';
+    '</div>' +
+    '<div id="p-out"></div>';
   return h;
 };
 
@@ -1439,6 +1644,7 @@ VIEWS.book = function(){
 
 /* ---------- 渲染绑定 ---------- */
 let VNOTE = {
+  home: () => '',
   conn: () => '<b>连词按复句关系分组</b>，' + DATA.rels.length + ' 类关系各一列（句内／分句内；句与句之间的连接已独立为「篇章连接」）。点任意一条看拼音、用法、例句、易错点与同关系变式。共 ' + DATA.conn.length + ' 条。',
   pian: () => '<b>篇章连接成分</b>：连接句子与句子、段落与段落，<b>不在句子内部</b>。分 ' + DATA.pian.cats.length + ' 组：时间序列（首先/接着/最后）、时间先后（起初/随后/从此）、加合（另外/不仅如此）、阐述（比如/换句话说）、总结（总之/综上所述）、释因与结果（原来/由此可见）、转折与对比（话说回来/相比之下）、重提与引述（如前所述/古人云）、评说与强调（平心而论/说白了）。共 ' +
         DATA.pian.cats.reduce((a,c)=>a+c[2].length,0) + ' 条。',
@@ -1461,7 +1667,7 @@ let VNOTE = {
   rhetoric: () => '<b>修辞格 20 种</b>：每种给判据、例句与辨析要点。',
   errors: () => '<b>病句八类</b>：语序、搭配、残缺、赘余、结构混乱、表意不明、不合逻辑、关联词误用。',
   punct: () => '<b>标点符号 12 种</b>（GB/T 15834-2011）：句号、问号、叹号、逗号、顿号、分号、冒号、引号、括号、破折号、省略号、书名号。另列间隔号、连接号、着重号 3 种。',
-  paper: () => '<b>组卷台</b>：老师选学段、题型、题量，自动从库里抽题生成题目集；可复制纯文本或导出 JSON。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷不重复出词。<b>答案与判分均为预置，不调用大模型。</b>',
+  paper: () => '<b>组卷台</b>：老师选学段、题型、题量与组卷码，自动从库里抽题生成一份可直接打印的卷子 —— <b>学生卷 / 教师卷</b>（勾选「卷面显示答案」即切换），支持复制含答案的文本、导出 JSON、A4 打印或存 PDF。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷严格去重、题量精确等于设定值；<b>同一组卷码可复现同一份卷</b>。答案与判分均为预置，不调用大模型。',
   wordclass: () => '<b>词类</b>十四类（名词到语气词，附语法特征与例词）+ <b>汉语构词五式</b>（联合、偏正、动宾、述补、主谓——与短语同构）。共 ' +
         EXT_GROUPS.wordclass.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
   wyan: () => '<b>文言文</b>四表：虚词十八（之其而以于为乃则何乎且若所焉也因与者）78 条、实词四类 15 条、特殊句式 16 条、翻译五步 12 条。共 ' +
@@ -1612,31 +1818,46 @@ function bindView(){
       $('#df-' + i).innerHTML = (picked === correct ? '✓ 正确。' : '✗ 应为「' + esc(correct) + '」。') + ' ' + esc(rec.r[3]);
     };
   });
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.onclick = () => { curV = el.dataset.go; setTab(); render(); };
+  });
   const toPaper = $('#to-paper');
   if(toPaper) toPaper.onclick = (e) => { e.preventDefault(); curV = 'paper'; setTab(); render(); };
   const pgen = $('#p-gen');
   if(pgen){
+    const renderPaper = () => {
+      const items = window.__paper || [];
+      const withKey = !!($('#p-key') && $('#p-key').checked);
+      const out = $('#p-out');
+      out.innerHTML = items.length
+        ? paperToHtml(items, PAPER_CFG, withKey)
+        : '<div class="emp">没有符合条件的题目，请调整学段或题型。</div>';
+      if($('#p-msg')) $('#p-msg').textContent = '共 ' + items.length + ' 题' + (items.length < PAPER_CFG.n ? '（题库不足，已取全部可用题）' : '') + (withKey ? ' · 教师用卷（含答案）' : '');
+    };
     pgen.onclick = () => {
       PAPER_CFG.g = Array.from(document.querySelectorAll('.p-gcb')).filter(el => el.checked).map(el => el.value);
       if(!PAPER_CFG.g.length) PAPER_CFG.g = ['初'];
-      PAPER_CFG.n = Math.max(3, Math.min(30, +$('#p-n').value || 10));
+      PAPER_CFG.n = Math.max(1, Math.min(60, +$('#p-n').value || 10));
       PAPER_CFG.types = {cloze: $('#p-t1').checked, concept: $('#p-t2').checked, correct: $('#p-t3').checked};
-      try { localStorage.setItem(PAPER_KEY, JSON.stringify(PAPER_CFG)); } catch(e){}
+      PAPER_CFG.title = ($('#p-title') ? $('#p-title').value.trim() : '') || '语文基础知识练习';
+      const seedVal = ($('#p-seed') ? $('#p-seed').value.trim() : '');
+      PAPER_CFG.seed = seedVal;
       const items = buildPaper(PAPER_CFG);
-      const out = $('#p-out');
-      out.innerHTML = items.length ? items.map((it, i) =>
-        '<div class="pq"><b>' + (i + 1) + '. ' + esc(it.q) + '</b>' +
-        (it.opts ? '<div class="popt">' + it.opts.map((o, j) => esc('ABCD'[j]) + '. ' + esc(o)).join('　　') + '</div>' :
-                   '<div class="popt">答：______</div>') +
-        '<span class="pans">' + esc(it.type) + ' · 答案：' + (it.opts ? 'ABCD'[it.a] + ' ' + esc(it.ans) : esc(it.ans)) + '</span></div>'
-      ).join('') : '<div class="emp">没有符合条件的题目，请调整学段或题型。</div>';
-      $('#p-msg').textContent = '共 ' + items.length + ' 题';
       window.__paper = items;
+      if($('#p-seed')) $('#p-seed').value = PAPER_CFG.seed || '';
+      try { localStorage.setItem(PAPER_KEY, JSON.stringify(PAPER_CFG)); } catch(e){}
+      renderPaper();
     };
-    $('#p-copy').onclick = () => {
-      const t = paperToText(window.__paper || []);
-      if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => $('#p-msg').textContent = '已复制纯文本');
+    const copyText = (withKey) => {
+      const t = paperToText(window.__paper || [], {title: PAPER_CFG.title, key: withKey});
+      const done = () => { if($('#p-msg')) $('#p-msg').textContent = withKey ? '已复制（含答案）' : '已复制纯文本'; };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done));
+      else fallbackCopy(t, done);
     };
+    $('#p-copy').onclick = () => copyText(false);
+    if($('#p-copy-key')) $('#p-copy-key').onclick = () => copyText(true);
+    if($('#p-key')) $('#p-key').onchange = renderPaper;
+    if($('#p-print')) $('#p-print').onclick = () => window.print();
     $('#p-json').onclick = () => {
       const blob = new Blob([JSON.stringify(window.__paper || [], null, 1)], {type:'application/json'});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'paper.json'; a.click();
@@ -1885,11 +2106,12 @@ const YW = {
     const c = Object.assign({grades:['初'], count:10, types:{cloze:true, concept:true, correct:false}}, cfg || {});
     if(Array.isArray(c.grades)) c.g = c.grades; else if(typeof c.grade === 'string') c.g = [c.grade];
     if(Array.isArray(c.types)) c.types = {cloze: c.types.includes('cloze'), concept: c.types.includes('concept'), correct: c.types.includes('correct')};
-    (c.n = c.count || c.n || 10);
+    c.n = c.count || c.n || 10;
     const arr = buildPaper(c);
-    return arr.map((it, i) => Object.assign({id: 'Q' + (i + 1)}, it, {answerIndex: it.a}));
+    return arr.map((it, i) => Object.assign({}, it, {id: 'Q' + (i + 1), answerIndex: it.a}));
   },
   text: paperToText,
+  keyText(arr, title){ return paperToText(arr || [], {key: true, title}); },
   json: arr => JSON.stringify(arr, null, 1),
   download(arr, name){
     const blob = new Blob([JSON.stringify(arr, null, 1)], {type: 'application/json'});
