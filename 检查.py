@@ -246,5 +246,24 @@ chk('zw-book' in html and 'zw-type' in html, '字表练习筛选与类型入口�
 chk('YW.ziList' in html or 'ziList(cfg)' in html, 'YW.ziList 接口存在')
 
 
+print('=== 12. 相似辨析与课堂投屏 (v0.18) ===')
+_pairs = D.get('pairs', [])
+chk(len(_pairs) == 34, '辨析对照 34 组（实际 %d）' % len(_pairs))
+chk(len({p['id'] for p in _pairs}) == 34, '辨析 id 无重复')
+_cats = {}
+for _p in _pairs: _cats[_p['cat']] = _cats.get(_p['cat'], 0) + 1
+chk(_cats == {'复句关联词':6,'修辞':7,'病句':4,'字词':8,'成语':3,'文言虚词':4,'标点':2}, '辨析分类计数正确（实际 %s）' % _cats)
+chk(all(len(p.get('dims', [])) >= 3 and all(len(d) == 3 and all(str(x).strip() for x in d) for d in p['dims']) for p in _pairs), '每组至少 3 维、三维齐全无空')
+chk(all(p.get('a') and p.get('b') and p.get('motto') and p.get('exA') and p.get('exB') and p.get('trap') and p.get('title') for p in _pairs), '口诀/正反例/易错/名称齐全')
+chk(all(all(k in p['exA'] for k in p.get('keysA', [])) and all(k in p['exB'] for k in p.get('keysB', [])) for p in _pairs), '指定键的出现位置正确（顿号/逗号/破折号/省略号）')
+chk(all(p['a'] != p['b'] and p['exA'] != p['exB'] for p in _pairs), 'A/B 名称与例句不同')
+chk('data-v="disc"' in html and 'VIEWS.disc' in html, '视图「相似辨析」存在')
+chk('function buildSlides(' in html and 'function projOpen(' in html and 'id="proj"' in html, '课堂投屏（buildSlides/projOpen/层）存在')
+chk('id="proj-open"' in html and 'ArrowRight' in html and 'Escape' in html, '投屏入口与键盘翻页存在')
+chk("mode: 'disc'" in html and 'projOpen' in html, '辨析页一键投屏')
+chk('YW.discPairs' in html or 'discPairs(cat)' in html, 'YW.discPairs 接口存在')
+chk('@media print' in html and '.proj,.projbtn{display:none' in html, '打印时隐藏投屏层与按钮')
+
+
 print('\n' + ('全部通过' if not fails else '有 %d 项未通过' % len(fails)))
 sys.exit(1 if fails else 0)
