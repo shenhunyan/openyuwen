@@ -132,6 +132,10 @@
   .pchk{display:flex;gap:12px;font-size:12px;margin-top:8px;flex-wrap:wrap;align-items:center}
   .pchk label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .pbar{display:flex;gap:10px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+  .p-typegrp{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .p-typeg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .p-tg{flex:none;min-width:56px;font-size:11px;color:#8a6f4c;background:#fdf3e0;border-radius:3px;padding:0 6px;text-align:center}
+  .p-typeg .pchk{margin-top:2px;gap:10px}
   .popt-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:#5f5a50}
   .popt-row label{display:inline-flex;align-items:center;gap:4px}
   .popt-row select{font-family:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
@@ -1659,6 +1663,31 @@ const PAPER_KEY = 'yuwen_paper_v1';
 let PAPER_CFG = {g:['初'], n:10, types:{cloze:true, concept:true, correct:false}, seed:'', title:'语文基础知识练习'};
 try { const sv = JSON.parse(localStorage.getItem(PAPER_KEY) || 'null'); if(sv) PAPER_CFG = Object.assign(PAPER_CFG, sv); } catch(e){}
 
+/* 题型表：id → 名称 / 分组 / 题量权重（按权重占比分配，题量不够从其他已选题型补） */
+const PAPER_TYPES = {
+  cloze:    {n:'选词填空',   g:'基础字词', w:5},
+  pinyin:   {n:'多音字定音', g:'基础字词', w:2},
+  radical:  {n:'部首查字',   g:'基础字词', w:1},
+  shape:    {n:'汉字结构',   g:'基础字词', w:1},
+  liangci:  {n:'量词归类',   g:'基础字词', w:1},
+  concept:  {n:'概念单选',   g:'句法修辞', w:3},
+  correct:  {n:'病句归类',   g:'句法修辞', w:2},
+  clause:   {n:'复句类型',   g:'句法修辞', w:1},
+  phrase:   {n:'短语结构',   g:'句法修辞', w:1},
+  senttype: {n:'句型判断',   g:'句法修辞', w:1},
+  rhetoric: {n:'修辞辨析',   g:'句法修辞', w:2},
+  punct:    {n:'标点用法',   g:'句法修辞', w:1},
+  trans:    {n:'过渡语功能', g:'句法修辞', w:1},
+  wxx:      {n:'文言虚词',   g:'文言文学', w:1},
+  wsc:      {n:'文言实词',   g:'文言文学', w:1},
+  wjs:      {n:'文言句式',   g:'文言文学', w:1},
+  idiom:    {n:'成语今义',   g:'文言文学', w:1},
+  lit:      {n:'文学常识',   g:'文言文学', w:1}
+};
+const PAPER_TYPE_BY_NAME = {};
+Object.keys(PAPER_TYPES).forEach(k => { PAPER_TYPE_BY_NAME[PAPER_TYPES[k].n] = k; });
+const PAPER_GROUPS = ['基础字词', '句法修辞', '文言文学'];
+
 /* 可复现随机数（mulberry32）：同一 seed → 同一份卷，方便老师重出或做 A/B 卷 */
 function hashSeed(s){
   let h = 2166136261 >>> 0;
@@ -1698,17 +1727,45 @@ function buildPaper(cfg){
   const seed = (cfg.seed == null || cfg.seed === '') ? String(Math.floor(Math.random() * 1e9)) : String(cfg.seed);
   cfg.seed = seed;
   const t = cfg.types || {};
-  const enabled = [];
-  if(t.cloze) enabled.push('cloze');
-  if(t.concept) enabled.push('concept');
-  if(t.correct) enabled.push('correct');
+  const enabled = Object.keys(PAPER_TYPES).filter(id => !!t[id]);
   if(!enabled.length) return [];
   const savedRandom = Math.random;
   Math.random = makeRng(seed);
   try {
     const seenQ = new Set();
+    const gens = {};
 
-    /* ---- 选词填空：连词池（选词/成对/合用整组）+ 虚词池（介词/助词/语气词/关联副词） ---- */
+    /* ---------- 通用：四选一成形（答案 + 3 个不同干扰项；不足 4 个该项弃题） ---------- */
+    function buildOpts(ans, distractors){
+      const opts = [ans]; const seenO = new Set([ans]);
+      for(const d of shuffleArr(Array.from(new Set((distractors || []).map(String))))){ if(opts.length >= 4) break; if(d && !seenO.has(d)){ seenO.add(d); opts.push(d); } }
+      if(opts.length < 4) return null;
+      const sh = shuffleArr(opts);
+      return {opts: sh, a: sh.indexOf(ans)};
+    }
+    function cleanDist(cands, ans){
+      ans = String(ans);
+      return (cands || []).filter(x => x != null && x !== '' && !String(x).includes(ans) && !ans.includes(String(x)));
+    }
+    /* 按行生成：每行 make 出一条候选 {q, ans, dist, tip, word, tid}，四选一成形后入卷；同卷题干不重复 */
+    function cursor(rows, make){
+      let i = 0;
+      return function(){
+        while(i < rows.length){
+          const cand = make(rows[i++]);
+          if(!cand || !cand.q || seenQ.has(cand.q)) continue;
+          cand.ans = String(cand.ans);
+          const o = buildOpts(cand.ans, cand.dist);
+          if(!o) continue;
+          seenQ.add(cand.q);
+          return {q: cand.q, opts: o.opts, a: o.a, ans: cand.ans, type: PAPER_TYPES[cand.tid].n,
+                  tip: cand.tip || '', word: cand.word || ''};
+        }
+        return null;
+      };
+    }
+
+    /* ---------- 选词填空：连词池（选词/成对/合用整组）+ 虚词池（介词/助词/语气词/关联副词） ---------- */
     const connCand = shuffleArr(DATA.conn.filter(c => gset.has(c.g) && connSpec(c)));
     const vhCand = [];
     [['prep', DATA.prep], ['zhu', DATA.zhu], ['yuqi', DATA.yuqi], ['adv', DATA.adv]].forEach(([key, S]) => {
@@ -1764,11 +1821,12 @@ function buildPaper(cfg){
       }
       return null;
     }
+    gens.cloze = nextCloze;
 
-    /* ---- 概念单选：从全量连词里随机抽，干扰项是其他关系名 ---- */
+    /* ---------- 概念单选：从全量连词里随机抽，干扰项是其他关系名 ---------- */
     const conceptCand = shuffleArr(DATA.conn.filter(c => gset.has(c.g) && REL[c.r]));
     let cpi = 0;
-    function nextConcept(){
+    gens.concept = function(){
       while(cpi < conceptCand.length){
         const c = conceptCand[cpi++];
         const q = '「' + c.w + '」表示什么关系？';
@@ -1784,46 +1842,210 @@ function buildPaper(cfg){
                 tip: c.e + '（' + c.w + '：' + c.n + '）', word: c.w};
       }
       return null;
-    }
+    };
 
-    /* ---- 病句归类：8 类全池随机，不再固定取前 4 条 ---- */
-    const errorCand = shuffleArr(DATA.errors || []);
+    /* ---------- 病句归类：8 类全池随机（8 类定义 + 8 条配套练习句） ---------- */
+    const errorCand = shuffleArr(
+      (DATA.errors || []).map(r => ({q: '下列病句属于哪类？' + r[2], ans: r[0], tip: r[1]}))
+      .concat((DATA.errors_q || []).map(r => ({q: '下列病句属于哪类？' + r[1], ans: r[2], tip: r[3]})))
+    );
     let eii = 0;
-    function nextCorrect(){
+    gens.correct = function(){
       while(eii < errorCand.length){
         const r = errorCand[eii++];
-        const q = '下列病句属于哪类？' + r[2];
-        if(seenQ.has(q)) continue;
-        seenQ.add(q);
-        return {q, opts: null, a: -1, ans: r[0], type: '病句归类', tip: r[1], word: r[0]};
+        if(seenQ.has(r.q)) continue;
+        const ans = String(r.ans).split('（')[0].trim();
+        if(!ans) continue;
+        seenQ.add(r.q);
+        return {q: r.q, opts: null, a: -1, ans, type: '病句归类', tip: r.tip, word: ans};
       }
       return null;
-    }
+    };
 
-    /* ---- 题量分配：按权重切分，严格等于 cfg.n；某类不够时从其他类补 ---- */
-    const gens = {cloze: nextCloze, concept: nextConcept, correct: nextCorrect};
-    const weights = {cloze: 5, concept: 3, correct: 2};
+    /* ---------- 多音字定音：词语 → 加点字读音（209 字全部读音展开） ---------- */
+    const dyDist = [];
+    (DATA.duoyin || []).forEach(d => String(d.p).split(' / ').forEach(x => dyDist.push(x)));
+    const pyRows = [];
+    (DATA.duoyin || []).forEach(d => {
+      const ps = String(d.p).split(' / '), es = String(d.e).split(' / ');
+      ps.forEach((py, ix) => { if(es[ix]) pyRows.push({c: d.c, py, word: es[ix], p: d.p, e: d.e}); });
+    });
+    gens.pinyin = cursor(shuffleArr(pyRows), r => ({
+      q: '“' + r.word + '”中“' + r.c + '”读作？', ans: r.py, dist: dyDist,
+      tip: r.c + '：' + r.p + '（' + r.e + '）', word: r.word, tid: 'pinyin'
+    }));
+
+    /* ---------- 部首查字：本表归部（GF 0011-2009 201 部） ---------- */
+    const radNames = (DATA.zi_rad || []).map(r => r.r);
+    gens.radical = cursor(shuffleArr(DATA.zi || []), z => {
+      const rm = (DATA.zi_rad || [])[z.r - 1]; if(!rm) return null;
+      return {q: '“' + z.c + '”的部首是？', ans: rm.r, dist: radNames,
+              tip: '读音 ' + (z.p || []).join(' / ') + '；' + z.w + ' 画；' + ((DATA.zi_struct || [])[z.j] || '') + '（本库按 GF 0011-2009 归部）',
+              word: z.c, tid: 'radical'};
+    });
+
+    /* ---------- 汉字结构：IDS 顶层算子 13 型 ---------- */
+    gens.shape = cursor(shuffleArr(DATA.zi || []), z => {
+      const sn = (DATA.zi_struct || [])[z.j]; if(!sn) return null;
+      return {q: '“' + z.c + '”的字形结构是？', ans: sn, dist: DATA.zi_struct,
+              tip: '读音 ' + (z.p || []).join(' / ') + '；' + z.w + ' 画（IDS 顶层算子口径）', word: z.c, tid: 'shape'};
+    });
+
+    /* ---------- 量词归类：个体 / 集体 / 度量 / 时间 / 借用 ---------- */
+    const lcTypes = [];
+    (DATA.liangci || []).forEach(r => { if(lcTypes.indexOf(r[0]) < 0) lcTypes.push(r[0]); });
+    gens.liangci = cursor(shuffleArr(DATA.liangci || []), r => ({
+      q: '“' + r[1] + '”属于哪类量词？', ans: r[0], dist: lcTypes,
+      tip: '例：' + r[2] + '；' + r[3], word: r[1], tid: 'liangci'
+    }));
+
+    /* ---------- 复句类型：十类复句（含紧缩复句），例句 → 类型 ---------- */
+    const clauseNames = [];
+    (DATA.clause || []).forEach(r => { if(/复句$/.test(r[0]) && r[2] && r[2] !== '—' && clauseNames.indexOf(r[0]) < 0) clauseNames.push(r[0]); });
+    const clauseRows = [];
+    (DATA.clause || []).forEach(r => {
+      if(!/复句$/.test(r[0]) || !r[2] || r[2] === '—') return;
+      String(r[2]).split('／').forEach(ex => { ex = ex.trim(); if(ex) clauseRows.push({r, ex}); });
+    });
+    gens.clause = cursor(shuffleArr(clauseRows), x => ({
+      q: '“' + x.ex + '”属于哪类复句？', ans: x.r[0], dist: clauseNames,
+      tip: '标志：' + x.r[1] + '；' + x.r[3], word: '', tid: 'clause'
+    }));
+
+    /* ---------- 短语结构：取一级结构（联合/偏正/动宾/述补/主谓/同位/连谓/兼语） ---------- */
+    const phBase = r => { let b = String(r[0]).split('·')[0]; if(!/短语$/.test(b)) b += '短语'; return b; };
+    const phraseRows = (DATA.phrase || []).filter(r => r[2] && /短语$/.test(phBase(r)));
+    const phraseNames = Array.from(new Set(phraseRows.map(phBase)));
+    gens.phrase = cursor(shuffleArr(phraseRows), r => {
+      const seg = String(r[2]).split(/[、／]/)[0].trim(); if(!seg) return null;
+      return {q: '“' + seg + '”属于哪种短语？', ans: phBase(r), dist: phraseNames,
+              tip: r[0] + '：' + r[1] + '；' + r[3], word: seg, tid: 'phrase'};
+    });
+
+    /* ---------- 句型判断：主谓句四型 + 非主谓句四型 + 省略句 / 无主句 ---------- */
+    const stNames = [];
+    (DATA.senttype || []).forEach(r => {
+      if(!r[0] || r[0] === '疑问句' || !r[2] || r[2] === '—') return;
+      if(stNames.indexOf(r[0]) < 0) stNames.push(r[0]);
+    });
+    const stRows = [];
+    (DATA.senttype || []).forEach(r => {
+      if(!r[0] || r[0] === '疑问句' || !r[2] || r[2] === '—') return;
+      String(r[2]).split('／').forEach(ex => { ex = ex.trim(); if(ex) stRows.push({r, ex}); });
+    });
+    gens.senttype = cursor(shuffleArr(stRows), x => ({
+      q: '“' + x.ex + '”属于哪种句型？', ans: x.r[0], dist: stNames,
+      tip: x.r[1] + '；' + x.r[3], word: x.ex, tid: 'senttype'
+    }));
+
+    /* ---------- 修辞辨析：练习句 → 辞格 ---------- */
+    const rhNames = [];
+    (DATA.rhetoric || []).forEach(r => { if(rhNames.indexOf(r[0]) < 0) rhNames.push(r[0]); });
+    gens.rhetoric = cursor(shuffleArr(DATA.rhetoric_q || []), r => {
+      const ans = String(r[2]).split('（')[0];
+      if(rhNames.indexOf(ans) < 0) return null;
+      return {q: '下列句子运用的修辞手法是：' + r[1], ans, dist: rhNames, tip: r[3], word: '', tid: 'rhetoric'};
+    });
+
+    /* ---------- 标点用法：用法描述 → 标点符号 ---------- */
+    const puAll = (DATA.punct || []).concat(DATA.punct_extra || []);
+    const puNames = puAll.map(r => r[0] + r[1]);
+    gens.punct = cursor(shuffleArr(puAll), r => ({
+      q: '“' + r[2] + '”指的是哪种标点符号？', ans: r[0] + r[1], dist: puNames,
+      tip: '例：' + r[3] + '；' + r[4], word: r[1], tid: 'punct'
+    }));
+
+    /* ---------- 过渡语功能：过渡语 → 篇章功能 ---------- */
+    const trAll = DATA.trans || [];
+    const trFns = Array.from(new Set(trAll.map(t => t.f)));
+    gens.trans = cursor(shuffleArr(trAll), t => ({
+      q: '过渡语“' + t.w + '”在篇章中主要起什么作用？', ans: t.f, dist: trFns,
+      tip: '例：' + t.e + '；' + t.n, word: t.w, tid: 'trans'
+    }));
+
+    /* ---------- 文言虚词：例句 → 加点虚词的意思 ---------- */
+    const wxRows = ((DATA.ext || {}).wyan_xuci || {}).rows || [];
+    const wxTrans = wxRows.map(r => r[3]);
+    gens.wxx = cursor(shuffleArr(wxRows), r => ({
+      q: '“' + r[2] + '”中“' + r[0] + '”的意思是？', ans: r[3], dist: cleanDist(wxTrans, r[3]),
+      tip: '“' + r[0] + '”' + r[1], word: r[0], tid: 'wxx'
+    }));
+
+    /* ---------- 文言实词：例句 → 加点词在句中的意思 ---------- */
+    const wsRows = (DATA.wy_words || []).filter(r => r[2] && r[2].indexOf(r[0]) >= 0);
+    const wsAns = wsRows.map(r => r[3]);
+    gens.wsc = cursor(shuffleArr(wsRows), r => ({
+      q: '“' + r[2] + '”中“' + r[0] + '”的意思是？', ans: r[3], dist: cleanDist(wsAns, r[3]),
+      tip: '义项：' + r[1], word: r[0], tid: 'wsc'
+    }));
+
+    /* ---------- 文言句式：例句 → 句式类型 ---------- */
+    const wjRows = ((DATA.ext || {}).wyan_jushi || {}).rows || [];
+    const wjBase = r => String(r[0]).split('（')[0];
+    const wjNames = Array.from(new Set(wjRows.map(wjBase)));
+    gens.wjs = cursor(shuffleArr(wjRows), r => ({
+      q: '“' + r[2] + '”属于哪种文言句式？', ans: wjBase(r), dist: wjNames,
+      tip: '标志：' + r[1] + '；译：' + r[3], word: '', tid: 'wjs'
+    }));
+
+    /* ---------- 成语今义：成语 → 今义 ---------- */
+    const idRows = ((DATA.ext || {}).idiom_dict || {}).rows || [];
+    const idAns = idRows.map(r => r[3]);
+    gens.idiom = cursor(shuffleArr(idRows), r => ({
+      q: '“' + r[0] + '”的今义是？', ans: r[3], dist: cleanDist(idAns, r[3]),
+      tip: '本义：' + r[2] + '；易错：' + r[4] + '；出处：' + r[1], word: r[0], tid: 'idiom'
+    }));
+
+    /* ---------- 文学常识：名句首句 → 作者；名著/古典小说 → 作者 ---------- */
+    const ext = DATA.ext || {};
+    const imgRows = (ext.imagery || {}).rows || [];
+    const clsRows = (ext.classics || {}).rows || [];
+    const fourRows = (ext.four_classics || {}).rows || [];
+    const cleanPerson = a => {
+      a = String(a || '').trim();
+      if(!a || /[《》等]/.test(a) || /乐府|民歌|佚名/.test(a) || a.length > 8) return '';
+      return a;
+    };
+    const litPeople = [];
+    imgRows.forEach(r => { const a = cleanPerson(r[3]); if(a && litPeople.indexOf(a) < 0) litPeople.push(a); });
+    clsRows.forEach(r => { if(r[2] && litPeople.indexOf(r[2]) < 0) litPeople.push(r[2]); });
+    fourRows.forEach(r => { const a = String(r[1]).replace(/（.*?）/g, '').trim(); if(a && litPeople.indexOf(a) < 0) litPeople.push(a); });
+    const litRows = [];
+    imgRows.forEach(r => {
+      const a = cleanPerson(r[3]); if(!a) return;
+      const s = String(r[2]); const cut = s.lastIndexOf('（');
+      if(cut <= 0 || !s.endsWith('）')) return;
+      const first = s.slice(cut + 1, -1).trim(); if(!first) return;
+      litRows.push({q: '“' + first + '”的作者是？', ans: a, tip: '《' + s.slice(0, cut) + '》· ' + r[0]});
+    });
+    clsRows.forEach(r => litRows.push({q: '《' + r[1] + '》的作者是？', ans: r[2], tip: (r[0] || '') + ' · 统编初中必读名著 · ' + r[3]}));
+    fourRows.forEach(r => litRows.push({q: '《' + r[0] + '》的作者是？', ans: String(r[1]).replace(/（.*?）/g, '').trim(), tip: '体裁：' + r[2] + ' · ' + r[3]}));
+    gens.lit = cursor(shuffleArr(litRows), c => ({q: c.q, ans: c.ans, dist: litPeople, tip: c.tip, word: '', tid: 'lit'}));
+
+    /* ---------- 题量分配：按权重切分，严格等于 cfg.n；某类不够时从其他类补 ---------- */
+    const weights = {};
+    enabled.forEach(k => { weights[k] = PAPER_TYPES[k].w || 1; });
     const totalW = enabled.reduce((s, k) => s + weights[k], 0);
     const quota = {};
     enabled.forEach(k => { quota[k] = Math.floor(want * weights[k] / totalW); });
     let used = enabled.reduce((s, k) => s + quota[k], 0);
     let ei = 0;
     while(used < want){ quota[enabled[ei % enabled.length]]++; used++; ei++; }
-    const got = {cloze: [], concept: [], correct: []};
-    enabled.forEach(k => { for(let i = 0; i < quota[k]; i++){ const it = gens[k](); if(it) got[k].push(it); } });
+    const got = {}; enabled.forEach(k => { got[k] = []; });
+    enabled.forEach(k => { for(let i = 0; i < quota[k]; i++){ const it = gens[k] && gens[k](); if(it) got[k].push(it); } });
     let shortfall = want - enabled.reduce((s, k) => s + got[k].length, 0);
     let guard = 0;
     while(shortfall > 0 && guard++ < 200){
       let progressed = false;
       for(const k of enabled){
         if(shortfall <= 0) break;
-        const it = gens[k]();
+        const it = gens[k] && gens[k]();
         if(it){ got[k].push(it); shortfall--; progressed = true; }
       }
       if(!progressed) break;
     }
     const out = [];
-    ['cloze', 'concept', 'correct'].forEach(k => got[k].forEach(it => out.push(it)));
+    enabled.forEach(k => got[k].forEach(it => out.push(it)));
     out.forEach((it, i) => { it.id = 'Q' + (i + 1); it.seed = seed; });
     return out;
   } finally {
@@ -1890,11 +2112,9 @@ function paperRemove(items, i){
 function paperReplace(items, i, cfg){
   if(i < 0 || i >= items.length) return false;
   if(items[i].locked) return false;
-  const types = {cloze: false, concept: false, correct: false};
-  const ty = items[i].type;
-  if(ty === '概念单选') types.concept = true;
-  else if(ty === '病句归类') types.correct = true;
-  else types.cloze = true;
+  const types = {};
+  const tid = PAPER_TYPE_BY_NAME[items[i].type] || 'cloze';
+  types[tid] = true;
   const seed = 'r' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
   const fresh = buildPaper({g: cfg.g, n: Math.max(20, items.length + 4), types, seed});
   const used = new Set(items.map(x => x.q));
@@ -1916,11 +2136,16 @@ VIEWS.paper = function(){
         '<label><input type="checkbox" class="p-gcb" value="' + k + '"' + (PAPER_CFG.g.includes(k) ? ' checked' : '') + '>' + nm + '</label>').join('') +
     '</span></div>' +
     '<label>题量（最多 60）<br><input id="p-n" type="number" min="1" max="60" value="' + n + '"></label>' +
-    '<div>题型<br><span class="pchk">' +
-      '<label><input type="checkbox" id="p-t1"' + (PAPER_CFG.types.cloze ? ' checked' : '') + '>选词填空</label>' +
-      '<label><input type="checkbox" id="p-t2"' + (PAPER_CFG.types.concept ? ' checked' : '') + '>概念单选</label>' +
-      '<label><input type="checkbox" id="p-t3"' + (PAPER_CFG.types.correct ? ' checked' : '') + '>病句归类</label>' +
-      '</span></div>' +
+    '<div style="grid-column:1/-1">题型（按权重自动分配题量；可多选）<div class="p-typegrp">' +
+      PAPER_GROUPS.map(g => {
+        const ids = Object.keys(PAPER_TYPES).filter(id => PAPER_TYPES[id].g === g);
+        return '<div class="p-typeg"><span class="p-tg">' + g + '</span><span class="pchk">' +
+          ids.map(id => {
+            const T = PAPER_TYPES[id];
+            return '<label title="权重 ' + T.w + '"><input type="checkbox" class="p-tcb" value="' + id + '"' + (PAPER_CFG.types && PAPER_CFG.types[id] ? ' checked' : '') + '>' + T.n + '</label>';
+          }).join('') + '</span></div>';
+      }).join('') +
+    '</div></div>' +
     '</div>' +
     '<div class="popt-row">卷面排版：' +
       '<label><select id="p-layout"><option value="one"' + (opt.twoCol ? '' : ' selected') + '>单栏</option><option value="two"' + (opt.twoCol ? ' selected' : '') + '>双栏（省纸）</option></select></label>' +
@@ -2123,7 +2348,7 @@ let VNOTE = {
   rhetoric: () => '<b>修辞格 20 种</b>：每种给判据、例句与辨析要点。',
   errors: () => '<b>病句八类</b>：语序、搭配、残缺、赘余、结构混乱、表意不明、不合逻辑、关联词误用。',
   punct: () => '<b>标点符号 12 种</b>（GB/T 15834-2011）：句号、问号、叹号、逗号、顿号、分号、冒号、引号、括号、破折号、省略号、书名号。另列间隔号、连接号、着重号 3 种。',
-  paper: () => '<b>组卷台</b>：老师选学段、题型、题量与组卷码，自动从库里抽题生成一份可直接打印的卷子 —— <b>学生卷 / 教师卷</b>（勾选「卷面显示答案」即切换），支持复制含答案的文本、导出 JSON、A4 打印或存 PDF；可切<b>单栏 / 双栏</b>和字号，每道题可 <b>上移 / 下移 / 换一题 / 锁定 / 删除</b>，锁定题不参与重排与替换，「再生成」保留锁定题。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷严格去重、题量精确等于设定值；<b>同一组卷码可复现同一份卷</b>。答案与判分均为预置，不调用大模型。',
+  paper: () => '<b>组卷台</b>：<b>18 种题型</b>按权重自动分配题量（基础字词 / 句法修辞 / 文言文学三组，可多选；题量严格等于设定值）—— 选词填空（连词 / 成对 / 合用整组 / 虚词）、多音字定音、部首查字、汉字结构、量词归类、概念单选、病句归类、复句类型、短语结构、句型判断、修辞辨析、标点用法、过渡语功能、文言虚词、文言实词、文言句式、成语今义、文学常识。学生卷 / 教师卷（勾选「卷面显示答案」）、复制文本 / 含答案、JSON 导出、单栏双栏与字号、单题上移/下移/换一题/锁定/删除、「再生成」保留锁定、A4 打印或存 PDF；<b>同一组卷码可复现同一份卷</b>。全部题目由规则从预置数据拼出，不调用大模型。',
   disc: () => '<b>相似知识辨析</b>：' + (DATA.pairs || []).length + ' 组学生最容易混淆的对照 —— 复句关联词（只有…才／只要…就、因为…所以／之所以…是因为…）、修辞（比喻／比拟、借喻／借代、设问／反问）、病句（成分残缺／赘余、语序／结构混乱）、字词（的/地/得、在/再、即/既、辨/辩）、成语（不以为然／不以为意、差强人意／不尽人意）、文言虚词（而的转折／修饰、之的代词／助词）、标点（顿号／逗号、破折号／省略号）。每组给<b>口诀 + 比较维度表 + 正反例 + 易错点</b>，可一键<b>投屏讲解</b>或复制对照表。',
   ziws: () => '<b>字表练习 · 字帖听写</b>：从 8105 字表按<b>册次（会认 / 会写）、字级、结构、笔画</b>筛字，一次生成可打印的<b>田字格 / 米字格 / 方格</b>生字练习（例字 1 格 + 描红 + 空格，可带拼音与部首笔画提示），或生成<b>听写单</b>（带拼音提示 / 无提示，末页附答案）。随机取字可填种子复现同一套。',
   wordclass: () => '<b>词类</b>十四类（名词到语气词，附语法特征与例词）+ <b>汉语构词五式</b>（联合、偏正、动宾、述补、主谓——与短语同构）。共 ' +
@@ -2304,7 +2529,9 @@ function bindView(){
       PAPER_CFG.g = Array.from(document.querySelectorAll('.p-gcb')).filter(el => el.checked).map(el => el.value);
       if(!PAPER_CFG.g.length) PAPER_CFG.g = ['初'];
       PAPER_CFG.n = Math.max(1, Math.min(60, +$('#p-n').value || 10));
-      PAPER_CFG.types = {cloze: $('#p-t1').checked, concept: $('#p-t2').checked, correct: $('#p-t3').checked};
+      PAPER_CFG.types = {};
+      document.querySelectorAll('.p-tcb').forEach(el => { if(el.checked) PAPER_CFG.types[el.value] = true; });
+      if(!Object.keys(PAPER_CFG.types).length) PAPER_CFG.types = {cloze: true};
       PAPER_CFG.title = ($('#p-title') ? $('#p-title').value.trim() : '') || '语文基础知识练习';
       PAPER_CFG.seed = ($('#p-seed') ? $('#p-seed').value.trim() : '');
       PAPER_CFG.opt = getOpt();
@@ -2648,7 +2875,8 @@ const YW = {
   paper(cfg){
     const c = Object.assign({grades:['初'], count:10, types:{cloze:true, concept:true, correct:false}}, cfg || {});
     if(Array.isArray(c.grades)) c.g = c.grades; else if(typeof c.grade === 'string') c.g = [c.grade];
-    if(Array.isArray(c.types)) c.types = {cloze: c.types.includes('cloze'), concept: c.types.includes('concept'), correct: c.types.includes('correct')};
+    if(Array.isArray(c.types)){ const o = {}; c.types.forEach(id => { if(PAPER_TYPES[id]) o[id] = true; }); c.types = o; }
+    if(!c.types || !Object.keys(c.types).length) c.types = {cloze: true};
     c.n = c.count || c.n || 10;
     const arr = buildPaper(c);
     return arr.map((it, i) => Object.assign({}, it, {id: 'Q' + (i + 1), answerIndex: it.a}));

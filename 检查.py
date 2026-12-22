@@ -265,5 +265,21 @@ chk('YW.discPairs' in html or 'discPairs(cat)' in html, 'YW.discPairs 接口存�
 chk('@media print' in html and '.proj,.projbtn{display:none' in html, '打印时隐藏投屏层与按钮')
 
 
+print('=== 13. 组卷新题型 (v0.19) ===')
+chk('PAPER_TYPES' in html and 'PAPER_TYPE_BY_NAME' in html, 'PAPER_TYPES 表存在')
+chk("data-v=\"disc\"" in html or "disc" in html, '既有视图保留')
+for _tid, _tn in [('pinyin','多音字定音'),('radical','部首查字'),('shape','汉字结构'),('liangci','量词归类'),
+                   ('clause','复句类型'),('phrase','短语结构'),('senttype','句型判断'),('rhetoric','修辞辨析'),
+                   ('punct','标点用法'),('trans','过渡语功能'),('wxx','文言虚词'),('wsc','文言实词'),
+                   ('wjs','文言句式'),('idiom','成语今义'),('lit','文学常识')]:
+    chk(("PAPER_TYPES" in html) and (_tid in html) and (_tn in html), '题型 %s（%s）已注册' % (_tid, _tn))
+chk("types.includes('cloze')" not in html, 'YW.paper 不再硬编码旧三题型白名单')
+chk("p-tcb" in html and "p-typegrp" in html, '组卷台按分组渲染 18 个题型复选')
+chk("PAPER_TYPE_BY_NAME[items[i].type]" in html, '换一题按题型名反查题型 id')
+chk(_cats != {}, '辨析分类断言在前')
+chk('法布尔' in html, '《昆虫记》作者已修正为法布尔')
+chk('参加活动的有大约二十人左右。' in html, '成分赘余练习句已改写为「参加活动的有大约二十人左右」')
+chk(len(D.get('pairs', [])) == 34, '辨析仍 34 组')
+
 print('\n' + ('全部通过' if not fails else '有 %d 项未通过' % len(fails)))
 sys.exit(1 if fails else 0)
