@@ -10,7 +10,7 @@ sys.path.insert(0, SRC)
 
 import 连词_A, 连词_B
 from 原子 import ATOMS, RELS, NOT_CONJ, NODES, GRADE_BANDS
-import 虚词, 句法, 课标, 教材课标, 文言实词, 练习题, 变式轴, 字表索引, 背诵篇目, 辨析
+import 虚词, 句法, 课标, 教材课标, 文言实词, 练习题, 变式轴, 字表索引, 背诵篇目, 辨析, 名句默写, 形近字
 
 # ---------- 连词 ----------
 # 同一词形可能属多个关系（如「哪怕…也…」兼让步、假设、条件）。
@@ -106,7 +106,7 @@ for r in rows:
         r['u'] = r['u'] + ' · 兼篇章'
 
 payload = {
-    'meta': {'ver': 'v0.19', 'built': '2026-12-22'},
+    'meta': {'ver': 'v0.20', 'built': '2026-12-22'},
     'rels': [{'k': v['k'], 'n': v['n'], 'd': v['d'], 'g': v['g'], 'pre': v['pre'],
               'c': v['c'], 'tip': v['tip'],
               'src': '黄伯荣、廖序东《现代汉语》（增订六版）下册·复句；吕叔湘《现代汉语八百词》（增订本）'} for v in RELS.values()],
@@ -151,6 +151,8 @@ payload = {
     'axis': 变式轴.AXIS,
     'axis_groups': 变式轴.GROUPS,
     'pairs': 辨析.PAIRS,
+    'mingju': 名句默写.LINES,
+    'fujinzi': {'groups': 形近字.GROUPS, 'items': 形近字.ITEMS},
     'standards': 教材课标.STANDARDS,
     'bubai': 教材课标.BUBAI,
     'module_book': 教材课标.MODULE_BOOK,

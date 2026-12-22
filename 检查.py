@@ -281,5 +281,27 @@ chk('法布尔' in html, '《昆虫记》作者已修正为法布尔')
 chk('参加活动的有大约二十人左右。' in html, '成分赘余练习句已改写为「参加活动的有大约二十人左右」')
 chk(len(D.get('pairs', [])) == 34, '辨析仍 34 组')
 
+print('=== 14. 名句默写与形近字 (v0.20) ===')
+_mj = D.get('mingju', [])
+_fz = D.get('fujinzi', {})
+chk(len(_mj) == 195, '名句默写 195 组（实际 %d）' % len(_mj))
+chk(all(len(r) == 5 and all(str(x).strip() for x in r) for r in _mj), '名句 5 列齐全：学段/篇目/作者/上句/下句')
+_mjc = {}
+for r in _mj: _mjc[r[0]] = _mjc.get(r[0], 0) + 1
+chk(_mjc == {'小学': 34, '初中': 64, '高中': 97}, '名句学段分布 小学34/初中64/高中97（实际 %s）' % _mjc)
+chk(len({r[3] for r in _mj}) == 195 and len({r[4] for r in _mj}) == 195, '名句上句/下句各不重复')
+chk(not ({r[3] for r in _mj} & {r[4] for r in _mj}), '同一句文字不重作上句与下句')
+_fzg = _fz.get('groups', []); _fzi = _fz.get('items', [])
+chk(len(_fzg) == 37 and all(len(g) >= 2 for g in _fzg), '形近字组 37 组互不重复')
+_fzc = [c for g in _fzg for c in g]
+chk(len(_fzc) == len(set(_fzc)) == 88, '形近字组内字 88 个、组间不重')
+chk(len(_fzi) == 88 and {r[0] for r in _fzi} == set(_fzc), '词例 88 条覆盖全部组字')
+chk(all(len(r) == 3 and all(str(x).strip() for x in r) and r[1].count(r[0]) == 1 for r in _fzi), '每条：字在词中恰好出现一次且释义非空')
+chk(all(len({r[1] for r in _fzi}) == len(_fzi) for _ in [0]), '词例词形唯一')
+chk('fujinzi' in html and 'mingju' in html and '形近字辨析' in html and '名句默写' in html, '两种新题型已进入模板与数据')
+chk('gen s.fujinzi'.replace(' ','') if False else "gens.fujinzi = cursor" in html and "gens.mingju = cursor" in html, '形近字/名句生成器已实现')
+chk("fujinzi:  {n:'形近字辨析'" in html and "mingju:   {n:'名句默写'" in html, 'PAPER_TYPES 已登记两种新题型')
+chk(_cats != {} and len(D.get('mingju', [])) == 195, '数据保留')
+
 print('\n' + ('全部通过' if not fails else '有 %d 项未通过' % len(fails)))
 sys.exit(1 if fails else 0)
