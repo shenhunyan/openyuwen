@@ -106,7 +106,7 @@ for r in rows:
         r['u'] = r['u'] + ' · 兼篇章'
 
 payload = {
-    'meta': {'ver': 'v0.16', 'built': '2026-12-21'},
+    'meta': {'ver': 'v0.17', 'built': '2026-12-22'},
     'rels': [{'k': v['k'], 'n': v['n'], 'd': v['d'], 'g': v['g'], 'pre': v['pre'],
               'c': v['c'], 'tip': v['tip'],
               'src': '黄伯荣、廖序东《现代汉语》（增订六版）下册·复句；吕叔湘《现代汉语八百词》（增订本）'} for v in RELS.values()],

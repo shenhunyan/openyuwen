@@ -126,13 +126,25 @@
   .bandnote{font-size:11.5px;color:#a8a091;line-height:1.75;margin:0 0 4px}
 
   /* 组卷台 */
-  .pbox{max-width:900px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .pbox{max-width:960px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
   .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;font-size:12.5px;color:#5f5a50}
-  .pgrid select,.pgrid input[type=number]{font-family:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:100%;margin-top:4px}
+  .pgrid select,.pgrid input[type=number],.pgrid input[type=text]{font-family:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:100%;margin-top:4px;background:#fff;color:var(--ink)}
   .pchk{display:flex;gap:12px;font-size:12px;margin-top:8px;flex-wrap:wrap;align-items:center}
   .pchk label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .pbar{display:flex;gap:10px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+  .popt-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:#5f5a50}
+  .popt-row label{display:inline-flex;align-items:center;gap:4px}
+  .popt-row select{font-family:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
   .psheet{max-width:840px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 32px;margin-top:14px;box-shadow:0 6px 22px rgba(60,45,20,.06)}
+  .psheet.two-col{max-width:980px;column-count:2;column-gap:30px}
+  .psheet.two-col .psh,.psheet.two-col .ps-foot{column-span:all}
+  .psheet.two-col .pq{break-inside:avoid}
+  .psheet .pq.locked .pq-q{background:#fbf7ea;border-radius:4px}
+  .psheet .pq.locked .pq-q b:after{content:' 🔒';font-size:11px}
+  .psheet.fs-sm .pq-q{font-size:12.5px}
+  .psheet.fs-sm .pq-opts,.psheet.fs-sm .pq-key{font-size:11.5px}
+  .psheet.fs-lg .pq-q{font-size:16px}
+  .psheet.fs-lg .pq-opts{font-size:14.5px}
   .psh{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
   .ps-title{font-size:20px;font-weight:700;letter-spacing:.04em;text-align:center}
   .ps-meta{font-size:12.5px;color:#5f5a50;margin-top:8px;text-align:center}
@@ -145,13 +157,37 @@
   .psheet .pq-key{font-size:11.5px;color:#8a6a1e;margin:5px 0 0 18px;line-height:1.7}
   .psheet .pq-key span{color:#a8a091}
   .psheet .pq-line{color:#8a8578}
+  .pq-act{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:6px 0 0 18px}
+  .pq-act button{font-size:10.5px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#8a8578;cursor:pointer;line-height:1.7}
+  .pq-act button:hover{border-color:var(--accent);color:var(--accent)}
+  .pq-act button.on{border-color:var(--accent);color:var(--accent);background:#fdf3e7}
+  .pq-act .pq-ty{font-size:10px;color:#c0b8a6;margin-left:2px}
   .ps-foot{margin-top:16px;padding-top:8px;border-top:1px solid #f0ece1;font-size:10.5px;color:#c0b8a6;text-align:center}
+  /* 字帖 · 听写单 */
+  .zsheet{max-width:900px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 32px;margin-top:14px;box-shadow:0 6px 22px rgba(60,45,20,.06)}
+  .zsheet .psh{margin-bottom:12px}
+  .zline{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px;break-inside:avoid}
+  .zfirst{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .zpy{height:19px;font-size:12.5px;line-height:19px;color:#8a6a1e;letter-spacing:.01em;white-space:nowrap;font-family:"Segoe UI","Arial",sans-serif}
+  .zcells{display:flex;gap:6px}
+  .zcell{position:relative;width:56px;height:56px;border:1.2px solid #cf8a6c;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:34px;line-height:1;color:#1c1b19;background-color:#fff;background-image:linear-gradient(to bottom,transparent calc(50% - .5px),#e9c4b2 50%,transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),#e9c4b2 50%,transparent calc(50% + .5px));border-radius:2px;background-size:100% 100%,100% 100%;background-repeat:no-repeat;background-position:center;background-origin:content-box;background-clip:content-box;padding:0}
+  .zcell.mi{background-image:linear-gradient(to bottom,transparent calc(50% - .5px),#e9c4b2 50%,transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),#e9c4b2 50%,transparent calc(50% + .5px)),linear-gradient(to top right,transparent calc(50% - .5px),#f1d5c6 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),#f1d5c6 50%,transparent calc(50% + .5px))}
+  .zcell.trace{color:#cbc4b8}
+  .zcell.blank{color:transparent}
+  .zcell svg{position:absolute;inset:0;width:100%;height:100%}
+  .zkey{font-size:10.5px;color:#a8a091;margin-left:4px;line-height:1.5;padding-bottom:6px;white-space:nowrap}
+  .zdict{font-size:15px;line-height:2.5}
+  .zdict .zdl{display:flex;gap:10px;align-items:baseline;border-bottom:1px dotted #e7e1d2;padding:2px 0;break-inside:avoid}
+  .zdict .zdl b{flex:none;width:26px;color:#b0a897;font-weight:400;font-size:12px}
+  .zdict .zdl .zdq{flex:none;min-width:120px;border-bottom:1px solid #d9d3c6;color:#cbc4b8}
+  .zmeta{font-size:11.5px;color:#8a8578;line-height:1.8;margin:6px 0 0}
   @media print{
     body{background:#fff}
     .page{max-width:none;padding:0}
     .hrow,.sub,.tabs,.vnote,#legend,.no-print,.det{display:none !important}
-    .psheet{border:0;box-shadow:none;padding:0;margin:0;max-width:none}
+    .psheet,.zsheet{border:0;box-shadow:none;padding:0;margin:0;max-width:none}
     .psheet .pq{break-inside:avoid}
+    .zline,.zdict .zdl{break-inside:avoid}
     @page{margin:16mm 14mm}
   }
 
@@ -308,6 +344,7 @@
     <button class="tab" data-v="book">教材册次 · 课标条目</button>
     <button class="tab" data-v="quiz">自测 · 判定掌握</button>
     <button class="tab" data-v="paper">组卷台 · 老师</button>
+    <button class="tab" data-v="ziws">字表练习 · 字帖听写</button>
   </div>
   <div class="vnote" id="vnote"></div>
   <div id="view"></div>
@@ -1326,6 +1363,7 @@ VIEWS.home = function(){
     '<div class="home-tasks">' +
       li('zi', '备课查字', '8105 字表：部首 / 结构 / 声韵母 / 册次 / 繁体异体') +
       li('paper', '出练习卷', '选学段题型 → 学生卷 / 教师卷 → 打印或存 PDF') +
+      li('ziws', '做字帖听写', '按册次 / 结构 / 笔画筛字 → 田字格、听写单') +
       li('quiz', '自测判定', '四种题型 + 前置依赖 + 掌握度（规则判定）') +
       li('book', '看教材与课标', '课标条目 52 条 / 补白 39 条 / 册次对照') +
       li('conn', '查复句关联词', '225 条连词 × 10 类关系 + 篇章连接 130 条') +
@@ -1536,28 +1574,74 @@ function paperToText(items, opts){
   return head + '\n' + body + key;
 }
 
-function paperToHtml(items, cfg, withKey){
+function paperToHtml(items, cfg, withKey, opt){
+  const o = opt || {};
   const title = esc((cfg && cfg.title) || '语文基础知识练习');
   const st = cfg && cfg.g && cfg.g.length ? '学段：' + cfg.g.map(k => ({'小':'小学','初':'初中','高':'高中','大':'大学'}[k] || k)).join('、') : '';
-  let h = '<div class="psheet' + (withKey ? ' with-key' : '') + '">' +
+  const cls = ['psheet'];
+  if(o.twoCol) cls.push('two-col');
+  if(o.fontScale === 'sm') cls.push('fs-sm');
+  if(o.fontScale === 'lg') cls.push('fs-lg');
+  let h = '<div class="' + cls.join(' ') + (withKey ? ' with-key' : '') + '">' +
     '<div class="psh"><div class="ps-title">' + title + '</div>' +
     '<div class="ps-meta">姓名：____________　班级：____________　学号：____________　得分：________</div>' +
     '<div class="ps-sub">' + esc(st) + (cfg && cfg.seed ? '　·　组卷码：' + esc(String(cfg.seed).slice(0, 12)) : '') + (withKey ? '　·　教师用卷（含答案）' : '') + '</div></div>';
   items.forEach((it, i) => {
-    h += '<div class="pq">' +
+    const locked = !!(it.locked);
+    h += '<div class="pq' + (locked ? ' locked' : '') + '" data-pi="' + i + '">' +
       '<div class="pq-q"><b>' + (i + 1) + '.</b> ' + esc(it.q) + '</div>' +
       (it.opts
-        ? '<div class="pq-opts">' + it.opts.map((o, j) => '<span>' + 'ABCD'[j] + '. ' + esc(o) + '</span>').join('') + '</div>'
+        ? '<div class="pq-opts">' + it.opts.map((o2, j) => '<span>' + 'ABCD'[j] + '. ' + esc(o2) + '</span>').join('') + '</div>'
         : '<div class="pq-opts"><span class="pq-line">答：________________________</span></div>') +
       (withKey ? '<div class="pq-key">答案：' + (it.opts ? 'ABCD'[it.a] + '. ' + esc(it.ans) : esc(it.ans)) + (it.tip ? '　<span>' + esc(it.tip) + '</span>' : '') + '</div>' : '') +
+      (o.noActions ? '' :
+        '<div class="pq-act no-print">' +
+        '<button type="button" data-pact="up" data-pi="' + i + '">↑ 上移</button>' +
+        '<button type="button" data-pact="down" data-pi="' + i + '">↓ 下移</button>' +
+        '<button type="button" data-pact="replace" data-pi="' + i + '" data-pt="' + esc(it.type) + '">换一题</button>' +
+        '<button type="button" data-pact="lock" data-pi="' + i + '" class="' + (locked ? 'on' : '') + '">' + (locked ? '锁定中' : '锁定') + '</button>' +
+        '<button type="button" data-pact="del" data-pi="' + i + '">删</button>' +
+        '<span class="pq-ty">' + esc(it.type) + '</span></div>') +
       '</div>';
   });
   h += '<div class="ps-foot">' + (withKey ? '教师用卷 · ' : '') + '共 ' + items.length + ' 题 · 开放语文知识库（OpenYuwen）生成</div></div>';
   return h;
 }
 
+/* 组卷台：单题操作（上移/下移/换一题/锁定/删除）
+   锁定题不参与重排与替换；「再生成」保留锁定题，其余重新抽。 */
+function paperMove(items, i, dir){
+  const j = i + dir;
+  if(i < 0 || j < 0 || j >= items.length) return false;
+  if(items[i].locked || items[j].locked) return false;
+  const t = items[i]; items[i] = items[j]; items[j] = t;
+  return true;
+}
+function paperRemove(items, i){
+  if(i < 0 || i >= items.length) return false;
+  items.splice(i, 1);
+  return true;
+}
+function paperReplace(items, i, cfg){
+  if(i < 0 || i >= items.length) return false;
+  if(items[i].locked) return false;
+  const types = {cloze: false, concept: false, correct: false};
+  const ty = items[i].type;
+  if(ty === '概念单选') types.concept = true;
+  else if(ty === '病句归类') types.correct = true;
+  else types.cloze = true;
+  const seed = 'r' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+  const fresh = buildPaper({g: cfg.g, n: Math.max(20, items.length + 4), types, seed});
+  const used = new Set(items.map(x => x.q));
+  const hit = fresh.find(x => !used.has(x.q));
+  if(!hit) return false;
+  items[i] = Object.assign({}, hit, {id: 'Q' + (i + 1), seed: cfg.seed});
+  return true;
+}
+
 VIEWS.paper = function(){
   const n = PAPER_CFG.n || 10;
+  const opt = PAPER_CFG.opt || {};
   let h = '<div class="pbox no-print">' +
     '<div class="pgrid">' +
     '<label>卷面标题<input id="p-title" type="text" value="' + esc(PAPER_CFG.title || '语文基础知识练习') + '"></label>' +
@@ -1573,7 +1657,13 @@ VIEWS.paper = function(){
       '<label><input type="checkbox" id="p-t3"' + (PAPER_CFG.types.correct ? ' checked' : '') + '>病句归类</label>' +
       '</span></div>' +
     '</div>' +
+    '<div class="popt-row">卷面排版：' +
+      '<label><select id="p-layout"><option value="one"' + (opt.twoCol ? '' : ' selected') + '>单栏</option><option value="two"' + (opt.twoCol ? ' selected' : '') + '>双栏（省纸）</option></select></label>' +
+      '<label>字号<select id="p-fs"><option value="sm"' + (opt.fontScale === 'sm' ? ' selected' : '') + '>小（题多时）</option><option value="md"' + (opt.fontScale === 'md' || !opt.fontScale ? ' selected' : '') + '>标准</option><option value="lg"' + (opt.fontScale === 'lg' ? ' selected' : '') + '>大（投影/低年级）</option></select></label>' +
+      '<span style="color:#b0a897;font-size:11px">锁定题不参与重排与替换；「再生成」会保留锁定题</span>' +
+    '</div>' +
     '<div class="pbar"><button class="qbtn" id="p-gen">生成</button>' +
+      '<button class="qbtn gh" id="p-regen">再生成（保留锁定）</button>' +
       '<button class="qbtn gh" id="p-copy">复制为文本</button>' +
       '<button class="qbtn gh" id="p-copy-key">复制含答案</button>' +
       '<button class="qbtn gh" id="p-json">导出 JSON</button>' +
@@ -1582,6 +1672,107 @@ VIEWS.paper = function(){
       '<span id="p-msg" style="font-size:11.5px;color:#b0a897"></span></div>' +
     '</div>' +
     '<div id="p-out"></div>';
+  return h;
+};
+
+/* ---------- 字表练习生成器：田字格 / 米字格 / 听写单 ---------- */
+const ZIWS_KEY = 'yuwen_ziws_v1';
+let ZIWS_CFG = {book:'all', bookType:'X', lv:'all', struct:'all', wmin:'', wmax:'', n:12, cells:2, grid:'tian', pinyin:true, type:'copy', seed:''};
+try { const sv = JSON.parse(localStorage.getItem(ZIWS_KEY) || 'null'); if(sv) ZIWS_CFG = Object.assign(ZIWS_CFG, sv); } catch(e){}
+
+function ziwsPick(cfg){
+  const f = {lv: cfg.lv, struct: cfg.struct, wmin: cfg.wmin, wmax: cfg.wmax, book: cfg.book, bookType: cfg.bookType};
+  const hit = [];
+  DATA.zi.forEach((z, idx) => {
+    if(f.lv !== 'all' && z.lv !== +f.lv) return;
+    if(f.struct !== 'all' && z.j !== +f.struct) return;
+    if(f.wmin !== '' && z.w < +f.wmin) return;
+    if(f.wmax !== '' && z.w > +f.wmax) return;
+    if(f.book !== 'all'){
+      const bi = +f.book;
+      const ok = f.bookType === 'R' ? z.R === bi : (f.bookType === 'X' ? z.X === bi : (z.R === bi || z.X === bi));
+      if(!ok) return;
+    }
+    hit.push({z, idx});
+  });
+  let list = hit;
+  if(cfg.mode === 'random' && cfg.seed !== '' && cfg.seed != null){
+    const rng = makeRng(String(cfg.seed));
+    list = hit.slice();
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(rng() * (i + 1));
+      const t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+  }
+  return list.slice(0, Math.max(1, Math.min(60, +cfg.n || 12)));
+}
+
+function ziwsHtml(cfg, picked){
+  const gridCls = cfg.grid === 'mi' ? ' mi' : '';
+  const cell = (ch, kind, py) =>
+    '<div class="zcell' + gridCls + (kind === 'trace' ? ' trace' : kind === 'blank' ? ' blank' : '') + '">' + esc(ch) + '</div>';
+  let h = '';
+  if(cfg.type === 'dictate'){
+    const showPy = !!cfg.pinyin;
+    h += '<div class="zsheet"><div class="psh"><div class="ps-title">' + esc(cfg.title || '字词听写单') + '</div>' +
+      '<div class="ps-meta">姓名：____________　班级：____________　得分：________</div>' +
+      '<div class="ps-sub">共 ' + picked.length + ' 字　·　' + (showPy ? '带拼音提示' : '无提示') + '　·　开放语文知识库（OpenYuwen）</div></div><div class="zdict">';
+    picked.forEach((x, i) => {
+      h += '<div class="zdl"><b>' + (i + 1) + '.</b>' +
+        (showPy ? '<span style="font-size:12px;color:#8a6a1e;min-width:56px">' + esc(x.z.p[0] || '') + '</span>' : '') +
+        '<span class="zdq"></span></div>';
+    });
+    h += '</div><div class="ps-foot">教师答案：' + picked.map(x => esc(x.z.c)).join('　') + '</div></div>';
+    return h;
+  }
+  const cells = Math.max(1, Math.min(4, +cfg.cells || 2));
+  const rows = [];
+  picked.forEach((x, i) => {
+    const ch = x.z.c;
+    const py = cfg.pinyin ? '<div class="zpy">' + esc(x.z.p[0] || '') + '</div>' : '<div class="zpy">&nbsp;</div>';
+    let line = '<div class="zline"><div class="zfirst">' + py + cell(ch, 'example') + '</div><div class="zcells">';
+    for(let k = 0; k < cells; k++) line += cell(ch, k === 0 ? 'trace' : 'blank');
+    line += '</div><div class="zkey">#' + (i + 1) + ' · 第' + x.z.w + '画 · ' + esc((DATA.zi_rad[x.z.r - 1] || {}).r || '') + '部</div></div>';
+    rows.push(line);
+  });
+  h = '<div class="zsheet"><div class="psh"><div class="ps-title">' + esc(cfg.title || '生字练习') + '</div>' +
+    '<div class="ps-meta">姓名：____________　班级：____________　日期：________</div>' +
+    '<div class="ps-sub">共 ' + picked.length + ' 字　·　' + (cfg.grid === 'mi' ? '米字格' : cfg.grid === 'fang' ? '方格' : '田字格') + '　·　每字 ' + (cells + 1) + ' 格（例字 1 + 描红 1 + 空格 ' + (cells - 1) + '）　·　开放语文知识库（OpenYuwen）</div></div>' +
+    rows.join('') + '<div class="ps-foot">开放语文知识库（OpenYuwen）生成 · 单文件离线可用</div></div>';
+  return h;
+}
+
+VIEWS.ziws = function(){
+  const c = ZIWS_CFG;
+  const books = DATA.zi_books || [];
+  const structs = DATA.zi_struct || [];
+  const nOpts = [8, 12, 16, 20, 24, 30, 40, 60];
+  let h = '<div class="pbox no-print">' +
+    '<div class="pgrid">' +
+    '<label>练习类型<select id="zw-type"><option value="copy"' + (c.type === 'copy' ? ' selected' : '') + '>生字练习（田字格）</option><option value="dictate"' + (c.type === 'dictate' ? ' selected' : '') + '>听写单（带空线）</option></select></label>' +
+    '<label>教材册次<select id="zw-book"><option value="all">不限册次</option>' +
+      books.map((b, i) => '<option value="' + (i + 1) + '"' + (c.book === '' + (i + 1) ? ' selected' : '') + '>' + b[1] + '</option>').join('') + '</select></label>' +
+    '<label>册次口径<select id="zw-booktype"><option value="X"' + (c.bookType === 'X' ? ' selected' : '') + '>会写字</option><option value="R"' + (c.bookType === 'R' ? ' selected' : '') + '>会认字</option><option value="any"' + (c.bookType === 'any' ? ' selected' : '') + '>会认或会写</option></select></label>' +
+    '<label>字级<select id="zw-lv"><option value="all">全部</option>' +
+      [1, 2, 3].map(k => '<option value="' + k + '"' + (c.lv === '' + k ? ' selected' : '') + '>' + ZI_LV[k] + '</option>').join('') + '</select></label>' +
+    '<label>结构<select id="zw-struct"><option value="all">全部结构</option>' +
+      structs.map((s, i) => '<option value="' + i + '"' + (c.struct === '' + i ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
+    '<label>笔画<input id="zw-wmin" type="number" min="1" max="36" placeholder="最少" value="' + esc(c.wmin) + '" style="width:44%"> – <input id="zw-wmax" type="number" min="1" max="36" placeholder="最多" value="' + esc(c.wmax) + '" style="width:44%"></label>' +
+    '<label>字数<select id="zw-n">' + nOpts.map(k => '<option value="' + k + '"' + (+c.n === k ? ' selected' : '') + '>' + k + ' 字</option>').join('') + '</select></label>' +
+    '<label>取字方式<select id="zw-mode"><option value="random"' + (c.mode === 'random' || !c.mode ? ' selected' : '') + '>随机抽（可填种子）</option><option value="std"' + (c.mode === 'std' ? ' selected' : '') + '>按规范序号</option></select></label>' +
+    '<label>种子<input id="zw-seed" type="text" placeholder="留空则每次换" value="' + esc(c.seed || '') + '"></label>' +
+    '</div>' +
+    '<div class="popt-row">' +
+      '<label>格型<select id="zw-grid"><option value="tian"' + (c.grid === 'tian' ? ' selected' : '') + '>田字格</option><option value="mi"' + (c.grid === 'mi' ? ' selected' : '') + '>米字格</option><option value="fang"' + (c.grid === 'fang' ? ' selected' : '') + '>方格</option></select></label>' +
+      '<label>每字格数<select id="zw-cells">' + [1, 2, 3, 4].map(k => '<option value="' + k + '"' + (+c.cells === k ? ' selected' : '') + '>例字 + ' + k + ' 格</option>').join('') + '</select></label>' +
+      '<label class="pchk" style="margin:0"><input type="checkbox" id="zw-pinyin"' + (c.pinyin ? ' checked' : '') + '>显示拼音</label>' +
+      '<label>标题<input id="zw-title" type="text" value="' + esc(c.title || '') + '" placeholder="生字练习" style="width:180px"></label>' +
+    '</div>' +
+    '<div class="pbar"><button class="qbtn" id="zw-gen">生成</button>' +
+      '<button class="qbtn gh" id="zw-copy">复制字表</button>' +
+      '<button class="qbtn gh" id="zw-print">打印 / 存为 PDF</button>' +
+      '<span id="zw-msg" style="font-size:11.5px;color:#b0a897"></span></div>' +
+    '</div><div id="zw-out"></div>';
   return h;
 };
 
@@ -1667,7 +1858,8 @@ let VNOTE = {
   rhetoric: () => '<b>修辞格 20 种</b>：每种给判据、例句与辨析要点。',
   errors: () => '<b>病句八类</b>：语序、搭配、残缺、赘余、结构混乱、表意不明、不合逻辑、关联词误用。',
   punct: () => '<b>标点符号 12 种</b>（GB/T 15834-2011）：句号、问号、叹号、逗号、顿号、分号、冒号、引号、括号、破折号、省略号、书名号。另列间隔号、连接号、着重号 3 种。',
-  paper: () => '<b>组卷台</b>：老师选学段、题型、题量与组卷码，自动从库里抽题生成一份可直接打印的卷子 —— <b>学生卷 / 教师卷</b>（勾选「卷面显示答案」即切换），支持复制含答案的文本、导出 JSON、A4 打印或存 PDF。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷严格去重、题量精确等于设定值；<b>同一组卷码可复现同一份卷</b>。答案与判分均为预置，不调用大模型。',
+  paper: () => '<b>组卷台</b>：老师选学段、题型、题量与组卷码，自动从库里抽题生成一份可直接打印的卷子 —— <b>学生卷 / 教师卷</b>（勾选「卷面显示答案」即切换），支持复制含答案的文本、导出 JSON、A4 打印或存 PDF；可切<b>单栏 / 双栏</b>和字号，每道题可 <b>上移 / 下移 / 换一题 / 锁定 / 删除</b>，锁定题不参与重排与替换，「再生成」保留锁定题。选词填空/成对填空/合用整组复用自测规则（<b>挖半留半</b>、<b>整组两空</b>、<b>单用带关系提示</b>），同一卷严格去重、题量精确等于设定值；<b>同一组卷码可复现同一份卷</b>。答案与判分均为预置，不调用大模型。',
+  ziws: () => '<b>字表练习 · 字帖听写</b>：从 8105 字表按<b>册次（会认 / 会写）、字级、结构、笔画</b>筛字，一次生成可打印的<b>田字格 / 米字格 / 方格</b>生字练习（例字 1 格 + 描红 + 空格，可带拼音与部首笔画提示），或生成<b>听写单</b>（带拼音提示 / 无提示，末页附答案）。随机取字可填种子复现同一套。',
   wordclass: () => '<b>词类</b>十四类（名词到语气词，附语法特征与例词）+ <b>汉语构词五式</b>（联合、偏正、动宾、述补、主谓——与短语同构）。共 ' +
         EXT_GROUPS.wordclass.reduce((a, id) => a + DATA.ext[id].rows.length, 0) + ' 条。',
   wyan: () => '<b>文言文</b>四表：虚词十八（之其而以于为乃则何乎且若所焉也因与者）78 条、实词四类 15 条、特殊句式 16 条、翻译五步 12 条。共 ' +
@@ -1704,7 +1896,8 @@ let LEGEND = {
   rhetoric: () => '',
   errors: () => '<span>病句辨析七类 + 关联词误用</span>',
   punct: () => '<span>易错 = 最常见的使用错误</span>',
-  paper: () => '<span>填空题 = 选词填空；单选题 = 概念/关系；病句归类 = 类型</span>',
+  paper: () => '<span>填空题 = 选词填空；单选题 = 概念/关系；病句归类 = 类型</span><span>锁定题不参与重排与替换，「再生成」保留锁定题</span>',
+  ziws: () => '<span>描红格为浅灰底字，空格留白；听写单末页附答案</span><span>换种子可复现同一套字</span>',
   wordclass: () => '',
   wyan: () => '',
   lit: () => '',
@@ -1825,27 +2018,49 @@ function bindView(){
   if(toPaper) toPaper.onclick = (e) => { e.preventDefault(); curV = 'paper'; setTab(); render(); };
   const pgen = $('#p-gen');
   if(pgen){
+    const getOpt = () => {
+      const lay = $('#p-layout') ? $('#p-layout').value : 'one';
+      const fs = $('#p-fs') ? $('#p-fs').value : 'md';
+      return {twoCol: lay === 'two', fontScale: fs, noActions: false};
+    };
     const renderPaper = () => {
       const items = window.__paper || [];
       const withKey = !!($('#p-key') && $('#p-key').checked);
       const out = $('#p-out');
+      PAPER_CFG.opt = getOpt();
       out.innerHTML = items.length
-        ? paperToHtml(items, PAPER_CFG, withKey)
+        ? paperToHtml(items, PAPER_CFG, withKey, PAPER_CFG.opt)
         : '<div class="emp">没有符合条件的题目，请调整学段或题型。</div>';
       if($('#p-msg')) $('#p-msg').textContent = '共 ' + items.length + ' 题' + (items.length < PAPER_CFG.n ? '（题库不足，已取全部可用题）' : '') + (withKey ? ' · 教师用卷（含答案）' : '');
     };
-    pgen.onclick = () => {
+    const saveCfg = () => { try { localStorage.setItem(PAPER_KEY, JSON.stringify(PAPER_CFG)); } catch(e){} };
+    const readForm = () => {
       PAPER_CFG.g = Array.from(document.querySelectorAll('.p-gcb')).filter(el => el.checked).map(el => el.value);
       if(!PAPER_CFG.g.length) PAPER_CFG.g = ['初'];
       PAPER_CFG.n = Math.max(1, Math.min(60, +$('#p-n').value || 10));
       PAPER_CFG.types = {cloze: $('#p-t1').checked, concept: $('#p-t2').checked, correct: $('#p-t3').checked};
       PAPER_CFG.title = ($('#p-title') ? $('#p-title').value.trim() : '') || '语文基础知识练习';
-      const seedVal = ($('#p-seed') ? $('#p-seed').value.trim() : '');
-      PAPER_CFG.seed = seedVal;
+      PAPER_CFG.seed = ($('#p-seed') ? $('#p-seed').value.trim() : '');
+      PAPER_CFG.opt = getOpt();
+    };
+    pgen.onclick = () => {
+      readForm();
       const items = buildPaper(PAPER_CFG);
       window.__paper = items;
       if($('#p-seed')) $('#p-seed').value = PAPER_CFG.seed || '';
-      try { localStorage.setItem(PAPER_KEY, JSON.stringify(PAPER_CFG)); } catch(e){}
+      saveCfg();
+      renderPaper();
+    };
+    if($('#p-regen')) $('#p-regen').onclick = () => {
+      readForm();
+      const keep = (window.__paper || []).filter(x => x.locked);
+      const fresh = buildPaper(Object.assign({}, PAPER_CFG, {seed: ''}));
+      const used = new Set(keep.map(x => x.q));
+      const picked = keep.slice();
+      for(const x of fresh){ if(used.has(x.q)) continue; used.add(x.q); picked.push(x); if(picked.length >= PAPER_CFG.n) break; }
+      window.__paper = picked;
+      if($('#p-seed')) $('#p-seed').value = PAPER_CFG.seed || '';
+      saveCfg();
       renderPaper();
     };
     const copyText = (withKey) => {
@@ -1857,11 +2072,72 @@ function bindView(){
     $('#p-copy').onclick = () => copyText(false);
     if($('#p-copy-key')) $('#p-copy-key').onclick = () => copyText(true);
     if($('#p-key')) $('#p-key').onchange = renderPaper;
+    if($('#p-layout')) $('#p-layout').onchange = renderPaper;
+    if($('#p-fs')) $('#p-fs').onchange = renderPaper;
     if($('#p-print')) $('#p-print').onclick = () => window.print();
     $('#p-json').onclick = () => {
       const blob = new Blob([JSON.stringify(window.__paper || [], null, 1)], {type:'application/json'});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'paper.json'; a.click();
     };
+    /* 单题操作：事件委托在 #p-out 上 */
+    const pout = $('#p-out');
+    if(pout) pout.onclick = (e) => {
+      const btn = e.target.closest('[data-pact]');
+      if(!btn) return;
+      const i = +btn.dataset.pi;
+      const act = btn.dataset.pact;
+      const items = window.__paper || [];
+      if(!items.length) return;
+      if(act === 'up') paperMove(items, i, -1);
+      else if(act === 'down') paperMove(items, i, +1);
+      else if(act === 'del') { const q = items[i]; if(!q || q.locked) return; paperRemove(items, i); }
+      else if(act === 'lock') { if(items[i]) items[i].locked = !items[i].locked; }
+      else if(act === 'replace') { readForm(); paperReplace(items, i, PAPER_CFG); }
+      window.__paper = items;
+      renderPaper();
+    };
+  }
+  const zwgen = $('#zw-gen');
+  if(zwgen){
+    const renderZiws = () => {
+      const picked = window.__ziws || [];
+      const out = $('#zw-out');
+      out.innerHTML = picked.length ? ziwsHtml(ZIWS_CFG, picked) : '<div class="emp">没有符合条件的字，请放宽筛选。</div>';
+      if($('#zw-msg')) $('#zw-msg').textContent = '共 ' + picked.length + ' 字';
+    };
+    zwgen.onclick = () => {
+      ZIWS_CFG.type = $('#zw-type').value;
+      ZIWS_CFG.book = $('#zw-book').value;
+      ZIWS_CFG.bookType = $('#zw-booktype').value;
+      ZIWS_CFG.lv = $('#zw-lv').value;
+      ZIWS_CFG.struct = $('#zw-struct').value;
+      ZIWS_CFG.wmin = $('#zw-wmin').value.trim();
+      ZIWS_CFG.wmax = $('#zw-wmax').value.trim();
+      ZIWS_CFG.n = +$('#zw-n').value || 12;
+      ZIWS_CFG.mode = $('#zw-mode').value;
+      ZIWS_CFG.seed = $('#zw-seed').value.trim();
+      ZIWS_CFG.grid = $('#zw-grid').value;
+      ZIWS_CFG.cells = +$('#zw-cells').value || 2;
+      ZIWS_CFG.pinyin = $('#zw-pinyin').checked;
+      ZIWS_CFG.title = $('#zw-title').value.trim();
+      if(ZIWS_CFG.mode === 'random'){ ZIWS_CFG.seed = ZIWS_CFG.seed || String(Math.floor(Math.random() * 1e9)); $('#zw-seed').value = ZIWS_CFG.seed; }
+      const picked = ziwsPick(ZIWS_CFG);
+      window.__ziws = picked;
+      try { localStorage.setItem(ZIWS_KEY, JSON.stringify(ZIWS_CFG)); } catch(e){}
+      renderZiws();
+    };
+    if($('#zw-type')) $('#zw-type').onchange = () => { ZIWS_CFG.type = $('#zw-type').value; renderZiws(); };
+    if($('#zw-pinyin')) $('#zw-pinyin').onchange = () => { ZIWS_CFG.pinyin = $('#zw-pinyin').checked; renderZiws(); };
+    if($('#zw-grid')) $('#zw-grid').onchange = () => { ZIWS_CFG.grid = $('#zw-grid').value; renderZiws(); };
+    if($('#zw-cells')) $('#zw-cells').onchange = () => { ZIWS_CFG.cells = +$('#zw-cells').value; renderZiws(); };
+    if($('#zw-copy')) $('#zw-copy').onclick = () => {
+      const picked = window.__ziws || [];
+      const txt = picked.map(x => x.z.c + '\t' + (x.z.p[0] || '') + '\t' + x.z.w + '画').join('\n');
+      const done = () => { if($('#zw-msg')) $('#zw-msg').textContent = '已复制字表（字 / 拼音 / 笔画）'; };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
+      else fallbackCopy(txt, done);
+    };
+    if($('#zw-print')) $('#zw-print').onclick = () => window.print();
   }
   document.querySelectorAll('[data-jump]').forEach(el => {
     el.onclick = (e) => { e.preventDefault(); curV = 'conn'; setTab(); render(); setTimeout(() => openConj(el.dataset.jump), 50); };
@@ -2112,6 +2388,11 @@ const YW = {
   },
   text: paperToText,
   keyText(arr, title){ return paperToText(arr || [], {key: true, title}); },
+  /* 字表练习：按配置筛字，返回 [{char, pinyin, strokes, radical, index}] */
+  ziList(cfg){
+    const c = Object.assign({book:'all', bookType:'X', lv:'all', struct:'all', wmin:'', wmax:'', n:12, mode:'random', seed:''}, cfg || {});
+    return ziwsPick(c).map(x => ({char: x.z.c, pinyin: x.z.p[0] || '', strokes: x.z.w, radical: (DATA.zi_rad[x.z.r - 1] || {}).r || '', index: x.idx}));
+  },
   json: arr => JSON.stringify(arr, null, 1),
   download(arr, name){
     const blob = new Blob([JSON.stringify(arr, null, 1)], {type: 'application/json'});

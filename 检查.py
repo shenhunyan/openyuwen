@@ -235,5 +235,16 @@ if m:
     chk(all(len(r) == 5 and all(str(x).strip() for x in r) for r in _id), '成语本典五列齐全无空值')
     chk(sum(len(c[2]) for c in D['pian']['cats']) == 130, '篇章连接成分 130 条')
 
+print('=== 11. 组卷台与字表练习 (v0.17) ===')
+chk('data-v="ziws"' in html, '视图「字表练习 · 字帖听写」存在')
+chk('id="zw-gen"' in html and 'id="p-regen"' in html, '字表练习与组卷再生成入口存在')
+chk('function ziwsPick(' in html and 'function ziwsHtml(' in html, 'ziwsPick/ziwsHtml 存在')
+chk('function paperMove(' in html and 'function paperReplace(' in html, '组卷单题操作函数存在')
+chk('data-pact' in html and 'data-pact="lock"' in html, '组卷题操作按钮存在（上移/下移/换题/锁定/删）')
+chk('paperToHtml(items, cfg, withKey, opt)' in html or 'two-col' in html, '双栏/字号排版类存在')
+chk('zw-book' in html and 'zw-type' in html, '字表练习筛选与类型入口存在')
+chk('YW.ziList' in html or 'ziList(cfg)' in html, 'YW.ziList 接口存在')
+
+
 print('\n' + ('全部通过' if not fails else '有 %d 项未通过' % len(fails)))
 sys.exit(1 if fails else 0)
