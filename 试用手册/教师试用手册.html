@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开放语文知识库 · 教师试用手册</title>
+<style>
+  :root{--ink:#1c1b19;--muted:#7d776c;--line:#e6e0d3;--soft:#f6f2e9;--accent:#8a6a1e;--paper:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f3efe6;color:var(--ink);font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;line-height:1.75}
+  .sheet{max-width:820px;margin:24px auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:46px 56px 40px;box-shadow:0 8px 28px rgba(60,45,20,.07)}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+  h1{font-size:28px;letter-spacing:.06em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13.5px}
+  h2{font-size:18px;letter-spacing:.04em;margin:30px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  p,li{font-size:14.5px}
+  .lead{font-size:15.5px;background:var(--soft);border-radius:4px;padding:12px 16px;margin:14px 0 4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:10px}
+  .box{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#fff}
+  .box b{display:block;font-size:15px;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600}
+  .qr{display:flex;gap:18px;align-items:center;margin-top:12px;border:1px dashed var(--line);border-radius:6px;padding:16px}
+  .qr img{width:150px;height:150px;flex:none;border:1px solid var(--line)}
+  .qr .url{font-family:Consolas,Menlo,monospace;font-size:13px;word-break:break-all;background:var(--soft);padding:2px 6px;border-radius:3px}
+  .note{font-size:13px;color:var(--muted)}
+  ol.steps{margin:8px 0 0;padding-left:22px}
+  ol.steps li{margin:7px 0}
+  .say{background:#fbf7ec;border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;font-size:14px}
+  .meta{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media print{
+    body{background:#fff}
+    .sheet{margin:0;box-shadow:none;border:0;padding:0;max-width:none}
+    @page{size:A4;margin:14mm 14mm}
+    h2{break-after:avoid}
+    .box,table,.qr,tr{break-inside:avoid}
+    h2{margin:16px 0 8px}
+    .box{padding:10px 12px}
+    table{margin-top:6px}
+    th,td{padding:6px 8px}
+    .qr{padding:10px 12px;margin-top:8px}
+    .qr img{width:118px;height:118px}
+    .say{padding:8px 12px;margin:6px 0}
+    ol.steps{margin-top:4px}
+    ol.steps li{margin:4px 0}
+    .meta{margin-top:14px;padding-top:8px}
+  }
+  @media(max-width:640px){.sheet{padding:26px 20px}.grid{grid-template-columns:1fr}.qr{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1>开放语文知识库 · 教师试用手册</h1>
+    <div class="sub">OpenYuwen · 一个规则驱动、离线可用的语文教学工具箱 · 项目版本 v0.20（2026-12-22）</div>
+  </header>
+
+  <p class="lead">这份手册给一线语文老师：不用注册、不用装软件、不收费，也不用担心学生数据上传。打开网址就能用；想离线就下载一个文件。诚邀您试用并指出问题。</p>
+
+  <h2>一、怎么打开（四种方式任选）</h2>
+  <div class="grid">
+    <div class="box"><b>① 手机 / 电脑直接打开（最快）</b>
+      浏览器输入或扫描右侧二维码：<br><span class="url">https://shenhunyan.github.io/openyuwen/</span><br>
+      <span class="note">建议用 Chrome / Edge；手机也可打开，但出卷打印建议用电脑。</span></div>
+    <div class="box"><b>② 下载离线版（教室没网也能用）</b>
+      打开 <span class="url">https://github.com/shenhunyan/openyuwen</span>，点 <b>index.html</b> → 右上角下载按钮（Download raw file）→ 存到电脑 → 双击用 Chrome / Edge 打开。<br>
+      <span class="note">只有一个文件，约 1.4 MB，不联网、不上传任何数据。</span></div>
+    <div class="box"><b>③ 交给同事或学校内网</b>
+      把下载好的 <b>index.html</b> 发到微信群 / 钉钉 / 教研群，或放到学校共享目录；对方双击即可，无需安装。</div>
+    <div class="box"><b>④ 查看与参与</b>
+      数据来源、许可与已知局限见仓库里的 <b>SOURCES.md</b> 与 <b>README.md</b>；发现错误或有建议，在仓库 Issues 提「条目纠错」或「功能建议」。不需要会编程。</div>
+  </div>
+
+  <div class="qr">
+    <img src="data:image/png;base64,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" alt="二维码">
+    <div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:4px">扫码即可打开在线版</div>
+      <div class="url">https://shenhunyan.github.io/openyuwen/</div>
+      <div class="note" style="margin-top:8px">建议先用电脑打开体验「组卷台」与「字表练习」，再试课堂投屏。</div>
+    </div>
+  </div>
+
+  <h2>二、试用的六个小任务（每个 1–5 分钟）</h2>
+  <table>
+    <tr><th style="width:28%">任务</th><th style="width:18%">入口</th><th>完成标准</th></tr>
+    <tr><td>1. 一分钟生成一张听写单</td><td>首页 → 做字帖听写</td><td>选册次（如「一年级上册 · 会写」）、题量 12 → 生成「听写单」→ 打印 / 存 PDF。</td></tr>
+    <tr><td>2. 三分钟出一份专项练习卷</td><td>首页 → 出练习卷</td><td>选学段、题型（如「名句默写 + 形近字辨析」）、题量 10、填组卷码 → 生成 → 勾「卷面显示答案」对比学生卷 / 教师卷 → 打印。</td></tr>
+    <tr><td>3. 找两个易混知识点对比</td><td>首页 → 辨析易混点</td><td>打开「只有……才……／只要……就……」或「的／地／得」，看维度表与口诀 → 点「投屏讲解」。</td></tr>
+    <tr><td>4. 课堂投屏讲一题</td><td>任意页面上方「投屏」</td><td>按 <b>→</b> 翻屏，按 <b>空格</b> 显示答案，按 <b>Esc</b> 退出；投屏时不会出现学生记录。</td></tr>
+    <tr><td>5. 查一个字 / 一组字</td><td>首页 → 备课查字</td><td>搜「辨」或按「册次 + 结构 + 笔画」筛选 → 看部首、结构、声韵母、课标与册次。</td></tr>
+    <tr><td>6. 试一份文言练习</td><td>组卷台 → 勾「文言虚词 / 文言实词 / 文言句式」</td><td>确认答案与解析是否准确、学段是否合适（如果您教初中或高中）。</td></tr>
+  </table>
+
+  <h2>三、老师最可能问的三件事</h2>
+  <div class="say"><b>要注册吗？数据会上传吗？</b> 不用注册。所有功能都在您的浏览器里完成，不联网也能用；选择题记录只存在本机浏览器（可清），没有服务器。</div>
+  <div class="say"><b>题准吗？是教育部的吗？</b> 不是官方产品，是独立整理的开源知识库。题目由规则从预置数据拼出，不调用大模型；分类与例句属于项目整理，个别条目有教学争议，欢迎纠错。导语与说明在每页上方都能看到。</div>
+  <div class="say"><b>能改吗？能给学生用吗？</b> 可以。代码 Apache-2.0、项目自建数据 CC BY 4.0（第三方数据保留原许可）。课堂上可以投屏、打印；给学生用时请注意上述「有争议条目」与学校要求。</div>
+
+  <h2>四、试完请告诉我（3 句话就够）</h2>
+  <ol class="steps">
+    <li>哪一步卡住了，或者哪里用着别扭？（例如：找不到入口、题目读不懂、打印不对）</li>
+    <li>哪一道题 / 哪一个知识点答案或解析您不认同？给了原题最好。</li>
+    <li>最想再加什么？（例如：某册字词、某个考点题型、某种格式的练习纸）</li>
+  </ol>
+  <p class="note">反馈方式：直接在 <span class="url">https://github.com/shenhunyan/openyuwen/issues</span> 点「条目纠错」或「功能建议」；也可把意见转给分享者代提。每条纠错都会记进版本更新。</p>
+
+  <div class="meta">
+    <span>开放语文知识库 OpenYuwen · 试用手册</span>
+    <span>版本 v0.20 · 2026-12-22 · 页面由 index.html 单文件离线提供</span>
+  </div>
+</div>
+</body>
+</html>

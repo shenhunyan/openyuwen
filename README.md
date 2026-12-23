@@ -49,6 +49,8 @@
 
 **在线使用**：https://shenhunyan.github.io/openyuwen/ （浏览器直接打开，无需安装；数据与代码同一仓库，可对照核对）。
 
+**邀请老师试用**：直接把在线地址或二维码发给老师 —— [教师试用手册（2 页 A4，可打印）](试用手册/教师试用手册.pdf)｜[网页版手册](https://shenhunyan.github.io/openyuwen/handbook.html)｜[PDF 在线版](https://shenhunyan.github.io/openyuwen/handbook.pdf)。手册含在线地址、离线下载步骤、6 个 1–5 分钟试用任务、3 个常见疑问与 3 句反馈模板。
+
 **从源码构建**（需要 Python 3.9+，无第三方依赖）：
 
 ```bash
